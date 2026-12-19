@@ -290,25 +290,19 @@ ul,ol{padding:0}
   animation:plaqueSheen 4.8s ease-in-out infinite;
 }
 .logo-plaque img{display:block;width:100%;height:auto;border-radius:var(--pl-br);background:#fff}
-/* ---- 로고 플라크 글씨: logo.png 하단 글씨 영역을 흰 바탕으로 덮고, 실제 텍스트 레이어가 밖으로 팝아웃 ---- */
+/* ---- 로고 플라크: GD 심볼(logo-base.png) + 하단 금색 글씨(logo-words.png 투명 PNG)가 3D로 팝아웃 ----
+   삼성 인터넷 강제 다크모드는 CSS 흰 배경(background:#fff)과 HTML 글자를 검정으로 뒤집지만
+   <img> PNG 이미지는 반전하지 않으므로, 로고 전체를 이미지 두 장으로만 구성해 100% 우회한다. ---- */
 .plaque-inner{position:relative;display:block;border-radius:var(--pl-br)}
-.plaque-words{
-  position:absolute;left:0;right:0;top:46%;bottom:0;z-index:2;pointer-events:none;overflow:visible;
-  background:#fff;border-radius:0 0 var(--pl-br) var(--pl-br);
-}
-.plaque-words span{
+.plaque-words-img{
   --pw-pop:1.24;
-  position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;
-  line-height:1;white-space:nowrap;font-weight:800;letter-spacing:0;
-  font-family:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",sans-serif;
-  color:#A9853F;background-image:linear-gradient(180deg,#D3B76E 0%,#B3914C 48%,#89692C 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  position:absolute;left:0;right:0;bottom:0;z-index:2;width:100%;height:auto;max-width:none;
+  pointer-events:none;background:transparent;border-radius:0;
   transform-origin:50% 50%;will-change:transform;
   animation:pwPop 6.4s cubic-bezier(.33,.9,.3,1) infinite;
+  forced-color-adjust:none;-webkit-forced-color-adjust:none;
 }
-.plaque-words .pw-en{top:13.7%;height:21.1%;font-size:calc(var(--plw)*.158);letter-spacing:.004em;padding-left:.004em}
-.plaque-words .pw-ko{top:42.8%;height:13.1%;font-size:calc(var(--plw)*.085);letter-spacing:-.06em;padding-left:.06em;font-weight:700;animation-delay:.09s}
-.plaque-words .pw-tel{top:72%;height:13.7%;font-size:calc(var(--plw)*.096);letter-spacing:.004em;padding-left:.004em;animation-delay:.18s}
+.logo-plaque img.plaque-words-img{background:transparent;border-radius:0}
 @keyframes pwPop{
   0%,34%{transform:perspective(600px) translateZ(0) scale(1);filter:none}
   45%{transform:perspective(600px) translateZ(48px) scale(var(--pw-pop)) translateY(-2%);filter:drop-shadow(0 5px 4px rgba(70,45,5,.35)) drop-shadow(0 0 4px rgba(243,213,138,.95))}
@@ -394,7 +388,7 @@ ul,ol{padding:0}
   .hero-mark{flex-direction:row;justify-content:center;align-items:center;gap:10px;perspective:700px}
   .logo-plaque{--plw:58px;--pl-br:12px;--pl-pad:3px;width:58px;padding:var(--pl-pad);border-radius:15px;animation-duration:8.4s,6.4s}
   .logo-plaque img{border-radius:var(--pl-br)}
-  .plaque-words span{--pw-pop:1.24}
+  .plaque-words-img{--pw-pop:1.24}
   .plaque-cap{text-align:left;font-size:9.5px;line-height:1.42;letter-spacing:.05em}
   .eyebrow{display:flex;width:fit-content;margin-bottom:5px;font-size:10px;letter-spacing:.16em}
   .hero-tabs{margin-bottom:8px;padding:2px}
@@ -1134,7 +1128,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
   .btn,.track,.svc-card,.call-btn,.send-btn,.qtile,.chip,.shortcut{transition:none}
   .hero-h1 em{color:#f3d58a;-webkit-text-fill-color:#f3d58a}
   .btn-gold::after,.logo-plaque,.logo-plaque::before,.logo-plaque::after,.hv-live::before,.sv-badge::before{animation:none}
-  .plaque-words span{animation:none;filter:none}
+  .plaque-words-img{animation:none;filter:none}
   .sg-track,.sg-slide img,.hv-slide,.hv-slide img,.track-photo img{transition:none}
   .rv-ready .reveal{opacity:1}
   .rv-ready .reveal.in{animation:none}
@@ -1250,12 +1244,8 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
       <div class="hero-mark">
         <figure class="logo-plaque">
           <div class="plaque-inner">
-            <img src="logo.png" alt="굿데이 대리운전 로고" width="1024" height="1024">
-            <div class="plaque-words" aria-hidden="true">
-              <span class="pw-en">GOOD DAY</span>
-              <span class="pw-ko">굿데이 대리운전</span>
-              <span class="pw-tel">1666-7989</span>
-            </div>
+            <img src="media/logo-base.png" alt="굿데이 대리운전 로고" width="1024" height="1024">
+            <img class="plaque-words-img" src="media/logo-words.png" alt="" aria-hidden="true" width="1024" height="519" draggable="false">
           </div>
         </figure>
         <p class="plaque-cap"><b>GOOD DAY DRIVERS</b><br>의전 · 안전 · 기밀, 같은 기준의 기사단</p>
@@ -1286,10 +1276,10 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
 
       <div class="story-media">
         <figure class="story-video reveal" id="storyVideoWrap">
-          <video id="introVideo" class="intro-video" autoplay muted loop playsinline preload="metadata" poster="media/goodday-intro-poster.jpg" aria-label="굿데이 대리운전 현장 홍보 영상: 야간 빌딩 앞에서 정장 입은 기사가 VIP 뒷문을 정중히 닫고, 차의 왼쪽 운전석 문으로 걸어가 직접 탑승해 운전하며 출발합니다">
-            <source src="media/goodday-intro.mp4" type="video/mp4">
+          <video id="introVideo" class="intro-video" autoplay muted loop playsinline preload="metadata" poster="media/goodday-intro-poster.jpg?v=4" aria-label="굿데이 대리운전 현장 홍보 영상: 야간 빌딩 앞에서 정장 입은 기사가 VIP 뒷문을 정중히 닫고, 차의 왼쪽 운전석 문으로 걸어가 직접 탑승해 운전하며 출발합니다">
+            <source src="media/goodday-intro.mp4?v=4" type="video/mp4">
           </video>
-          <img class="story-anim" id="introAnim" src="media/goodday-intro-anim.webp" width="640" height="360" alt="굿데이 대리운전 현장 홍보 영상: 야간 빌딩 앞에서 정장 입은 기사가 VIP 뒷문을 정중히 닫고, 차의 왼쪽 운전석 문으로 걸어가 직접 탑승해 운전하며 출발합니다" loading="lazy" decoding="async" hidden>
+          <img class="story-anim" id="introAnim" src="media/goodday-intro-anim.webp?v=4" width="640" height="360" alt="굿데이 대리운전 현장 홍보 영상: 야간 빌딩 앞에서 정장 입은 기사가 VIP 뒷문을 정중히 닫고, 차의 왼쪽 운전석 문으로 걸어가 직접 탑승해 운전하며 출발합니다" loading="lazy" decoding="async" hidden>
           <figcaption class="sv-cap">
             <span class="sv-badge">GOOD DAY · 10 SEC</span>
             <b>밤의 문을 정중히 열고,<br>흔들림 없이 모십니다</b>
