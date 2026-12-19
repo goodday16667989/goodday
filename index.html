@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A1322">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="굿데이 대리운전 — 자격을 검증한 법인대리기사가 함께합니다. 원터치 배차 호출, 카톡 24시 배차실, 법인 월 후불 정산·세금계산서, VIP 마일리지·추천, 예상 견적 계산. 전화 1666-7989.">
+<meta name="description" content="굿데이 대리운전 — 자격을 갖춘 골드프리미엄법인기사가 함께합니다. 원터치 배차 호출, 카톡 24시 배차실, 법인 월 후불 정산·세금계산서, VIP 마일리지·추천, 예상 견적 계산. 전화 1666-7989.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -299,12 +299,14 @@ ul,ol{padding:0}
   transition:color .25s ease,background .25s ease,box-shadow .25s ease;
 }
 .hero-tab .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.6;transition:opacity .25s;flex:none}
+@media (max-width:430px){ .hero-tab{padding:0 14px;font-size:13px} }
 .hero-tab[aria-selected="true"]{
   background:linear-gradient(180deg,#F1DFB6,#C9A96E);color:#1B1305;font-weight:700;
   box-shadow:0 6px 18px -8px rgba(201,169,110,.9);
 }
 .hero-tab[aria-selected="true"] .dot{opacity:1;background:#1B1305}
-.hero-h1{font-size:clamp(28px,6.6vw,52px);line-height:1.2;letter-spacing:-.04em;font-weight:800;color:#FBF8F2}
+.hero-h1{font-size:clamp(24px,7.2vw,44px);line-height:1.2;letter-spacing:-.04em;font-weight:800;color:#FBF8F2}
+@media (min-width:920px){ .hero-h1{font-size:clamp(30px,4.05vw,48px)} }
 .hero-h1 em{font-style:normal;color:var(--gold-2)}
 .hero-lead{margin-top:14px;max-width:34em;font-size:clamp(14px,3.5vw,16.5px);line-height:1.8;color:var(--on-dark-2)}
 .hero-lead strong{color:#F5F1E6;font-weight:600}
@@ -457,8 +459,8 @@ ul,ol{padding:0}
 .track.is-gen li svg{color:#9DB6E0}
 .track .price-line{margin-top:20px;padding-top:18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--on-dark-3)}
 .track .price-line b{font-family:"Bodoni Moda",Georgia,serif;font-size:20px;color:var(--gold-2);letter-spacing:.01em;white-space:nowrap}
-.track-actions{display:flex;gap:10px;margin-top:16px}
-.track-actions .btn{flex:1;padding:0 14px;font-size:13.8px;min-height:48px}
+.track-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.track-actions .btn{flex:1 1 130px;padding:6px 12px;font-size:13.4px;min-height:48px;line-height:1.25;white-space:normal;text-align:center}
 
 /* ============ form primitives ============ */
 .fgrid{display:grid;gap:12px;min-width:0}
@@ -922,15 +924,15 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
             <span class="dot" aria-hidden="true"></span>법인 전담 대리
           </button>
           <button class="hero-tab" role="tab" type="button" id="tab-gen" aria-selected="false" aria-controls="panel-gen" data-track-set="gen" tabindex="-1">
-            <span class="dot" aria-hidden="true"></span>일반 대리운전
+            <span class="dot" aria-hidden="true"></span>스탠다드 프리미엄기사
           </button>
         </div>
 
         <div class="hero-panel" id="panel-corp" role="tabpanel" aria-labelledby="tab-corp">
-          <h1 class="hero-h1">자격증을 갖춘<br><em>법인대리기사</em>가<br>모여 있습니다</h1>
+          <h1 class="hero-h1">자격을 갖춘<br><em>골드프리미엄법인기사</em>들이<br>모여 있습니다</h1>
           <p class="hero-lead">
             <strong>법인회사는 안심하고 불러주세요.</strong> 의전·안전·기밀 유지 교육과 자격 검정을 통과한 기사만
-            굿데이 법인대리기사로 배차됩니다. 임원 수행, 법인차량 대리운행, 야간·외곽 이동까지 한 번의 호출로 준비합니다.
+            굿데이 골드프리미엄법인기사로 배차됩니다. 임원 수행, 법인차량 대리운행, 야간·외곽 이동까지 한 번의 호출로 준비합니다.
           </p>
           <div class="hero-cta">
             <a class="btn btn-gold" href="#call">
@@ -1061,9 +1063,9 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
     <div class="wrap">
       <div class="head">
         <span class="kicker">Two Services</span>
-        <h2>법인은 법인대로,<br>일반은 일반대로</h2>
+        <h2>법인은 법인대로,<br>스탠다드는 스탠다드대로</h2>
         <p>두 가지를 함께 운영합니다. 같은 회사, 같은 기준의 기사단이지만 준비하는 방식은 다릅니다.
-          임원 수행과 법인 정산이 필요하시면 <b>법인 전담</b>, 오늘 밤 편히 귀가하실 분은 <b>일반 대리</b>로 불러 주세요.</p>
+          임원 수행과 법인 정산이 필요하시면 <b>법인 전담</b>, 오늘 밤 편히 귀가하실 분은 <b>스탠다드 프리미엄기사</b>로 불러 주세요.</p>
       </div>
 
       <div class="tracks">
@@ -1084,7 +1086,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
         </article>
 
         <article class="track is-gen">
-          <span class="track-tag">일반 대리운전</span>
+          <span class="track-tag">스탠다드 프리미엄기사</span>
           <h3>오늘 밤, 편하게<br>귀가하는 대리운전</h3>
           <p class="sub">법인 계약이 없어도 부를 수 있습니다. 신원과 경력이 확인된 기사가 배차됩니다.</p>
           <ul>
@@ -1094,7 +1096,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
           </ul>
           <div class="price-line"><span>5km 이내 기본</span><b>15,000원~</b></div>
           <div class="track-actions">
-            <a class="btn btn-gold" href="#call">일반 기사 호출</a>
+            <a class="btn btn-gold" href="#call">스탠다드 프리미엄기사 호출</a>
             <a class="btn btn-line" href="#quote">요금 계산</a>
           </div>
         </article>
@@ -1133,7 +1135,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
         <article class="track">
           <span class="track-tag" style="color:#1B1305;background:linear-gradient(180deg,var(--gold-2),var(--gold))">예상 견적</span>
           <h3>30초면 월 예산이<br>나옵니다</h3>
-          <p class="sub">이용 구분·구간·월 이용 건수만 고르시면 예상 금액이 바로 나옵니다. 법인은 월 단위, 일반은 1회 기준입니다.</p>
+          <p class="sub">이용 구분·구간·월 이용 건수만 고르시면 예상 금액이 바로 나옵니다. 법인은 월 단위, 스탠다드 프리미엄기사는 1회 기준입니다.</p>
           <div class="track-actions">
             <a class="btn btn-gold" href="#quote">견적 계산하기</a>
           </div>
@@ -1169,7 +1171,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
           <span class="lbl">이용 구분</span>
           <div class="seg c2" role="group" aria-label="이용 구분">
             <button class="seg-btn" type="button" data-track-set="corp" aria-pressed="true">법인 전담<small>월 단위 후불</small></button>
-            <button class="seg-btn" type="button" data-track-set="gen" aria-pressed="false">일반 대리<small>건별 정산</small></button>
+            <button class="seg-btn" type="button" data-track-set="gen" aria-pressed="false">스탠다드 프리미엄기사<small>건별 정산</small></button>
           </div>
         </div>
 
@@ -1277,7 +1279,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
     <header class="page-head">
       <span class="kicker">Rate &amp; Estimate</span>
       <h2 class="page-title">이용 요금과 예상 견적</h2>
-      <p class="page-lead">부르시기 전에 대략의 금액을 먼저 확인해 보세요. 법인은 한 달 이용 건수로, 일반은 편도 한 번 기준으로 계산합니다.</p>
+      <p class="page-lead">부르시기 전에 대략의 금액을 먼저 확인해 보세요. 법인은 한 달 이용 건수로, 스탠다드 프리미엄기사는 편도 한 번 기준으로 계산합니다.</p>
     </header>
 
     <div class="quote-wrap">
@@ -1287,7 +1289,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
           <p class="cap">시안용 예시 요금입니다 · 실제 계약 요금은 상담으로 확정됩니다</p>
           <div class="rate-band" role="table" aria-label="구간별 정액 요금 예시">
             <div class="rate-band-row head" role="row">
-              <span role="columnheader">구간</span><span role="columnheader">법인</span><span role="columnheader">일반</span>
+              <span role="columnheader">구간</span><span role="columnheader">법인</span><span role="columnheader">스탠다드</span>
             </div>
             <div class="rate-band-row" role="row">
               <span role="cell"><b>용인 기본</b><i>5km 이내</i></span><span role="cell" class="gold">20,000원</span><span role="cell">15,000원</span>
@@ -1340,7 +1342,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
               법인 전담<small>월 단위 후불</small>
             </button>
             <button class="seg-btn" type="button" data-track-set="gen" aria-pressed="false">
-              일반 대리<small>건별 정산</small>
+              스탠다드 프리미엄기사<small>건별 정산</small>
             </button>
           </div>
         </div>
@@ -1672,7 +1674,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
           </a>
           <a class="call-btn" href="tel:1666-7989">
             <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.4a12 12 0 0 0 5.9 5.9l1.4-1.9 3.9 1.5v2.2a2.1 2.1 0 0 1-2.3 2.1C10.6 18.1 5.9 13.4 4.5 5.8A2.1 2.1 0 0 1 6.6 3.5Z"/></svg></span>
-            <span class="txt"><b>일반 기사 호출</b><span class="d">오늘 밤 귀가 · 한 번 이용</span></span>
+            <span class="txt"><b>스탠다드 프리미엄기사 호출</b><span class="d">오늘 밤 귀가 · 한 번 이용</span></span>
             <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
           </a>
           <a class="call-btn is-kakao" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener">
@@ -1787,7 +1789,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
           </div>
           <div class="bench-col is-key">
             <span class="bench-tag">8개사 공개 자료에 없던 것 · 굿데이만</span>
-            <h4>자격 검정을 통과한<br>법인대리기사만 배차</h4>
+            <h4>자격 검정을 통과한<br>골드프리미엄법인기사만 배차</h4>
             <p>1군 8개사는 '정장·경력·교육 이수'를 내세우지만, 공개 자료에서 '자격을 갖춘 법인대리기사만'이라고 말하는 곳은 확인되지 않았습니다. 굿데이는 서류·교육·검정·점검 4단계를 통과한 기사만 굿데이 이름으로 배차합니다.</p>
           </div>
           <div class="bench-col">
@@ -1842,13 +1844,13 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
     <section class="section section-tight" id="why">
       <div class="head">
         <span class="kicker">Why Good Day</span>
-        <h2>왜 굿데이 법인대리기사인가</h2>
+        <h2>왜 굿데이 골드프리미엄법인기사인가</h2>
         <p>법인 담당자가 가장 먼저 확인하시는 네 가지를 기준으로 기사단을 운영합니다.</p>
       </div>
       <div class="why-grid">
         <div class="why-card">
           <span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.1 3.1 7.6 7.5 9.4 4.4-1.8 7.5-5.3 7.5-9.4V6L12 3Z"/><path d="m8.6 11.8 2.5 2.5 4.4-4.6"/></svg></span>
-          <h3>① 자격증 보유 전문 기사</h3>
+          <h3>① 자격을 갖춘 골드프리미엄법인기사</h3>
           <p>의전·매너·안전·기밀 유지 교육을 이수하고 검정을 통과한 기사만 법인 배차에 투입됩니다.</p>
         </div>
         <div class="why-card">
@@ -1869,7 +1871,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
       </div>
       <div class="why-note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8.2v.2M12 11v5"/></svg>
-        <span>일반 대리운전도 같은 검증 기준을 거친 기사가 배차됩니다. 법인 계약 없이 한 번만 부르셔도 됩니다.</span>
+        <span>스탠다드 프리미엄기사도 같은 검증 기준을 거친 기사가 배차됩니다. 법인 계약 없이 한 번만 부르셔도 됩니다.</span>
       </div>
     </section>
 
@@ -1895,7 +1897,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
           <div class="step">
             <span class="step-no">03</span>
             <h3>자격 검정 인증</h3>
-            <p>실기와 필기 검정을 통과한 기사에게 굿데이 법인대리기사 인증을 부여합니다.</p>
+            <p>실기와 필기 검정을 통과한 기사에게 굿데이 골드프리미엄법인기사 인증을 부여합니다.</p>
           </div>
           <div class="step">
             <span class="step-no">04</span>
@@ -1966,7 +1968,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
         </div>
         <form class="form-card" id="inqForm" autocomplete="on" onsubmit="return false;">
           <h3>도입·견적 문의 남기기</h3>
-          <p class="cap">적어 두시면 전화드릴 때 바로 상담이 됩니다. 입력한 내용은 이 기기에만 저장됩니다.</p>
+          <p class="cap">회사 정보와 필요하신 내용을 적어 주시면, 접수 버튼을 눌러 카톡 1:1 배차실로 보낼 내용이 복사되며 채팅방이 열립니다. 입력한 내용은 이 기기에만 저장됩니다.</p>
           <div class="fgrid two">
             <div>
               <label class="f-lbl" for="f-company">회사명</label>
@@ -1991,10 +1993,24 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>
             이 기기에 저장했습니다
           </p>
-          <a class="send-btn" href="prompt:굿데이 앱에 적어 둔 회사 정보로 법인 도입 문의를 도와줘">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>
-            적어 둔 내용으로 문의 도움받기
-          </a>
+          <p class="form-alert" id="iqAlert" role="alert" hidden></p>
+          <div class="d-actions">
+            <a class="btn btn-kakao btn-block" data-copy="inq" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C7.03 4 3 7.2 3 11.14c0 2.42 1.53 4.56 3.9 5.9-.17 1.02-.66 2.36-1.32 3.2-.1.13.02.32.18.27 1.63-.5 3.2-1.24 4.28-1.82.63.12 1.28.18 1.96.18 4.97 0 9-3.2 9-7.14C21 7.2 16.97 4 12 4Z"/></svg>
+              문의 내용을 정리해 카톡 배차실로 접수
+            </a>
+            <div class="d-actions-row">
+              <a class="btn btn-gold" href="tel:1666-7989">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.4a12 12 0 0 0 5.9 5.9l1.4-1.9 3.9 1.5v2.2a2.1 2.1 0 0 1-2.3 2.1C10.6 18.1 5.9 13.4 4.5 5.8A2.1 2.1 0 0 1 6.6 3.5Z"/></svg>
+                1666-7989 바로 전화
+              </a>
+              <button class="btn btn-ghost" type="button" data-copy="inq">내용만 복사</button>
+            </div>
+          </div>
+          <div class="copyout-wrap" id="iqOutWrap" hidden>
+            <p class="copyout-cap">카톡 배차실로 보낼 내용 <span>길게 눌러 복사</span></p>
+            <pre class="copyout" id="iqOut" tabindex="0"></pre>
+          </div>
         </form>
       </div>
     </section>
@@ -2245,7 +2261,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
      ============================================================ */
   var RATES = {
     corp: { label:'법인 전담', short:20000, mid:35000, long:55000, wide:90000 },
-    gen:  { label:'일반 대리', short:15000, mid:30000, long:48000, wide:80000 }
+    gen:  { label:'스탠다드 프리미엄기사', short:15000, mid:30000, long:48000, wide:80000 }
   };
   var state = {
     track: store.get('site.track', 'corp'),
@@ -2325,11 +2341,11 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
 
     animateTo(total);
     subEl.innerHTML = sub;
-    calcCall.textContent = (isCorp ? '법인 조건으로 ' : '일반 대리로 ') + '전화 문의';
+    calcCall.textContent = (isCorp ? '법인 조건으로 ' : '스탠다드 프리미엄기사로 ') + '전화 문의';
 
     var dm = DIST_LABEL[state.dist] || DIST_LABEL.mid;
     if(distHint) distHint.textContent = dm.hint;
-    var parts = [isCorp ? '법인 전담' : '일반 대리', dm.name + ' (' + dm.km + ')', isCorp ? (COUNT_LABEL[state.count] || (n + '건')) : '편도 1회'];
+    var parts = [isCorp ? '법인 전담' : '스탠다드 프리미엄기사', dm.name + ' (' + dm.km + ')', isCorp ? (COUNT_LABEL[state.count] || (n + '건')) : '편도 1회'];
     if(state.night) parts.push('심야 포함');
     parts.push('예상 ' + fmt(total) + '원');
     lastSummary = parts.join(' · ');
@@ -2483,7 +2499,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
   }
   function buildDispatchText(){
     var lines = ['[굿데이 대리운전 배차 요청]'];
-    lines.push('· 이용 구분: ' + (state.track === 'corp' ? '법인 전담' : '일반 대리'));
+    lines.push('· 이용 구분: ' + (state.track === 'corp' ? '법인 전담' : '스탠다드 프리미엄기사'));
     lines.push('· 출발지: ' + (val('dFrom') || '(미입력)'));
     lines.push('· 도착지: ' + (val('dTo') || '(미입력)'));
     lines.push('· 출발 시간: ' + whenText());
@@ -2895,6 +2911,25 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
       showOut('rpOutWrap', rpText);
       return { ok:true, text: rpText, okMsg: '불편신고 내용을 복사했습니다 · 카톡 배차실에 붙여넣어 보내 주세요', failMsg: '복사가 안 되면 아래 보낼 내용을 길게 눌러 복사해 주세요' };
     },
+    'inq': function(){
+      var co = val('f-company'), nm = val('f-name'), ph = val('f-phone'), memo = val('f-memo');
+      if(!co && !nm && !ph && !memo){
+        alertMsg($('iqAlert'), '회사명·연락처 등 문의 내용을 먼저 적어 주세요.');
+        hideOut('iqOutWrap');
+        focusField($('f-company')); toast('문의 내용을 적어 주세요');
+        return { ok:false };
+      }
+      alertMsg($('iqAlert'), '');
+      var lines = ['[굿데이 대리운전 법인 도입·견적 문의]'];
+      if(co) lines.push('· 회사명: ' + co);
+      if(nm) lines.push('· 담당자 성함: ' + nm);
+      if(ph) lines.push('· 연락처: ' + ph);
+      if(memo) lines.push('· 필요하신 내용: ' + memo.replace(/\s*\n\s*/g, ' / '));
+      lines.push('연락 부탁드립니다.');
+      var qText = lines.join('\n');
+      showOut('iqOutWrap', qText);
+      return { ok:true, text: qText, okMsg: '문의 내용을 복사했습니다 · 카톡 배차실에 붙여넣어 보내 주세요', failMsg: '복사가 안 되면 아래 보낼 내용을 길게 눌러 복사해 주세요' };
+    },
     'settle': function(){ return { ok:true, text: '굿데이 대리운전 정산·세금계산서 문의드립니다.', okMsg: '문의 문구를 복사했습니다 · 카톡 배차실에 붙여넣어 보내 주세요' }; },
     'refer-inq': function(){ return { ok:true, text: '굿데이 대리운전 추천 혜택 문의드립니다.', okMsg: '문의 문구를 복사했습니다 · 카톡 배차실에 붙여넣어 보내 주세요' }; }
   };
@@ -2932,6 +2967,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
       if(v) el.value = v;
       el.addEventListener('input', function(){
         store.set(k, el.value);
+        var iqA = $('iqAlert'); if(iqA) iqA.hidden = true;
         hint.classList.add('on');
         clearTimeout(hintTimer);
         hintTimer = setTimeout(function(){ hint.classList.remove('on'); }, 1600);
