@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A1322">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="굿데이 대리운전 — 자격을 갖춘 골드프리미엄법인기사가 함께합니다. 원터치 배차 호출, 카톡 24시 배차실, 법인 월 후불 정산·세금계산서, VIP 마일리지·추천, 예상 견적 계산. 전화 1666-7989.">
+<meta name="description" content="굿데이 대리운전 — 자격을 갖춘 골드 프리미엄법인기사가 함께합니다. 원터치 배차 호출, 카톡 24시 배차실, 법인 월 후불 정산·세금계산서, VIP 마일리지·추천, 예상 견적 계산. 전화 1666-7989.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -289,17 +289,18 @@ ul,ol{padding:0}
 }
 .eyebrow::before{content:"";width:24px;height:1px;background:var(--gold);flex:none}
 .hero-tabs{
-  display:inline-flex;gap:4px;padding:4px;margin-bottom:18px;max-width:100%;
+  display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:18px;max-width:100%;
   border:1px solid rgba(201,169,110,.36);border-radius:999px;background:rgba(255,255,255,.045);
 }
 .hero-tab{
   border:0;background:transparent;color:rgba(244,241,234,.76);
   min-height:44px;padding:0 18px;border-radius:999px;font-size:13.5px;letter-spacing:-.01em;
-  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;
+  flex:1 1 auto;
   transition:color .25s ease,background .25s ease,box-shadow .25s ease;
 }
 .hero-tab .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.6;transition:opacity .25s;flex:none}
-@media (max-width:430px){ .hero-tab{padding:0 14px;font-size:13px} }
+@media (max-width:430px){ .hero-tab{padding:0 12px;font-size:13px} }
 .hero-tab[aria-selected="true"]{
   background:linear-gradient(180deg,#F1DFB6,#C9A96E);color:#1B1305;font-weight:700;
   box-shadow:0 6px 18px -8px rgba(201,169,110,.9);
@@ -312,17 +313,18 @@ ul,ol{padding:0}
 .hero-lead strong{color:#F5F1E6;font-weight:600}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .hero-badges{
-  display:flex;flex-wrap:wrap;gap:8px 0;margin:24px 0 0;padding:16px 0 0;list-style:none;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 0;margin:24px 0 0;padding:16px 0 0;list-style:none;
   border-top:1px solid rgba(201,169,110,.24);
 }
-.hero-badges li{list-style:none;display:flex;flex-direction:column;gap:2px;padding:0 clamp(12px,3.2vw,24px);border-left:1px solid rgba(201,169,110,.22)}
-.hero-badges li:first-child{padding-left:0;border-left:0}
+.hero-badges li{list-style:none;display:flex;flex-direction:column;gap:2px;min-width:0;padding:0 clamp(12px,3.2vw,24px);border-left:1px solid rgba(201,169,110,.22)}
+.hero-badges li:nth-child(odd){padding-left:0;border-left:0}
 .hero-badges b{font-size:13.5px;color:var(--gold-2);font-weight:600;letter-spacing:.01em}
 .hero-badges span{font-size:11.5px;color:var(--on-dark-3);letter-spacing:.02em}
 @media (max-width:560px){
-  .hero-badges{gap:7px;padding-top:14px;margin-top:20px}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:7px;padding-top:14px;margin-top:20px}
   .hero-badges li{flex-direction:row;align-items:baseline;gap:6px;border:1px solid rgba(201,169,110,.28);border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.03)}
-  .hero-badges li:first-child{padding-left:12px;border-left:1px solid rgba(201,169,110,.28)}
+  .hero-badges li:nth-child(odd){padding-left:12px;border-left:1px solid rgba(201,169,110,.28)}
+  .hero-badges li.is-key{border-color:rgba(201,169,110,.55);background:rgba(201,169,110,.1)}
   .hero-badges b{font-size:11.8px}
   .hero-badges span{font-size:10.4px}
 }
@@ -866,10 +868,15 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
   .brand-badge .logo-crop{width:32px}
   .head-call{padding:0 12px;font-size:12.5px}
   .hero-cta .btn{width:100%}
-  .hero-tab{padding:0 13px;font-size:12.5px}
+  .hero-tab{padding:0 10px;font-size:12.5px}
   .tab{font-size:10px}
   .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .qtile{padding:12px 10px}
+}
+
+@media (max-width:356px){
+  .hero-tabs{display:grid;grid-template-columns:1fr;width:100%;border-radius:26px}
+  .hero-tab{width:100%;padding:0 12px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -921,7 +928,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
 
         <div class="hero-tabs" role="tablist" aria-label="서비스 선택">
           <button class="hero-tab" role="tab" type="button" id="tab-corp" aria-selected="true" aria-controls="panel-corp" data-track-set="corp">
-            <span class="dot" aria-hidden="true"></span>법인 전담 대리
+            <span class="dot" aria-hidden="true"></span>골드 프리미엄법인기사
           </button>
           <button class="hero-tab" role="tab" type="button" id="tab-gen" aria-selected="false" aria-controls="panel-gen" data-track-set="gen" tabindex="-1">
             <span class="dot" aria-hidden="true"></span>스탠다드 프리미엄기사
@@ -929,10 +936,10 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
         </div>
 
         <div class="hero-panel" id="panel-corp" role="tabpanel" aria-labelledby="tab-corp">
-          <h1 class="hero-h1">자격을 갖춘<br><em>골드프리미엄법인기사</em>들이<br>모여 있습니다</h1>
+          <h1 class="hero-h1">자격을 갖춘<br><em>골드 프리미엄법인기사</em>들이<br>모여 있습니다</h1>
           <p class="hero-lead">
             <strong>법인회사는 안심하고 불러주세요.</strong> 의전·안전·기밀 유지 교육과 자격 검정을 통과한 기사만
-            굿데이 골드프리미엄법인기사로 배차됩니다. 임원 수행, 법인차량 대리운행, 야간·외곽 이동까지 한 번의 호출로 준비합니다.
+            굿데이 골드 프리미엄법인기사로 배차됩니다. 임원 수행, 법인차량 대리운행, 야간·외곽 이동까지 한 번의 호출로 준비합니다.
           </p>
           <div class="hero-cta">
             <a class="btn btn-gold" href="#call">
@@ -949,8 +956,9 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
             </a>
           </div>
           <ul class="hero-badges">
+            <li class="is-key"><b>100% 대리운전 보험가입</b><span>배차마다 적용</span></li>
+            <li class="is-key"><b>사고시 렌터카지원</b><span>사고 발생 시 지원</span></li>
             <li><b>자격 인증</b><span>검정 통과 기사단</span></li>
-            <li><b>대리운전자 보험 100%</b><span>배차마다 적용</span></li>
             <li><b>월 단위 후불 정산</b><span>세금계산서 발행</span></li>
           </ul>
         </div>
@@ -976,9 +984,10 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
             </a>
           </div>
           <ul class="hero-badges">
+            <li class="is-key"><b>100% 대리운전 보험가입</b><span>배차마다 적용</span></li>
+            <li class="is-key"><b>사고시 렌터카지원</b><span>사고 발생 시 지원</span></li>
             <li><b>신원 확인</b><span>검증된 기사</span></li>
             <li><b>요금 사전 안내</b><span>부르기 전 확인</span></li>
-            <li><b>24시간 접수</b><span>전화 · 카카오톡</span></li>
           </ul>
         </div>
       </div>
@@ -1065,12 +1074,12 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
         <span class="kicker">Two Services</span>
         <h2>법인은 법인대로,<br>스탠다드는 스탠다드대로</h2>
         <p>두 가지를 함께 운영합니다. 같은 회사, 같은 기준의 기사단이지만 준비하는 방식은 다릅니다.
-          임원 수행과 법인 정산이 필요하시면 <b>법인 전담</b>, 오늘 밤 편히 귀가하실 분은 <b>스탠다드 프리미엄기사</b>로 불러 주세요.</p>
+          임원 수행과 법인 정산이 필요하시면 <b>골드 프리미엄법인기사</b>, 오늘 밤 편히 귀가하실 분은 <b>스탠다드 프리미엄기사</b>로 불러 주세요.</p>
       </div>
 
       <div class="tracks">
         <article class="track is-corp">
-          <span class="track-tag">법인 전담 대리</span>
+          <span class="track-tag">골드 프리미엄법인기사</span>
           <h3>임원 수행과 법인차량을<br>전담하는 기사</h3>
           <p class="sub">의전·매너·기밀 유지 교육을 마치고 자격 검정을 통과한 기사만 배차합니다.</p>
           <ul>
@@ -1080,7 +1089,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
           </ul>
           <div class="price-line"><span>5km 이내 기본</span><b>20,000원~</b></div>
           <div class="track-actions">
-            <a class="btn btn-gold" href="#call">법인 기사 호출</a>
+            <a class="btn btn-gold" href="#call">골드 프리미엄법인기사 호출</a>
             <a class="btn btn-line" href="#quote">견적 계산</a>
           </div>
         </article>
@@ -1170,7 +1179,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
         <div class="dfield">
           <span class="lbl">이용 구분</span>
           <div class="seg c2" role="group" aria-label="이용 구분">
-            <button class="seg-btn" type="button" data-track-set="corp" aria-pressed="true">법인 전담<small>월 단위 후불</small></button>
+            <button class="seg-btn" type="button" data-track-set="corp" aria-pressed="true">골드 프리미엄법인기사<small>월 단위 후불</small></button>
             <button class="seg-btn" type="button" data-track-set="gen" aria-pressed="false">스탠다드 프리미엄기사<small>건별 정산</small></button>
           </div>
         </div>
@@ -1321,7 +1330,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>부서·임직원별 이용 내역서 제공</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>배차 확정 시 기사 실명·연락처·자격 정보 문자 안내</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>배차 전 보험 적용 여부 확인</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>법인 전담 배차 담당자 지정</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>법인 전용 배차 담당자 지정</li>
           </ul>
         </div>
       </div>
@@ -1339,7 +1348,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
           <span class="lbl">이용 구분</span>
           <div class="seg c2" role="group" aria-label="이용 구분">
             <button class="seg-btn" type="button" data-track-set="corp" aria-pressed="true">
-              법인 전담<small>월 단위 후불</small>
+              골드 프리미엄법인기사<small>월 단위 후불</small>
             </button>
             <button class="seg-btn" type="button" data-track-set="gen" aria-pressed="false">
               스탠다드 프리미엄기사<small>건별 정산</small>
@@ -1566,7 +1575,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>월 단위 후불 정산 · 전자세금계산서 일괄 발행</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>임직원 명단 등록 · 부서별 이용 한도 설정</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>부서·임직원별 이용 내역서 제공</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>법인 전담 배차 담당자 지정</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>법인 전용 배차 담당자 지정</li>
           </ul>
           <div class="p-actions">
             <a class="btn btn-gold btn-block" href="#contact">법인 도입·정산 상담 남기기</a>
@@ -1669,7 +1678,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
         <div class="call-stack">
           <a class="call-btn is-corp" href="tel:1666-7989">
             <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.4a12 12 0 0 0 5.9 5.9l1.4-1.9 3.9 1.5v2.2a2.1 2.1 0 0 1-2.3 2.1C10.6 18.1 5.9 13.4 4.5 5.8A2.1 2.1 0 0 1 6.6 3.5Z"/></svg></span>
-            <span class="txt"><b>법인 기사 호출 · 도입 상담</b><span class="d">임원 수행 · 법인차량 · 월 단위 후불</span></span>
+            <span class="txt"><b>골드 프리미엄법인기사 호출 · 도입 상담</b><span class="d">임원 수행 · 법인차량 · 월 단위 후불</span></span>
             <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
           </a>
           <a class="call-btn" href="tel:1666-7989">
@@ -1789,7 +1798,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
           </div>
           <div class="bench-col is-key">
             <span class="bench-tag">8개사 공개 자료에 없던 것 · 굿데이만</span>
-            <h4>자격 검정을 통과한<br>골드프리미엄법인기사만 배차</h4>
+            <h4>자격 검정을 통과한<br>골드 프리미엄법인기사만 배차</h4>
             <p>1군 8개사는 '정장·경력·교육 이수'를 내세우지만, 공개 자료에서 '자격을 갖춘 법인대리기사만'이라고 말하는 곳은 확인되지 않았습니다. 굿데이는 서류·교육·검정·점검 4단계를 통과한 기사만 굿데이 이름으로 배차합니다.</p>
           </div>
           <div class="bench-col">
@@ -1844,13 +1853,13 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
     <section class="section section-tight" id="why">
       <div class="head">
         <span class="kicker">Why Good Day</span>
-        <h2>왜 굿데이 골드프리미엄법인기사인가</h2>
+        <h2>왜 굿데이 골드 프리미엄법인기사인가</h2>
         <p>법인 담당자가 가장 먼저 확인하시는 네 가지를 기준으로 기사단을 운영합니다.</p>
       </div>
       <div class="why-grid">
         <div class="why-card">
           <span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.1 3.1 7.6 7.5 9.4 4.4-1.8 7.5-5.3 7.5-9.4V6L12 3Z"/><path d="m8.6 11.8 2.5 2.5 4.4-4.6"/></svg></span>
-          <h3>① 자격을 갖춘 골드프리미엄법인기사</h3>
+          <h3>① 자격을 갖춘 골드 프리미엄법인기사</h3>
           <p>의전·매너·안전·기밀 유지 교육을 이수하고 검정을 통과한 기사만 법인 배차에 투입됩니다.</p>
         </div>
         <div class="why-card">
@@ -1897,7 +1906,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
           <div class="step">
             <span class="step-no">03</span>
             <h3>자격 검정 인증</h3>
-            <p>실기와 필기 검정을 통과한 기사에게 굿데이 골드프리미엄법인기사 인증을 부여합니다.</p>
+            <p>실기와 필기 검정을 통과한 기사에게 굿데이 골드 프리미엄법인기사 인증을 부여합니다.</p>
           </div>
           <div class="step">
             <span class="step-no">04</span>
@@ -2260,7 +2269,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
      quote.count, quote.night — kept from the previous version)
      ============================================================ */
   var RATES = {
-    corp: { label:'법인 전담', short:20000, mid:35000, long:55000, wide:90000 },
+    corp: { label:'골드 프리미엄법인기사', short:20000, mid:35000, long:55000, wide:90000 },
     gen:  { label:'스탠다드 프리미엄기사', short:15000, mid:30000, long:48000, wide:80000 }
   };
   var state = {
@@ -2341,11 +2350,11 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
 
     animateTo(total);
     subEl.innerHTML = sub;
-    calcCall.textContent = (isCorp ? '법인 조건으로 ' : '스탠다드 프리미엄기사로 ') + '전화 문의';
+    calcCall.textContent = (isCorp ? '골드 프리미엄법인기사로 ' : '스탠다드 프리미엄기사로 ') + '전화 문의';
 
     var dm = DIST_LABEL[state.dist] || DIST_LABEL.mid;
     if(distHint) distHint.textContent = dm.hint;
-    var parts = [isCorp ? '법인 전담' : '스탠다드 프리미엄기사', dm.name + ' (' + dm.km + ')', isCorp ? (COUNT_LABEL[state.count] || (n + '건')) : '편도 1회'];
+    var parts = [isCorp ? '골드 프리미엄법인기사' : '스탠다드 프리미엄기사', dm.name + ' (' + dm.km + ')', isCorp ? (COUNT_LABEL[state.count] || (n + '건')) : '편도 1회'];
     if(state.night) parts.push('심야 포함');
     parts.push('예상 ' + fmt(total) + '원');
     lastSummary = parts.join(' · ');
@@ -2499,7 +2508,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
   }
   function buildDispatchText(){
     var lines = ['[굿데이 대리운전 배차 요청]'];
-    lines.push('· 이용 구분: ' + (state.track === 'corp' ? '법인 전담' : '스탠다드 프리미엄기사'));
+    lines.push('· 이용 구분: ' + (state.track === 'corp' ? '골드 프리미엄법인기사' : '스탠다드 프리미엄기사'));
     lines.push('· 출발지: ' + (val('dFrom') || '(미입력)'));
     lines.push('· 도착지: ' + (val('dTo') || '(미입력)'));
     lines.push('· 출발 시간: ' + whenText());
