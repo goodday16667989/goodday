@@ -1,0 +1,2992 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1322">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="굿데이 대리운전 — 자격을 검증한 법인대리기사가 함께합니다. 원터치 배차 호출, 카톡 24시 배차실, 법인 월 후불 정산·세금계산서, VIP 마일리지·추천, 예상 견적 계산. 전화 1666-7989.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="굿데이 대리운전">
+<meta name="application-name" content="굿데이 대리운전">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" type="image/png" href="logo.png">
+<title>굿데이 대리운전 · 법인·VIP 호출</title>
+<style>
+/* ============================================================
+   LOOK — own-look
+   Three things this page could be:
+   1) a chauffeur's dark leather folio with gold foil tooling
+   2) a hotel concierge's brass key plate on midnight enamel
+   3) a private bank's navy invitation card with a champagne edge
+   Chosen: the concierge's brass key plate, now mounted in a
+   hand-held card case with five engraved tabs along the bottom edge.
+   Ground: midnight-navy enamel (#0A1322). Everything sits on rounded
+   plates with champagne-gold hairlines; one ivory "contract sheet"
+   (the rate card) is laid on top; the white-plaque GD logo is the
+   brass plate itself. Gold is used for the one action that matters
+   on each screen, never for decoration.
+   ============================================================ */
+
+/* ============ tokens ============ */
+:root{
+  --bg:#0A1322;
+  --bg-2:#0C1830;
+  --navy:#0E1D36;
+  --panel:#10203A;
+  --panel-2:#142845;
+  --gold:#C9A96E;
+  --gold-2:#E7D3A4;
+  --gold-3:#A5844A;
+  --gold-deep:#7D5F28;
+  --ivory:#F6F2E9;
+  --ivory-2:#FCFAF5;
+  --ink:#0E1A2E;
+  --ink-2:#47526A;
+  --ink-3:#5A6274;
+  --on-dark:#F5F2EB;
+  --on-dark-2:#C3C8D2;
+  --on-dark-3:#A0A8B6;
+  --line:rgba(226,212,170,.16);
+  --line-strong:rgba(226,212,170,.36);
+  --line-ink:rgba(14,26,46,.14);
+  --line-ink-soft:rgba(14,26,46,.08);
+  --kakao:#FEE500;
+  --kakao-ink:#3B1E1E;
+  --ok:#8FD3A6;
+  --shadow:0 30px 70px -34px rgba(0,0,0,.85);
+  --shadow-soft:0 14px 36px -22px rgba(0,0,0,.75);
+  --tab-h:64px;
+  --appbar-h:62px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--on-dark);
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  overflow-x:hidden;
+  padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 26px);
+}
+body.no-scroll{overflow:hidden}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+h1,h2,h3,h4,p,figure,dl,dd,ul,ol{margin:0}
+ul,ol{padding:0}
+[hidden]{display:none !important}
+::selection{background:rgba(201,169,110,.35);color:#fff}
+:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ============ layout ============ */
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 clamp(16px,4.4vw,36px)}
+.app{padding-top:calc(var(--appbar-h) + env(safe-area-inset-top))}
+.view[hidden]{display:none}
+.view-pad{padding-top:clamp(18px,3.4vw,34px);padding-bottom:clamp(22px,4vw,40px)}
+.section{padding:clamp(30px,5.6vw,62px) 0}
+.section-tight{padding-top:clamp(14px,3vw,28px)}
+.band-deep{position:relative;background:linear-gradient(180deg,#0B1628 0%,#0D1A31 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.head{max-width:660px;margin-bottom:clamp(20px,3.6vw,36px)}
+.kicker{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:"Bodoni Moda",Georgia,serif;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold-2);margin-bottom:12px;
+}
+.kicker::before{content:"";width:22px;height:1px;background:var(--gold);flex:none}
+.head h2,.page-title{font-size:clamp(23px,4.8vw,34px);line-height:1.28;letter-spacing:-.035em;font-weight:800;color:var(--on-dark)}
+.head p,.page-lead{margin-top:11px;font-size:clamp(14px,3.4vw,15.5px);color:var(--on-dark-2);line-height:1.8}
+.head p b,.page-lead b{color:var(--gold-2);font-weight:600}
+.page-head{max-width:780px;margin-bottom:clamp(18px,3.2vw,30px)}
+.page-head .kicker{margin-bottom:10px}
+
+/* ============ logo crop (monogram from logo.png) ============ */
+.logo-crop{position:relative;overflow:hidden;aspect-ratio:640/430;width:100%}
+.logo-crop img{position:absolute;width:160%;max-width:none;height:auto;left:-29.84%;top:-10.47%}
+
+/* ============ buttons ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:50px;padding:0 22px;border-radius:999px;font-size:14.5px;font-weight:700;
+  letter-spacing:-.01em;text-decoration:none;border:1px solid transparent;white-space:nowrap;
+  transition:transform .18s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease,filter .2s ease;
+}
+.btn svg{width:16px;height:16px;flex:none}
+.btn:active{transform:scale(.98)}
+.btn-block{display:flex;width:100%}
+.btn-sm{min-height:44px;padding:0 16px;font-size:13.2px}
+.btn-gold{
+  background:linear-gradient(180deg,#F1DFB6 0%,#D3B077 50%,#B4914F 100%);
+  color:#1B1305;box-shadow:0 16px 34px -18px rgba(201,169,110,.9);
+}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-kakao{background:var(--kakao);color:var(--kakao-ink);box-shadow:0 14px 30px -18px rgba(254,229,0,.55)}
+.btn-kakao:hover{filter:brightness(1.04)}
+.btn-kakao svg{width:18px;height:18px}
+.btn-ghost{border-color:rgba(244,241,234,.26);color:var(--on-dark);background:rgba(255,255,255,.035)}
+.btn-ghost:hover{border-color:rgba(201,169,110,.7);background:rgba(201,169,110,.1)}
+.btn-line{border-color:rgba(244,241,234,.22);color:var(--on-dark);background:transparent}
+.btn-line:hover{border-color:var(--gold)}
+.btn-line-ink{border-color:var(--line-ink);color:var(--ink);background:transparent}
+.linkbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;background:none;border:0;color:var(--on-dark-3);font-size:12.5px;text-decoration:underline;text-underline-offset:3px}
+.linkbtn:hover{color:var(--gold-2)}
+
+/* ============ app bar ============ */
+.appbar{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  padding-top:env(safe-area-inset-top);
+  background:rgba(10,19,34,.9);
+  -webkit-backdrop-filter:saturate(140%) blur(16px);backdrop-filter:saturate(140%) blur(16px);
+  box-shadow:0 1px 0 var(--line);
+}
+.appbar .wrap{display:flex;align-items:center;gap:12px;height:var(--appbar-h)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--on-dark);min-width:0;min-height:44px}
+.brand-badge{
+  width:44px;height:44px;flex:none;border-radius:12px;background:#fff;
+  display:grid;place-items:center;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(201,169,110,.6),0 10px 22px -12px rgba(0,0,0,.9);
+}
+.brand-badge .logo-crop{width:35px}
+.brand-word{display:flex;flex-direction:column;line-height:1;min-width:0}
+.brand-latin{font-family:"Bodoni Moda",Georgia,"Times New Roman",serif;font-size:15.5px;letter-spacing:.2em;color:#FBF8F2;font-weight:600;white-space:nowrap}
+.brand-kr{font-size:10.5px;letter-spacing:.12em;color:var(--gold-2);margin-top:6px;white-space:nowrap;opacity:.92}
+.topnav{display:none}
+.head-call{
+  display:inline-flex;align-items:center;gap:7px;flex:none;min-height:44px;padding:0 14px;margin-left:auto;
+  border:1px solid rgba(201,169,110,.55);border-radius:999px;
+  font-size:13px;font-weight:600;letter-spacing:.02em;text-decoration:none;white-space:nowrap;
+  color:var(--on-dark);background:rgba(201,169,110,.1);
+  transition:background .2s,border-color .2s;
+}
+.head-call:hover{background:rgba(201,169,110,.2);border-color:var(--gold)}
+.head-call svg{width:14px;height:14px;flex:none}
+@media (min-width:1080px){
+  .topnav{display:flex;align-items:center;gap:4px;margin-left:auto}
+  .topnav a{
+    display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 15px;border-radius:999px;
+    font-size:13.5px;color:var(--on-dark-2);text-decoration:none;white-space:nowrap;letter-spacing:.01em;
+    transition:color .2s,background .2s;
+  }
+  .topnav a:hover{color:#fff}
+  .topnav a.on{color:#1B1305;background:linear-gradient(180deg,#F1DFB6,#C9A96E);font-weight:700}
+  .topnav + .head-call{margin-left:10px}
+}
+
+/* ============ bottom tab bar ============ */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  padding-bottom:env(safe-area-inset-bottom);
+  background:rgba(9,17,31,.95);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  border-top:1px solid rgba(201,169,110,.32);
+  box-shadow:0 -18px 40px -26px rgba(0,0,0,.95);
+}
+.tabbar-in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:640px;margin:0 auto;height:var(--tab-h)}
+.tab{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-height:56px;min-width:44px;text-decoration:none;color:var(--on-dark-3);
+  font-size:11px;letter-spacing:-.02em;font-weight:600;white-space:nowrap;
+  transition:color .2s ease;
+}
+.tab svg{width:22px;height:22px;flex:none}
+.tab::before{
+  content:"";position:absolute;top:0;left:50%;width:26px;height:2px;margin-left:-13px;border-radius:0 0 2px 2px;
+  background:transparent;transition:background .2s;
+}
+.tab.on{color:var(--gold-2)}
+.tab.on::before{background:var(--gold-2)}
+.tab-primary .tab-ico{
+  display:grid;place-items:center;width:46px;height:30px;border-radius:999px;
+  background:linear-gradient(180deg,#F1DFB6,#C9A96E);color:#1B1305;
+  box-shadow:0 8px 18px -10px rgba(201,169,110,.85);
+  transition:filter .2s;
+}
+.tab-primary .tab-ico svg{width:20px;height:20px}
+.tab-primary.on{color:var(--gold-2)}
+.tab-primary.on::before{background:transparent}
+@media (min-width:900px){
+  .tabbar{
+    left:50%;right:auto;bottom:18px;transform:translateX(-50%);
+    width:min(620px,calc(100% - 40px));padding-bottom:0;
+    border:1px solid rgba(201,169,110,.34);border-radius:26px;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .tabbar-in{height:60px}
+  .tab svg{width:20px;height:20px}
+  .tab-primary .tab-ico{height:28px}
+  body{padding-bottom:118px}
+}
+
+/* ============ toast ============ */
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 18px);z-index:90;
+  transform:translate(-50%,14px);width:max-content;max-width:min(92vw,460px);
+  padding:12px 18px;border-radius:14px;border:1px solid rgba(201,169,110,.5);
+  background:rgba(12,24,48,.97);color:#FBF8F2;font-size:13.2px;line-height:1.5;text-align:center;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:900px){ .toast{bottom:104px} }
+
+/* ============ hero ============ */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 86% -12%, rgba(201,169,110,.2) 0%, rgba(201,169,110,0) 56%),
+    radial-gradient(90% 70% at 0% 108%, rgba(40,73,128,.36) 0%, rgba(40,73,128,0) 60%),
+    linear-gradient(170deg,#0E1D36 0%,#0B1729 52%,#0A1322 100%);
+  color:var(--on-dark);
+  padding-top:clamp(18px,3.6vw,44px);
+  padding-bottom:clamp(22px,4.4vw,56px);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(90deg,rgba(201,169,110,.075) 1px,transparent 1px),
+    linear-gradient(0deg,rgba(201,169,110,.05) 1px,transparent 1px);
+  background-size:88px 88px;
+  -webkit-mask-image:radial-gradient(120% 100% at 62% 18%, #000 24%, transparent 76%);
+  mask-image:radial-gradient(120% 100% at 62% 18%, #000 24%, transparent 76%);
+}
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;z-index:-1;
+  background:linear-gradient(90deg,transparent,rgba(201,169,110,.55),transparent);
+}
+.hero-grid{display:grid;gap:clamp(18px,3.6vw,48px);align-items:center}
+@media (min-width:920px){
+  .hero-grid{grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr)}
+}
+.hero-mark{display:flex;flex-direction:column;align-items:center;gap:10px;order:-1}
+@media (min-width:920px){ .hero-mark{order:0} }
+.logo-plaque{
+  position:relative;isolation:isolate;width:clamp(128px,30vw,248px);padding:6px;border-radius:30px;
+  background:linear-gradient(150deg,#F5E5BD 0%,#C9A96E 44%,#8E6F38 100%);
+  box-shadow:0 34px 70px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.12) inset;
+}
+.logo-plaque::before{
+  content:"";position:absolute;inset:-28%;z-index:-1;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,169,110,.32),rgba(201,169,110,0) 64%);filter:blur(8px);
+}
+.logo-plaque img{width:100%;height:auto;border-radius:24px;background:#fff}
+.plaque-cap{font-size:11px;letter-spacing:.08em;color:var(--on-dark-3);text-align:center;line-height:1.55}
+.plaque-cap b{color:var(--gold-2);font-weight:600;letter-spacing:.16em}
+@media (max-width:919px){ .plaque-cap{font-size:10.5px} }
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(10px,2.6vw,11.5px);
+  letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--gold);flex:none}
+.hero-tabs{
+  display:inline-flex;gap:4px;padding:4px;margin-bottom:18px;max-width:100%;
+  border:1px solid rgba(201,169,110,.36);border-radius:999px;background:rgba(255,255,255,.045);
+}
+.hero-tab{
+  border:0;background:transparent;color:rgba(244,241,234,.76);
+  min-height:44px;padding:0 18px;border-radius:999px;font-size:13.5px;letter-spacing:-.01em;
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  transition:color .25s ease,background .25s ease,box-shadow .25s ease;
+}
+.hero-tab .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.6;transition:opacity .25s;flex:none}
+.hero-tab[aria-selected="true"]{
+  background:linear-gradient(180deg,#F1DFB6,#C9A96E);color:#1B1305;font-weight:700;
+  box-shadow:0 6px 18px -8px rgba(201,169,110,.9);
+}
+.hero-tab[aria-selected="true"] .dot{opacity:1;background:#1B1305}
+.hero-h1{font-size:clamp(28px,6.6vw,52px);line-height:1.2;letter-spacing:-.04em;font-weight:800;color:#FBF8F2}
+.hero-h1 em{font-style:normal;color:var(--gold-2)}
+.hero-lead{margin-top:14px;max-width:34em;font-size:clamp(14px,3.5vw,16.5px);line-height:1.8;color:var(--on-dark-2)}
+.hero-lead strong{color:#F5F1E6;font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-badges{
+  display:flex;flex-wrap:wrap;gap:8px 0;margin:24px 0 0;padding:16px 0 0;list-style:none;
+  border-top:1px solid rgba(201,169,110,.24);
+}
+.hero-badges li{list-style:none;display:flex;flex-direction:column;gap:2px;padding:0 clamp(12px,3.2vw,24px);border-left:1px solid rgba(201,169,110,.22)}
+.hero-badges li:first-child{padding-left:0;border-left:0}
+.hero-badges b{font-size:13.5px;color:var(--gold-2);font-weight:600;letter-spacing:.01em}
+.hero-badges span{font-size:11.5px;color:var(--on-dark-3);letter-spacing:.02em}
+@media (max-width:560px){
+  .hero-badges{gap:7px;padding-top:14px;margin-top:20px}
+  .hero-badges li{flex-direction:row;align-items:baseline;gap:6px;border:1px solid rgba(201,169,110,.28);border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.03)}
+  .hero-badges li:first-child{padding-left:12px;border-left:1px solid rgba(201,169,110,.28)}
+  .hero-badges b{font-size:11.8px}
+  .hero-badges span{font-size:10.4px}
+}
+.hero-panel[hidden]{display:none}
+.hero-panel{animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ============ quick tiles ============ */
+.quick{padding:clamp(14px,2.6vw,22px) 0 clamp(4px,1vw,10px)}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (min-width:900px){ .quick-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px} }
+.qtile{
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;min-height:92px;
+  padding:14px 12px 12px;border-radius:16px;border:1px solid var(--line);
+  background:linear-gradient(165deg,var(--panel) 0%,var(--bg-2) 100%);
+  color:var(--on-dark);text-decoration:none;text-align:left;
+  transition:border-color .22s ease,transform .22s ease,background .22s ease;
+}
+.qtile:hover{border-color:rgba(201,169,110,.5);transform:translateY(-2px)}
+.qtile:active{transform:scale(.985)}
+.qtile svg{width:22px;height:22px;color:var(--gold-2);flex:none}
+.qtile b{font-size:13.2px;font-weight:700;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+.qtile span{font-size:10.8px;color:var(--on-dark-3);line-height:1.35;letter-spacing:0}
+
+/* ============ install banner / card / sheet ============ */
+.install-banner{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-top:14px;padding:12px 14px;border-radius:16px;
+  border:1px solid rgba(201,169,110,.32);background:linear-gradient(120deg,rgba(201,169,110,.12),rgba(201,169,110,.03));
+}
+.install-banner .ib-ico{width:34px;height:34px;flex:none;display:grid;place-items:center;color:var(--gold-2)}
+.install-banner .ib-ico svg{width:22px;height:22px}
+.install-banner .ib-txt{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 160px}
+.install-banner .ib-txt b{font-size:13.4px;font-weight:700;letter-spacing:-.02em;color:#FBF8F2}
+.install-banner .ib-txt span{font-size:11.6px;color:var(--on-dark-3);line-height:1.45}
+.install-banner .btn{flex:none}
+.ib-x{flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--on-dark-3);font-size:20px;line-height:1;border-radius:50%}
+.ib-x:hover{color:#fff;background:rgba(255,255,255,.06)}
+@media (max-width:600px){
+  .install-banner{display:grid;grid-template-columns:34px minmax(0,1fr) 44px;align-items:center;column-gap:10px;row-gap:8px;padding:12px 10px 12px 12px}
+  .install-banner .ib-ico{grid-column:1;grid-row:1}
+  .install-banner .ib-txt{grid-column:2;grid-row:1;flex:none}
+  .install-banner .ib-x{grid-column:3;grid-row:1;justify-self:end}
+  .install-banner .btn{grid-column:1 / 4;grid-row:2;width:100%}
+}
+
+.install-card{
+  margin-top:6px;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3.2vw,28px);
+  background:linear-gradient(160deg,var(--panel) 0%,var(--bg-2) 100%);box-shadow:var(--shadow-soft);
+}
+.ic-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.ic-logo{width:56px;height:56px;flex:none;border-radius:15px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 1px rgba(201,169,110,.6),0 12px 24px -14px rgba(0,0,0,.9)}
+.ic-logo .logo-crop{width:44px}
+.ic-head h3{font-size:clamp(16px,3.6vw,19px);font-weight:800;letter-spacing:-.025em;color:#FBF8F2;line-height:1.35}
+.ic-head p{margin-top:4px;font-size:13px;color:var(--on-dark-2);line-height:1.7}
+.ic-steps{list-style:none;display:grid;gap:10px}
+@media (min-width:760px){ .ic-steps{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.ic-steps li{display:flex;flex-direction:column;gap:4px;padding:14px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);min-width:0}
+.ic-steps b{font-size:13px;font-weight:700;color:var(--gold-2);letter-spacing:-.01em}
+.ic-steps span{font-size:12.4px;color:var(--on-dark-2);line-height:1.65}
+.ic-steps em{font-style:normal;color:#FBF8F2;font-weight:600}
+.ic-actions{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:560px){ .ic-actions .btn{flex:1 1 100%} }
+
+.sheet-backdrop{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(4,8,16,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  padding:0;
+}
+.sheet{
+  width:100%;max-width:560px;max-height:88vh;overflow:auto;
+  background:linear-gradient(170deg,#142845 0%,#0C1830 70%);border:1px solid rgba(201,169,110,.4);
+  border-radius:24px 24px 0 0;padding:20px clamp(18px,4vw,28px) calc(20px + env(safe-area-inset-bottom));
+  box-shadow:var(--shadow);animation:sheetUp .3s ease both;
+}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:720px){
+  .sheet-backdrop{align-items:center;padding:24px}
+  .sheet{border-radius:26px;padding-bottom:24px}
+}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sheet-head h3{font-size:18px;font-weight:800;letter-spacing:-.025em;color:#FBF8F2}
+.sheet-close{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--on-dark);font-size:20px;line-height:1}
+.sheet-lead{font-size:13.2px;color:var(--on-dark-2);line-height:1.7;margin-bottom:14px}
+.sheet-os{display:grid;gap:10px;margin-bottom:16px}
+@media (min-width:560px){ .sheet-os{grid-template-columns:1fr 1fr} }
+.os-card{border:1px solid var(--line);border-radius:16px;padding:14px 15px;background:rgba(255,255,255,.03)}
+.os-name{display:inline-block;font-family:"Bodoni Moda",Georgia,serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);margin-bottom:8px}
+.os-card ol{list-style:none;counter-reset:os;display:flex;flex-direction:column;gap:8px}
+.os-card li{counter-increment:os;display:flex;gap:9px;font-size:12.8px;color:var(--on-dark-2);line-height:1.6}
+.os-card li::before{
+  content:counter(os);flex:none;width:20px;height:20px;border-radius:50%;margin-top:1px;
+  display:grid;place-items:center;font-family:"Bodoni Moda",Georgia,serif;font-size:10.5px;color:var(--gold-2);
+  border:1px solid rgba(201,169,110,.45);background:rgba(201,169,110,.08);
+}
+.os-card li span{flex:1;min-width:0}
+.os-card li b{color:#FBF8F2;font-weight:600}
+
+/* ============ strip ============ */
+.strip{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:clamp(18px,3vw,28px) 0;
+}
+@media (min-width:760px){ .strip-grid{grid-template-columns:repeat(4,1fr)} }
+.strip-item{background:var(--bg-2);padding:18px clamp(14px,2.8vw,24px);display:flex;flex-direction:column;gap:3px;min-width:0}
+.strip-item .k{font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(23px,4.4vw,30px);color:var(--gold-2);line-height:1.1;letter-spacing:.01em}
+.strip-item .k span{font-size:.48em;font-family:"Pretendard",sans-serif;letter-spacing:0;margin-left:2px}
+.strip-item .t{font-size:13.2px;font-weight:700;color:var(--on-dark);letter-spacing:-.01em}
+.strip-item .d{font-size:11.6px;color:var(--on-dark-3);line-height:1.5}
+
+/* ============ two track ============ */
+.tracks{display:grid;gap:clamp(12px,2.2vw,18px)}
+@media (min-width:860px){ .tracks{grid-template-columns:1fr 1fr} }
+.track{
+  position:relative;display:flex;flex-direction:column;min-width:0;
+  background:linear-gradient(160deg,var(--panel) 0%,var(--bg-2) 100%);
+  border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3.4vw,30px);
+  box-shadow:var(--shadow-soft);overflow:hidden;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.track.is-corp{background:linear-gradient(160deg,#182B47 0%,#0C182C 100%);border-color:rgba(201,169,110,.36)}
+.track:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(201,169,110,.55)}
+.track::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,rgba(231,211,164,.9),rgba(231,211,164,0))}
+.track.is-gen::before{background:linear-gradient(90deg,rgba(140,170,220,.7),rgba(140,170,220,0))}
+.track-tag{display:inline-flex;align-items:center;align-self:flex-start;font-size:11.5px;letter-spacing:.1em;font-weight:700;padding:6px 13px;border-radius:999px;margin-bottom:14px}
+.track.is-corp .track-tag{color:#1B1305;background:linear-gradient(180deg,var(--gold-2),var(--gold))}
+.track.is-gen .track-tag{color:#CFDDF4;background:rgba(110,145,200,.16);border:1px solid rgba(130,160,210,.4)}
+.track h3{font-size:clamp(19px,4vw,23px);letter-spacing:-.03em;font-weight:800;line-height:1.35;color:var(--on-dark)}
+.track .sub{margin-top:8px;font-size:13.4px;color:var(--on-dark-2);line-height:1.7}
+.track ul{list-style:none;margin:18px 0 0;display:flex;flex-direction:column;gap:10px}
+.track li{display:flex;gap:10px;font-size:13.6px;line-height:1.6;color:#E6E3DA}
+.track li svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--gold-2)}
+.track.is-gen li svg{color:#9DB6E0}
+.track .price-line{margin-top:20px;padding-top:18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--on-dark-3)}
+.track .price-line b{font-family:"Bodoni Moda",Georgia,serif;font-size:20px;color:var(--gold-2);letter-spacing:.01em;white-space:nowrap}
+.track-actions{display:flex;gap:10px;margin-top:16px}
+.track-actions .btn{flex:1;padding:0 14px;font-size:13.8px;min-height:48px}
+
+/* ============ form primitives ============ */
+.fgrid{display:grid;gap:12px;min-width:0}
+@media (min-width:520px){ .fgrid.two{grid-template-columns:1fr 1fr} }
+.f-lbl,.lbl{display:block;font-size:11.5px;color:var(--on-dark-3);margin-bottom:7px;letter-spacing:.04em}
+.lbl .opt{font-size:10.5px;color:var(--gold-3);margin-left:4px;letter-spacing:0}
+.f-in{
+  width:100%;min-height:48px;background:rgba(5,10,20,.6);border:1px solid rgba(244,241,234,.18);
+  color:#F6F3EC;border-radius:12px;padding:11px 13px;font:inherit;font-size:14.5px;
+  transition:border-color .2s,box-shadow .2s;min-width:0;
+}
+.f-in::placeholder{color:rgba(244,241,234,.36)}
+.f-in:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,110,.16)}
+textarea.f-in{resize:vertical;min-height:64px;line-height:1.6}
+.f-in-sm{min-height:44px;font-size:13.5px;padding:9px 11px}
+.f-select{
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E7D3A4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:16px;
+  padding-right:38px;color-scheme:dark;
+}
+.f-select option{background:#0E1D36;color:#F5F2EB}
+input[type="date"].f-in,input[type="time"].f-in{color-scheme:dark;min-width:0}
+input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-in::-webkit-calendar-picker-indicator{opacity:.9;cursor:pointer}
+
+.seg{display:grid;gap:6px;min-width:0}
+.seg.c2{grid-template-columns:1fr 1fr}
+.seg.c4{grid-template-columns:1fr 1fr}
+@media (min-width:560px){ .seg.c4{grid-template-columns:repeat(4,1fr)} }
+.seg-btn{
+  border:1px solid rgba(244,241,234,.18);background:rgba(255,255,255,.035);
+  color:rgba(244,241,234,.8);border-radius:12px;min-height:48px;padding:8px 6px;
+  font-size:12.8px;line-height:1.3;letter-spacing:-.01em;
+  display:flex;flex-direction:column;align-items:center;gap:2px;justify-content:center;text-align:center;
+  transition:border-color .2s,background .2s,color .2s;
+}
+.seg-btn small{font-size:10px;opacity:.7;font-family:"Pretendard",-apple-system,sans-serif;letter-spacing:.01em;font-weight:500}
+.seg-btn:hover{border-color:rgba(201,169,110,.5);color:#fff}
+.seg-btn[aria-pressed="true"]{border-color:var(--gold);background:rgba(201,169,110,.2);color:#FFF9EC;font-weight:600}
+.seg-btn[aria-pressed="true"] small{opacity:.88;color:var(--gold-2)}
+.switch{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:8px 8px 8px 15px;border:1px solid rgba(244,241,234,.16);border-radius:12px;
+  background:rgba(255,255,255,.025);font-size:12.8px;color:rgba(244,241,234,.86);
+}
+.switch button{flex:none;width:58px;height:44px;border:0;background:transparent;position:relative;padding:0}
+.switch button::before{content:"";position:absolute;left:3px;right:3px;top:50%;transform:translateY(-50%);height:30px;border-radius:999px;border:1px solid rgba(244,241,234,.24);background:rgba(255,255,255,.08);transition:background .22s,border-color .22s}
+.switch button::after{content:"";position:absolute;left:7px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:rgba(244,241,234,.8);transition:transform .22s ease,background .22s}
+.switch button[aria-pressed="true"]::before{background:rgba(201,169,110,.36);border-color:var(--gold)}
+.switch button[aria-pressed="true"]::after{transform:translateY(-50%) translateX(24px);background:var(--gold-2)}
+
+.form-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(201,169,110,.24);
+  border-radius:22px;padding:clamp(18px,3.2vw,28px);min-width:0;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.form-card h3{font-size:16px;font-weight:700;color:#FBF8F2;letter-spacing:-.02em}
+.form-card .cap{font-size:11.8px;color:var(--on-dark-3);margin:5px 0 16px;line-height:1.6}
+.copyout-wrap{margin-top:12px}
+.copyout-cap{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.02em;color:var(--gold-2);margin-bottom:6px;font-weight:600}
+.copyout-cap span{font-size:10.5px;font-weight:500;color:var(--on-dark-3);letter-spacing:0}
+.copyout{
+  margin:0;padding:12px 14px;border-radius:12px;border:1px dashed rgba(201,169,110,.42);
+  background:rgba(5,10,20,.5);color:#F4F1E8;white-space:pre-wrap;overflow-wrap:anywhere;
+  font-family:"Pretendard",-apple-system,sans-serif;font-size:12.8px;line-height:1.75;letter-spacing:-.01em;
+  -webkit-user-select:text;user-select:text;cursor:text;
+}
+.copyout::selection{background:rgba(201,169,110,.45);color:#fff}
+.form-alert{margin:4px 0 12px;padding:10px 13px;border-radius:12px;border:1px solid rgba(231,164,110,.5);background:rgba(231,164,110,.1);color:#F3D9BC;font-size:12.8px;line-height:1.55}
+
+/* ============ dispatch (call view) ============ */
+.dispatch-wrap{display:grid;gap:14px;min-width:0}
+@media (min-width:960px){
+  .dispatch-wrap{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:start;gap:18px}
+}
+.dform .dfield{margin-bottom:16px;min-width:0}
+.in-row{display:flex;gap:8px;align-items:stretch}
+.in-row .f-in{flex:1;min-width:0}
+.star-btn{
+  flex:none;width:48px;min-height:48px;border-radius:12px;border:1px solid rgba(201,169,110,.42);
+  background:rgba(201,169,110,.08);color:var(--gold-2);display:grid;place-items:center;
+  transition:background .2s,border-color .2s;
+}
+.star-btn svg{width:20px;height:20px}
+.star-btn:hover{background:rgba(201,169,110,.18);border-color:var(--gold)}
+.star-btn[aria-expanded="true"]{background:rgba(201,169,110,.24);border-color:var(--gold)}
+
+.fav-row{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin-top:9px;min-height:44px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 3px}
+.fav-row::-webkit-scrollbar{display:none}
+.fav-row > *{flex:none}
+@media (max-width:819px){ .fav-row{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent)} }
+@media (min-width:820px){ .fav-row{flex-wrap:wrap;overflow:visible;padding-right:0} }
+.fav-cap{font-size:10.8px;letter-spacing:.04em;color:var(--on-dark-3);margin-right:2px;white-space:nowrap}
+.chip-wrap{display:inline-flex;align-items:stretch;max-width:100%}
+.chip{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:44px;padding:0 13px;border-radius:999px;border:1px solid rgba(201,169,110,.42);
+  background:rgba(201,169,110,.1);color:var(--gold-2);font-size:12.6px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
+  transition:background .2s,border-color .2s,color .2s,transform .15s;
+}
+.chip:hover{background:rgba(201,169,110,.2);border-color:var(--gold)}
+.chip:active{transform:scale(.97)}
+.chip.is-empty{border-style:dashed;border-color:rgba(244,241,234,.28);background:rgba(255,255,255,.025);color:var(--on-dark-2);font-weight:500}
+.chip-plus{font-size:14px;line-height:1;color:var(--gold-2);margin-left:1px}
+.chip-wrap .chip-x{
+  margin-left:-1px;min-width:44px;min-height:44px;border:1px solid rgba(244,241,234,.2);border-left:0;
+  border-radius:0 999px 999px 0;background:rgba(255,255,255,.03);color:var(--on-dark-3);font-size:15px;line-height:1;padding:0 10px;
+}
+.chip-wrap .chip-x:hover{color:#fff;background:rgba(255,255,255,.08)}
+.chip-wrap .chip-x + .chip{}
+.sp-row .chip[data-save-slot]{border-radius:999px}
+.fav-save{
+  margin-top:9px;padding:12px 13px;border:1px solid rgba(201,169,110,.34);border-radius:14px;
+  background:rgba(201,169,110,.07);display:flex;flex-direction:column;gap:9px;
+}
+.sp-title{font-size:12.4px;color:#F7F3E8;line-height:1.5;word-break:keep-all}
+.sp-row{display:flex;flex-wrap:wrap;gap:6px}
+.sp-new{display:flex;gap:8px;align-items:center}
+.sp-new .f-in{flex:1;min-width:0}
+.sp-cancel{align-self:flex-start;margin-top:-6px}
+.when-later{margin-top:10px}
+.when-later .f-lbl{margin-bottom:5px}
+
+.d-actions{margin-top:6px;display:flex;flex-direction:column;gap:8px}
+.d-actions-row{display:flex;gap:8px}
+.d-actions-row .btn{flex:1;min-height:48px;padding:0 10px;font-size:13.4px}
+.d-actions-row a.btn{text-decoration:none}
+.d-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin-top:4px}
+.d-foot .note{flex:1 1 200px;font-size:11.2px;color:var(--on-dark-3);line-height:1.55}
+.d-foot .linkbtn{flex:none;white-space:nowrap;font-size:12px}
+@media (max-width:520px){ .d-actions-row{flex-direction:column} }
+
+.preview-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(165deg,#182C4A 0%,#0E1D36 60%,#0B1729 100%);
+  border:1px solid rgba(201,169,110,.34);border-radius:22px;
+  padding:clamp(18px,3.2vw,26px);color:var(--on-dark);box-shadow:var(--shadow);min-width:0;
+}
+@media (min-width:960px){ .preview-card{position:sticky;top:calc(var(--appbar-h) + env(safe-area-inset-top) + 14px)} }
+.preview-card::before{content:"";position:absolute;right:-60px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.16),rgba(201,169,110,0) 68%);pointer-events:none}
+.pv-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;position:relative}
+.pv-head h3{font-size:16.5px;font-weight:800;letter-spacing:-.02em;color:#FBF8F2}
+.pv-badge{flex:none;font-family:"Bodoni Moda",Georgia,serif;font-size:10px;letter-spacing:.16em;padding:5px 10px;border-radius:999px;border:1px solid rgba(201,169,110,.5);color:var(--gold-2)}
+.pv-text{
+  margin:0;padding:15px 16px;border-radius:14px;border:1px dashed rgba(201,169,110,.42);
+  background:rgba(5,10,20,.5);color:#F4F1E8;white-space:pre-wrap;overflow-wrap:anywhere;
+  font-family:"Pretendard",-apple-system,sans-serif;font-size:13.4px;line-height:1.78;letter-spacing:-.01em;
+  -webkit-user-select:text;user-select:text;cursor:text;min-height:132px;
+}
+.pv-text::selection{background:rgba(201,169,110,.45);color:#fff}
+.pv-foot{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pv-hint{flex:1 1 180px;font-size:11.6px;color:var(--on-dark-2);line-height:1.6}
+.pv-hint b{color:var(--gold-2);font-weight:600}
+.pv-tips{list-style:none;margin-top:14px;padding-top:14px;border-top:1px solid rgba(201,169,110,.26);display:flex;flex-direction:column;gap:8px}
+.pv-tips li{display:flex;gap:9px;font-size:12.2px;color:var(--on-dark-2);line-height:1.55}
+.pv-tips li svg{width:14px;height:14px;flex:none;color:var(--gold-2);margin-top:3px}
+
+/* ============ quote / rate / calc ============ */
+.quote-wrap{display:grid;gap:clamp(14px,2.6vw,26px);align-items:start}
+@media (min-width:940px){ .quote-wrap{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)} }
+.rate-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.rate-card{
+  background:linear-gradient(180deg,var(--ivory-2) 0%,var(--ivory) 100%);
+  color:var(--ink);border:1px solid rgba(201,169,110,.55);border-radius:22px;
+  padding:clamp(20px,3.4vw,30px);box-shadow:var(--shadow);
+}
+.rate-card h3{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.rate-card .cap{font-size:12px;color:var(--ink-3);margin:4px 0 14px}
+.rate-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line-ink-soft)}
+.rate-row:last-of-type{border-bottom:0}
+.rate-row dt{font-size:13.4px;color:var(--ink-2)}
+.rate-row dd{font-size:14.2px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.rate-note{margin-top:14px;font-size:11.8px;color:var(--ink-3);line-height:1.7;padding-left:12px;border-left:2px solid rgba(125,95,40,.5)}
+.rate-band{margin-bottom:14px;border:1px solid var(--line-ink);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.35)}
+.rate-band-row{display:grid;grid-template-columns:minmax(0,1fr) 68px 68px;gap:8px;align-items:baseline;padding:11px 12px;border-bottom:1px solid var(--line-ink-soft);font-size:13px;color:var(--ink-2)}
+.rate-band-row:last-child{border-bottom:0}
+.rate-band-row.head{padding:7px 12px;background:rgba(14,26,46,.05);font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);border-bottom:1px solid var(--line-ink)}
+.rate-band-row span:not(:first-child){text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;font-size:13.2px}
+.rate-band-row.head span:not(:first-child){font-weight:600;color:var(--ink-3);font-size:10.5px}
+.rate-band-row span.gold{color:var(--gold-deep)}
+.rate-band-row b{font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.rate-band-row i{font-style:normal;font-size:11px;color:var(--ink-3);margin-left:6px;white-space:nowrap}
+.perk-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,24px)}
+.perk-card h4{font-size:13.5px;letter-spacing:-.01em;font-weight:700;margin-bottom:12px;color:var(--on-dark)}
+.perk-card ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.perk-card li{display:flex;gap:9px;font-size:13px;color:var(--on-dark-2);align-items:flex-start;line-height:1.55}
+.perk-card svg{width:15px;height:15px;flex:none;color:var(--gold-2);margin-top:3px}
+
+.calc{
+  position:relative;overflow:hidden;
+  background:linear-gradient(165deg,#172B48 0%,#0F1F39 60%,#0C182C 100%);
+  border:1px solid rgba(201,169,110,.34);border-radius:22px;
+  padding:clamp(20px,3.4vw,30px);color:var(--on-dark);box-shadow:var(--shadow);
+}
+.calc::before{content:"";position:absolute;right:-60px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.16),rgba(201,169,110,0) 68%);pointer-events:none}
+.calc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px;position:relative}
+.calc-head h3{font-size:18px;font-weight:800;letter-spacing:-.02em;color:#FBF8F2}
+.calc-head p{font-size:12px;color:var(--on-dark-3);margin-top:4px}
+.calc-head .badge{flex:none;font-size:10px;letter-spacing:.16em;padding:5px 10px;border-radius:999px;border:1px solid rgba(201,169,110,.5);color:var(--gold-2);font-family:"Bodoni Moda",Georgia,serif}
+.field{margin-bottom:18px;min-width:0;position:relative}
+.field > .lbl{display:block;font-size:11px;letter-spacing:.12em;color:var(--on-dark-3);margin-bottom:8px;text-transform:uppercase;font-family:"Bodoni Moda",Georgia,serif}
+.result{margin-top:4px;padding-top:20px;border-top:1px solid rgba(201,169,110,.3)}
+.result .cap{font-size:11px;letter-spacing:.12em;color:var(--on-dark-3);text-transform:uppercase;font-family:"Bodoni Moda",Georgia,serif}
+.result .amt{font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(32px,8.6vw,46px);line-height:1.15;color:var(--gold-2);letter-spacing:.01em;margin-top:4px;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.result .amt em{font-style:normal;font-size:15px;color:var(--gold);font-family:"Pretendard",sans-serif;letter-spacing:0}
+.result .sub{margin-top:8px;font-size:12.4px;color:var(--on-dark-2);line-height:1.7}
+.result .sub b{color:#F7F3E8;font-weight:600}
+.seg-hint{margin-top:8px;font-size:11.6px;color:var(--on-dark-3);line-height:1.55}
+.result .pick{margin-top:12px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:10px 12px;border:1px dashed rgba(201,169,110,.38);border-radius:12px;background:rgba(255,255,255,.03)}
+.result .pick span{flex:none;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--gold-2)}
+.result .pick b{font-size:12.4px;font-weight:600;color:#F7F3E8;line-height:1.55;letter-spacing:-.01em;word-break:keep-all;-webkit-user-select:text;user-select:text;cursor:text}
+.result .pick b::selection{background:rgba(201,169,110,.45);color:#fff}
+.calc-cta{margin-top:16px;display:flex;gap:8px}
+.calc-cta .btn{flex:1;padding:0 14px;font-size:13.6px;min-height:50px}
+@media (max-width:480px){ .calc-cta{flex-direction:column} .calc-cta .btn{flex:none;width:100%} }
+.calc-copy{margin-top:9px;font-size:11.4px;color:var(--on-dark-3);line-height:1.55}
+.calc-note{margin-top:5px;font-size:11px;color:var(--on-dark-3);opacity:.85}
+
+/* ============ points / benefits view ============ */
+.points-wrap{max-width:880px;margin:0 auto}
+.pcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pcard{
+  position:relative;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3.2vw,26px);
+  background:linear-gradient(165deg,var(--panel) 0%,var(--bg-2) 100%);box-shadow:var(--shadow-soft);min-width:0;
+}
+.pcard.is-feature{background:linear-gradient(160deg,#1A2E4C 0%,#0C182C 100%);border-color:rgba(201,169,110,.36)}
+.pcard.is-feature::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,rgba(231,211,164,.9),rgba(231,211,164,0))}
+.pcard-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.pcard-top h3{font-size:16.5px;font-weight:800;letter-spacing:-.02em;color:#FBF8F2;line-height:1.35}
+.status{display:inline-flex;align-items:center;flex:none;min-height:28px;padding:0 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.status-soon{color:#F1DFB6;border:1px solid rgba(201,169,110,.45);background:rgba(201,169,110,.1)}
+.status-on{color:#1B1305;background:linear-gradient(180deg,#F1DFB6,#C9A96E)}
+.status-line{color:#CFDDF4;border:1px solid rgba(130,160,210,.42);background:rgba(110,145,200,.14)}
+.pcard-p{font-size:13.4px;color:var(--on-dark-2);line-height:1.78}
+.pcard-p + .pcard-p{margin-top:6px}
+.pcard-p b{color:var(--gold-2);font-weight:600}
+.rate-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rate-tile{display:flex;flex-direction:column;gap:4px;padding:14px 15px;border-radius:16px;border:1px solid rgba(201,169,110,.28);background:rgba(5,10,20,.42);min-width:0}
+.rt-k{font-size:11.5px;color:var(--on-dark-3);letter-spacing:.02em}
+.rt-v{font-family:"Bodoni Moda",Georgia,"Pretendard",sans-serif;font-size:clamp(18px,4.4vw,24px);line-height:1.2;color:var(--gold-2);letter-spacing:.01em;word-break:keep-all}
+.rt-v.is-pending{font-family:"Pretendard",-apple-system,sans-serif;font-size:14px;font-weight:700;letter-spacing:-.01em}
+.rt-d{font-size:11px;color:var(--on-dark-3)}
+.micro-note{margin-top:12px;font-size:11.4px;color:var(--on-dark-3);line-height:1.6}
+.tick-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.tick-list li{display:flex;gap:9px;font-size:13px;color:var(--on-dark-2);line-height:1.6}
+.tick-list svg{width:15px;height:15px;flex:none;color:var(--gold-2);margin-top:3px}
+.p-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.p-actions.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.p-actions.two .btn{min-height:48px;padding:0 10px;font-size:13.2px;white-space:normal;line-height:1.3;border-radius:14px}
+@media (max-width:560px){ .p-actions.two{grid-template-columns:1fr} }
+.pform .pfield{margin-bottom:12px;min-width:0}
+.pform .fgrid{margin-bottom:12px}
+.pform .fgrid .pfield{margin-bottom:0}
+.w-last{margin-top:12px;padding:10px 12px;border:1px dashed rgba(201,169,110,.36);border-radius:12px;font-size:11.8px;color:var(--on-dark-2);line-height:1.55}
+.w-last b{color:var(--gold-2);font-weight:600}
+.shortcut-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.shortcut{
+  display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:16px;
+  border:1px solid rgba(244,241,234,.16);background:rgba(255,255,255,.03);text-decoration:none;
+  transition:border-color .22s,background .22s,transform .18s;
+}
+.shortcut:hover{border-color:rgba(201,169,110,.55);background:rgba(201,169,110,.08);transform:translateY(-1px)}
+.shortcut .sc-ico{width:34px;height:34px;flex:none;display:grid;place-items:center;color:var(--gold-2)}
+.shortcut .sc-ico svg{width:19px;height:19px}
+.shortcut.is-kakao .sc-ico{color:var(--kakao)}
+.shortcut .sc-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.shortcut b{font-size:13.6px;font-weight:700;color:#FBF8F2;letter-spacing:-.01em}
+.shortcut span{font-size:11.4px;color:var(--on-dark-3);line-height:1.45}
+.shortcut .arrow{margin-left:auto;color:rgba(244,241,234,.4);flex:none}
+.shortcut .arrow svg{width:15px;height:15px}
+
+/* ============ help view ============ */
+.help-grid{display:grid;gap:14px;min-width:0}
+@media (min-width:940px){ .help-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start} }
+.call-stack{display:flex;flex-direction:column;gap:9px}
+.call-btn{
+  display:flex;align-items:center;gap:13px;text-decoration:none;min-height:64px;
+  border:1px solid rgba(244,241,234,.16);border-radius:16px;padding:11px 15px;
+  background:rgba(255,255,255,.035);transition:border-color .25s,background .25s,transform .2s;
+}
+.call-btn:hover{transform:translateY(-1px);border-color:rgba(201,169,110,.55);background:rgba(201,169,110,.08)}
+.call-btn .ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid rgba(201,169,110,.4);color:var(--gold-2);background:rgba(201,169,110,.1)}
+.call-btn .ico svg{width:18px;height:18px}
+.call-btn .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.call-btn b{font-size:14.2px;color:#FBF8F2;font-weight:700;letter-spacing:-.01em}
+.call-btn span.d{font-size:11.6px;color:var(--on-dark-3)}
+.call-btn .arrow{margin-left:auto;color:rgba(244,241,234,.4);flex:none}
+.call-btn .arrow svg{width:15px;height:15px}
+.call-btn.is-corp{border-color:rgba(201,169,110,.42);background:rgba(201,169,110,.1)}
+.call-btn.is-kakao .ico{border-color:rgba(254,229,0,.45);color:var(--kakao);background:rgba(254,229,0,.1)}
+.contact-meta{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.contact-meta div{display:flex;gap:10px;font-size:13px;color:var(--on-dark-2);line-height:1.7}
+.contact-meta svg{width:15px;height:15px;flex:none;margin-top:3px;color:var(--gold-2)}
+.contact-meta b{color:var(--on-dark);font-weight:600}
+.saved-hint{font-size:11.5px;color:var(--gold-2);margin-top:10px;display:flex;align-items:center;gap:6px;opacity:0;transition:opacity .3s}
+.saved-hint.on{opacity:1}
+.saved-hint svg{width:12px;height:12px;flex:none}
+.send-btn{
+  margin-top:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
+  padding:0 14px;border-radius:14px;text-decoration:none;font-size:14.5px;font-weight:700;
+  background:linear-gradient(180deg,#F1DFB6,#D3B077 55%,#B4914F);color:#1B1305;border:0;
+  box-shadow:0 14px 30px -18px rgba(201,169,110,.9);transition:filter .2s;
+}
+.send-btn:hover{filter:brightness(1.05)}
+.send-btn svg{width:15px;height:15px}
+
+/* ============ lineup (7) ============ */
+.lineup{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:620px){ .lineup{grid-template-columns:repeat(2,minmax(0,1fr))} .svc-card:last-child{grid-column:span 2} }
+@media (min-width:1000px){ .lineup{grid-template-columns:repeat(4,minmax(0,1fr))} .svc-card:last-child{grid-column:span 2} }
+.svc-card{position:relative;display:flex;flex-direction:column;gap:9px;min-width:0;background:linear-gradient(165deg,var(--panel) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:18px;padding:20px 18px;transition:border-color .25s ease,transform .25s ease}
+.svc-card:hover{border-color:rgba(201,169,110,.5);transform:translateY(-2px)}
+.svc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.svc-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;border:1px solid rgba(201,169,110,.36);background:rgba(201,169,110,.09);color:var(--gold-2)}
+.svc-ico svg{width:22px;height:22px}
+.svc-no{font-family:"Bodoni Moda",Georgia,serif;font-size:12.5px;letter-spacing:.1em;color:var(--gold-3)}
+.svc-card h3{font-size:16px;font-weight:700;letter-spacing:-.02em;color:var(--on-dark);line-height:1.4}
+.svc-card p{font-size:13px;line-height:1.7;color:var(--on-dark-2)}
+
+/* ============ benchmark ============ */
+.bench{
+  border:1px solid rgba(201,169,110,.32);border-radius:22px;padding:clamp(18px,3.2vw,30px);
+  background:linear-gradient(160deg,#182B47 0%,#0D1A31 70%);box-shadow:var(--shadow-soft);
+}
+.bench-head h3{font-size:clamp(18px,3.8vw,24px);font-weight:800;letter-spacing:-.03em;line-height:1.35;color:#FBF8F2}
+.bench-head p{margin-top:10px;font-size:13.4px;color:var(--on-dark-2);line-height:1.8;max-width:60em}
+.bench-grid{display:grid;gap:12px;margin-top:18px}
+@media (min-width:900px){ .bench-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.bench-col{border:1px solid var(--line);border-radius:16px;padding:16px 16px 17px;background:rgba(255,255,255,.025);min-width:0;display:flex;flex-direction:column;gap:8px}
+.bench-col.is-key{border-color:rgba(201,169,110,.6);background:linear-gradient(170deg,rgba(201,169,110,.16),rgba(201,169,110,.04))}
+.bench-tag{font-size:10.8px;font-weight:700;letter-spacing:.06em;color:var(--gold-2)}
+.bench-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.bench-col li{display:flex;gap:8px;font-size:12.9px;color:var(--on-dark-2);line-height:1.6}
+.bench-col li svg{width:14px;height:14px;flex:none;color:var(--gold-2);margin-top:3px}
+.bench-col li span{flex:1;min-width:0}
+.bench-col li b{color:#FBF8F2;font-weight:600}
+.bench-col h4{font-size:clamp(16px,3.4vw,19px);font-weight:800;letter-spacing:-.025em;line-height:1.4;color:#FBF8F2}
+.bench-col p{font-size:12.9px;color:var(--on-dark-2);line-height:1.72}
+.bench-note{margin-top:12px;font-size:11.2px;color:var(--on-dark-3);line-height:1.6}
+
+/* ============ trust 6 ============ */
+.trust-grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:680px){ .trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:1000px){ .trust-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.tp{display:flex;gap:13px;align-items:flex-start;min-width:0;background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tp-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;border:1px solid rgba(201,169,110,.34);background:rgba(201,169,110,.08);color:var(--gold-2)}
+.tp-ico svg{width:20px;height:20px}
+.tp h3{font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.45;color:var(--on-dark)}
+.tp p{margin-top:4px;font-size:12.8px;line-height:1.7;color:var(--on-dark-2)}
+
+/* ============ why ============ */
+.why-grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){ .why-grid{grid-template-columns:1fr 1fr} }
+.why-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,26px);display:flex;flex-direction:column;gap:10px;min-width:0}
+.why-ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;border:1px solid rgba(201,169,110,.36);color:var(--gold-2);background:rgba(201,169,110,.08)}
+.why-ico svg{width:21px;height:21px}
+.why-card h3{font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.45;color:var(--on-dark)}
+.why-card p{font-size:13.2px;color:var(--on-dark-2);line-height:1.75}
+.why-note{margin-top:14px;display:flex;gap:10px;align-items:flex-start;font-size:12.8px;color:var(--on-dark-2);line-height:1.7;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
+.why-note svg{width:15px;height:15px;flex:none;color:var(--gold-2);margin-top:3px}
+
+/* ============ process ============ */
+.steps{display:grid;gap:0;counter-reset:step}
+@media (min-width:880px){ .steps{grid-template-columns:repeat(4,1fr);gap:clamp(10px,2vw,24px)} }
+.step{position:relative;padding:0 0 22px 42px}
+@media (min-width:880px){ .step{padding:0} }
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:13px;top:32px;bottom:-4px;width:1px;background:linear-gradient(180deg,rgba(201,169,110,.45),rgba(201,169,110,.08))}
+@media (min-width:880px){ .step::before{left:0;right:0;top:10px;bottom:auto;height:1px;width:auto;background:linear-gradient(90deg,rgba(201,169,110,.45),rgba(201,169,110,.08))} }
+.step:last-child::before{display:none}
+.step-no{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:"Bodoni Moda",Georgia,serif;font-size:12px;color:var(--gold-2);background:rgba(255,255,255,.04);border:1px solid rgba(201,169,110,.4)}
+@media (min-width:880px){ .step-no{position:static;margin-bottom:18px;width:42px;height:42px;font-size:14px} }
+.step h3{font-size:15px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px;color:var(--on-dark)}
+.step p{font-size:13px;color:var(--on-dark-2);line-height:1.75}
+
+/* ============ faq ============ */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;position:relative;display:flex;align-items:center;min-height:58px;padding:14px 34px 14px 0;font-size:14.5px;font-weight:600;letter-spacing:-.02em;color:var(--on-dark)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;border-right:1.6px solid var(--gold-2);border-bottom:1.6px solid var(--gold-2);transform:translateY(-70%) rotate(45deg);transition:transform .25s ease}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+.faq p{padding:0 0 20px;font-size:13.5px;color:var(--on-dark-2);line-height:1.8;max-width:60em}
+
+/* ============ footer ============ */
+.footer{background:#070E1B;color:var(--on-dark);padding:clamp(28px,4.6vw,46px) 0 clamp(20px,3.6vw,30px)}
+.footer-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid rgba(201,169,110,.2)}
+.footer-brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-height:44px}
+.footer-badge{width:46px;height:46px;flex:none;border-radius:13px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 1px rgba(201,169,110,.6)}
+.footer-badge .logo-crop{width:36px}
+.footer-brand .brand-latin{font-size:15px}
+.footer-tel{font-family:"Bodoni Moda",Georgia,serif;font-size:19px;color:var(--gold-2);text-decoration:none;letter-spacing:.03em;min-height:44px;display:inline-flex;align-items:center}
+.f-info{margin-top:16px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11.8px;color:var(--on-dark-3);line-height:1.8}
+.f-info b{color:rgba(244,241,234,.46);font-weight:500;margin-right:2px}
+.f-info a{color:var(--gold-2);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.f-copy{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:11px;color:rgba(244,241,234,.42);letter-spacing:.02em}
+.f-note{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid rgba(201,169,110,.3);color:rgba(226,207,160,.85);font-size:10.5px}
+
+@media (max-width:380px){
+  .brand-kr{display:none}
+  .brand-latin{font-size:14px;letter-spacing:.18em}
+  .brand-badge{width:40px;height:40px}
+  .brand-badge .logo-crop{width:32px}
+  .head-call{padding:0 12px;font-size:12.5px}
+  .hero-cta .btn{width:100%}
+  .hero-tab{padding:0 13px;font-size:12.5px}
+  .tab{font-size:10px}
+  .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .qtile{padding:12px 10px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-panel,.sheet{animation:none}
+  .btn,.track,.svc-card,.call-btn,.send-btn,.qtile,.chip,.shortcut{transition:none}
+}
+</style>
+</head>
+<body data-view="home">
+
+<!-- ================= APP BAR ================= -->
+<header class="appbar" id="hd">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="굿데이 대리운전 홈">
+      <span class="brand-badge" aria-hidden="true">
+        <span class="logo-crop"><img src="logo.png" alt="" width="1024" height="1024"></span>
+      </span>
+      <span class="brand-word">
+        <span class="brand-latin">GOOD DAY</span>
+        <span class="brand-kr">대리운전 · 법인 의전</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="주요 화면">
+      <a href="#home" data-tab="home">홈</a>
+      <a href="#call" data-tab="call">호출</a>
+      <a href="#quote" data-tab="quote">견적</a>
+      <a href="#points" data-tab="points">혜택·적립</a>
+      <a href="#help" data-tab="help">안내·신고</a>
+    </nav>
+    <a class="head-call" href="tel:1666-7989">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.4a12 12 0 0 0 5.9 5.9l1.4-1.9 3.9 1.5v2.2a2.1 2.1 0 0 1-2.3 2.1C10.6 18.1 5.9 13.4 4.5 5.8A2.1 2.1 0 0 1 6.6 3.5Z"/></svg>
+      <span>1666-7989</span>
+    </a>
+  </div>
+</header>
+
+<main class="app" id="top">
+
+<!-- ============================================================
+     VIEW · HOME
+     ============================================================ -->
+<section class="view" id="view-home" data-view="home">
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Good Day · VIP Chauffeur Service</p>
+
+        <div class="hero-tabs" role="tablist" aria-label="서비스 선택">
+          <button class="hero-tab" role="tab" type="button" id="tab-corp" aria-selected="true" aria-controls="panel-corp" data-track-set="corp">
+            <span class="dot" aria-hidden="true"></span>법인 전담 대리
+          </button>
+          <button class="hero-tab" role="tab" type="button" id="tab-gen" aria-selected="false" aria-controls="panel-gen" data-track-set="gen" tabindex="-1">
+            <span class="dot" aria-hidden="true"></span>일반 대리운전
+          </button>
+        </div>
+
+        <div class="hero-panel" id="panel-corp" role="tabpanel" aria-labelledby="tab-corp">
+          <h1 class="hero-h1">자격증을 갖춘<br><em>법인대리기사</em>가<br>모여 있습니다</h1>
+          <p class="hero-lead">
+            <strong>법인회사는 안심하고 불러주세요.</strong> 의전·안전·기밀 유지 교육과 자격 검정을 통과한 기사만
+            굿데이 법인대리기사로 배차됩니다. 임원 수행, 법인차량 대리운행, 야간·외곽 이동까지 한 번의 호출로 준비합니다.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#call">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5V11l2-5.2A2.4 2.4 0 0 1 8.8 4.3h6.4a2.4 2.4 0 0 1 2.3 1.5l2 5.2v5.5"/><path d="M3 16.5h18"/><circle cx="7.6" cy="17.8" r="1.5"/><circle cx="16.4" cy="17.8" r="1.5"/><path d="M5.4 11h13.2"/></svg>
+              원터치 배차 호출
+            </a>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C7.03 4 3 7.2 3 11.14c0 2.42 1.53 4.56 3.9 5.9-.17 1.02-.66 2.36-1.32 3.2-.1.13.02.32.18.27 1.63-.5 3.2-1.24 4.28-1.82.63.12 1.28.18 1.96.18 4.97 0 9-3.2 9-7.14C21 7.2 16.97 4 12 4Z"/></svg>
+              카톡 24시 배차실
+            </a>
+            <a class="btn btn-ghost" href="tel:1666-7989">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.4a12 12 0 0 0 5.9 5.9l1.4-1.9 3.9 1.5v2.2a2.1 2.1 0 0 1-2.3 2.1C10.6 18.1 5.9 13.4 4.5 5.8A2.1 2.1 0 0 1 6.6 3.5Z"/></svg>
+              전화 1666-7989
+            </a>
+          </div>
+          <ul class="hero-badges">
+            <li><b>자격 인증</b><span>검정 통과 기사단</span></li>
+            <li><b>대리운전자 보험 100%</b><span>배차마다 적용</span></li>
+            <li><b>월 단위 후불 정산</b><span>세금계산서 발행</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-panel" id="panel-gen" role="tabpanel" aria-labelledby="tab-gen" hidden>
+          <h1 class="hero-h1">오늘 밤도<br><em>믿고 부르는</em><br>대리운전</h1>
+          <p class="hero-lead">
+            <strong>법인이 아니어도 같은 기준으로 부릅니다.</strong> 경력과 신원이 확인된 기사가
+            술자리 뒤, 야근 뒤, 새벽 귀가길까지 안전하게 모셔다 드립니다. 요금은 부르기 전에 미리 확인하실 수 있습니다.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#call">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5V11l2-5.2A2.4 2.4 0 0 1 8.8 4.3h6.4a2.4 2.4 0 0 1 2.3 1.5l2 5.2v5.5"/><path d="M3 16.5h18"/><circle cx="7.6" cy="17.8" r="1.5"/><circle cx="16.4" cy="17.8" r="1.5"/><path d="M5.4 11h13.2"/></svg>
+              원터치 배차 호출
+            </a>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C7.03 4 3 7.2 3 11.14c0 2.42 1.53 4.56 3.9 5.9-.17 1.02-.66 2.36-1.32 3.2-.1.13.02.32.18.27 1.63-.5 3.2-1.24 4.28-1.82.63.12 1.28.18 1.96.18 4.97 0 9-3.2 9-7.14C21 7.2 16.97 4 12 4Z"/></svg>
+              카톡 24시 배차실
+            </a>
+            <a class="btn btn-ghost" href="tel:1666-7989">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.4a12 12 0 0 0 5.9 5.9l1.4-1.9 3.9 1.5v2.2a2.1 2.1 0 0 1-2.3 2.1C10.6 18.1 5.9 13.4 4.5 5.8A2.1 2.1 0 0 1 6.6 3.5Z"/></svg>
+              전화 1666-7989
+            </a>
+          </div>
+          <ul class="hero-badges">
+            <li><b>신원 확인</b><span>검증된 기사</span></li>
+            <li><b>요금 사전 안내</b><span>부르기 전 확인</span></li>
+            <li><b>24시간 접수</b><span>전화 · 카카오톡</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hero-mark">
+        <figure class="logo-plaque">
+          <img src="logo.png" alt="굿데이 대리운전 로고" width="1024" height="1024">
+        </figure>
+        <p class="plaque-cap"><b>GOOD DAY DRIVERS</b><br>의전 · 안전 · 기밀, 같은 기준의 기사단</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK TILES -->
+  <div class="wrap quick">
+    <div class="quick-grid" aria-label="빠른 메뉴">
+      <a class="qtile" href="#call">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5V11l2-5.2A2.4 2.4 0 0 1 8.8 4.3h6.4a2.4 2.4 0 0 1 2.3 1.5l2 5.2v5.5"/><path d="M3 16.5h18"/><circle cx="7.6" cy="17.8" r="1.5"/><circle cx="16.4" cy="17.8" r="1.5"/><path d="M5.4 11h13.2"/></svg>
+        <b>배차 호출</b><span>원터치 접수</span>
+      </a>
+      <a class="qtile" href="#mileage">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.4l1.4 3 3.1.4-2.3 2.2.6 3.1L12 14.6l-2.8 1.5.6-3.1-2.3-2.2 3.1-.4Z"/></svg>
+        <b>적립·출금</b><span>마일리지</span>
+      </a>
+      <a class="qtile" href="#quote">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>
+        <b>예상 견적</b><span>요금 계산</span>
+      </a>
+      <a class="qtile" href="#referral">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V12"/><path d="M12 8v12.5"/><path d="M12 8c-1.5-3.5-6-3.5-6-1s4 1 6 1Zm0 0c1.5-3.5 6-3.5 6-1s-4 1-6 1Z"/></svg>
+        <b>추천 이벤트</b><span>친구·법인</span>
+      </a>
+      <a class="qtile" href="#report">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 3.5V5.5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+        <b>불편신고</b><span>고객센터</span>
+      </a>
+      <button class="qtile js-open-install" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M12 7v6M9.6 10.6 12 13l2.4-2.4"/><path d="M9.5 17.5h5"/></svg>
+        <b>홈 화면 추가</b><span>앱 아이콘</span>
+      </button>
+    </div>
+
+    <!-- INSTALL BANNER (dismissible) -->
+    <div class="install-banner" id="installBanner">
+      <span class="ib-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M12 7v6M9.6 10.6 12 13l2.4-2.4"/><path d="M9.5 17.5h5"/></svg></span>
+      <div class="ib-txt"><b>홈 화면에 굿데이 앱 아이콘을 추가해 보세요</b><span>브라우저에서 열었다면 홈 화면에 두고 한 번에 열 수 있습니다.</span></div>
+      <button class="btn btn-ghost btn-sm js-open-install" type="button">방법 보기</button>
+      <button class="ib-x" type="button" id="installDismiss" aria-label="안내 닫기">×</button>
+    </div>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <section class="strip" aria-label="핵심 운영 기준">
+    <div class="wrap">
+      <div class="strip-grid">
+        <div class="strip-item">
+          <span class="k">4<span>단계</span></span>
+          <span class="t">검증된 기사만 배차</span>
+          <span class="d">서류 · 교육 · 검정 · 점검</span>
+        </div>
+        <div class="strip-item">
+          <span class="k">100<span>%</span></span>
+          <span class="t">대리운전자 보험 가입</span>
+          <span class="d">사고 책임 · 범칙금 사후 보상</span>
+        </div>
+        <div class="strip-item">
+          <span class="k">월 1<span>회</span></span>
+          <span class="t">후불 정산 · 세금계산서</span>
+          <span class="d">임원·부서별 이용 내역 제공</span>
+        </div>
+        <div class="strip-item">
+          <span class="k">24<span>h</span></span>
+          <span class="t">전화 · 카톡 배차</span>
+          <span class="d">카카오톡 채널 연중무휴</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TWO TRACKS -->
+  <section class="section" id="service">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Two Services</span>
+        <h2>법인은 법인대로,<br>일반은 일반대로</h2>
+        <p>두 가지를 함께 운영합니다. 같은 회사, 같은 기준의 기사단이지만 준비하는 방식은 다릅니다.
+          임원 수행과 법인 정산이 필요하시면 <b>법인 전담</b>, 오늘 밤 편히 귀가하실 분은 <b>일반 대리</b>로 불러 주세요.</p>
+      </div>
+
+      <div class="tracks">
+        <article class="track is-corp">
+          <span class="track-tag">법인 전담 대리</span>
+          <h3>임원 수행과 법인차량을<br>전담하는 기사</h3>
+          <p class="sub">의전·매너·기밀 유지 교육을 마치고 자격 검정을 통과한 기사만 배차합니다.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>제네시스·벤츠·BMW 등 고급·수입차 운행 경력</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>승하차 의전, 비서실·수행원과의 사전 협의</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>월 단위 후불 정산 · 전자세금계산서</li>
+          </ul>
+          <div class="price-line"><span>5km 이내 기본</span><b>20,000원~</b></div>
+          <div class="track-actions">
+            <a class="btn btn-gold" href="#call">법인 기사 호출</a>
+            <a class="btn btn-line" href="#quote">견적 계산</a>
+          </div>
+        </article>
+
+        <article class="track is-gen">
+          <span class="track-tag">일반 대리운전</span>
+          <h3>오늘 밤, 편하게<br>귀가하는 대리운전</h3>
+          <p class="sub">법인 계약이 없어도 부를 수 있습니다. 신원과 경력이 확인된 기사가 배차됩니다.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>부르기 전 요금 안내, 도착 후 추가 청구 없음</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>심야·새벽, 비 오는 날에도 접수</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>카드·현금 결제, 필요하면 현금영수증</li>
+          </ul>
+          <div class="price-line"><span>5km 이내 기본</span><b>15,000원~</b></div>
+          <div class="track-actions">
+            <a class="btn btn-gold" href="#call">일반 기사 호출</a>
+            <a class="btn btn-line" href="#quote">요금 계산</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL SECTION -->
+  <section class="section section-tight" id="install">
+    <div class="wrap">
+      <div class="install-card">
+        <div class="ic-head">
+          <span class="ic-logo" aria-hidden="true"><span class="logo-crop"><img src="logo.png" alt="" width="1024" height="1024"></span></span>
+          <div>
+            <h3>홈 화면에 굿데이 앱 아이콘 추가</h3>
+            <p>앱을 따로 설치하지 않아도, 홈 화면에 GD 아이콘을 두고 한 번에 열 수 있습니다.</p>
+          </div>
+        </div>
+        <ol class="ic-steps">
+          <li><b>아이폰 · Safari</b><span>공유 버튼 → <em>홈 화면에 추가</em> → <em>추가</em></span></li>
+          <li><b>안드로이드 · Chrome</b><span>오른쪽 위 <em>메뉴(점 3개)</em> → <em>홈 화면에 추가</em>(또는 <em>앱 설치</em>) → <em>추가</em></span></li>
+          <li><b>앱 안에서 열었을 때</b><span>카카오톡 등 다른 앱의 브라우저라면 <em>다른 브라우저로 열기</em> 후 위 방법을 따라 해 주세요.</span></li>
+        </ol>
+        <div class="ic-actions">
+          <button class="btn btn-gold" type="button" id="installOpen2">추가 방법 크게 보기</button>
+          <a class="btn btn-ghost" href="#call">바로 배차 호출하기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME TEASER: QUOTE + POINTS -->
+  <section class="section section-tight">
+    <div class="wrap">
+      <div class="tracks">
+        <article class="track">
+          <span class="track-tag" style="color:#1B1305;background:linear-gradient(180deg,var(--gold-2),var(--gold))">예상 견적</span>
+          <h3>30초면 월 예산이<br>나옵니다</h3>
+          <p class="sub">이용 구분·구간·월 이용 건수만 고르시면 예상 금액이 바로 나옵니다. 법인은 월 단위, 일반은 1회 기준입니다.</p>
+          <div class="track-actions">
+            <a class="btn btn-gold" href="#quote">견적 계산하기</a>
+          </div>
+        </article>
+        <article class="track">
+          <span class="track-tag" style="color:#CFDDF4;background:rgba(110,145,200,.16);border:1px solid rgba(130,160,210,.4)">혜택·적립</span>
+          <h3>적립·출금·추천을<br>한 곳에서</h3>
+          <p class="sub">VIP 마일리지 적립 안내, 적립금 조회 요청, 출금 신청, 친구·법인 추천 등록을 카톡 배차실로 바로 접수하세요.</p>
+          <div class="track-actions">
+            <a class="btn btn-gold" href="#points">혜택·적립 보기</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============================================================
+     VIEW · CALL (원터치 배차 호출)
+     ============================================================ -->
+<section class="view" id="view-call" data-view="call" hidden>
+  <div class="wrap view-pad">
+    <header class="page-head">
+      <span class="kicker">One-Touch Dispatch</span>
+      <h2 class="page-title">원터치 배차 호출</h2>
+      <p class="page-lead">출발지와 도착지만 적어 주세요. <b>카톡 배차실로 바로 접수</b>를 누르면 배차 내용이 복사되며 카톡 1:1 배차실이 열립니다. 전화가 편하시면 <b>1666-7989</b>로 바로 거세요.</p>
+    </header>
+
+    <div class="dispatch-wrap">
+      <!-- FORM -->
+      <form class="form-card dform" id="dispatchForm" novalidate autocomplete="on" onsubmit="return false;">
+        <div class="dfield">
+          <span class="lbl">이용 구분</span>
+          <div class="seg c2" role="group" aria-label="이용 구분">
+            <button class="seg-btn" type="button" data-track-set="corp" aria-pressed="true">법인 전담<small>월 단위 후불</small></button>
+            <button class="seg-btn" type="button" data-track-set="gen" aria-pressed="false">일반 대리<small>건별 정산</small></button>
+          </div>
+        </div>
+
+        <div class="dfield">
+          <label class="lbl" for="dFrom">출발지</label>
+          <div class="in-row">
+            <input class="f-in" id="dFrom" data-dkey="dispatch.from" type="text" placeholder="예) 용인시청, 회사 사옥" autocomplete="off" enterkeyhint="next">
+            <button class="star-btn" type="button" data-star="from" aria-label="이 주소를 즐겨찾기에 저장" aria-expanded="false" aria-controls="saveFrom">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 17.1l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8Z"/></svg>
+            </button>
+          </div>
+          <div class="fav-save" id="saveFrom" hidden></div>
+          <div class="fav-row" data-fav-target="from"></div>
+        </div>
+
+        <div class="dfield">
+          <label class="lbl" for="dTo">도착지</label>
+          <div class="in-row">
+            <input class="f-in" id="dTo" data-dkey="dispatch.to" type="text" placeholder="예) 서울 강남역, 인천국제공항" autocomplete="off" enterkeyhint="next">
+            <button class="star-btn" type="button" data-star="to" aria-label="이 주소를 즐겨찾기에 저장" aria-expanded="false" aria-controls="saveTo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 17.1l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8Z"/></svg>
+            </button>
+          </div>
+          <div class="fav-save" id="saveTo" hidden></div>
+          <div class="fav-row" data-fav-target="to"></div>
+        </div>
+
+        <div class="dfield">
+          <span class="lbl">출발 시간</span>
+          <div class="seg c2" role="group" aria-label="출발 시간">
+            <button class="seg-btn" type="button" data-when="now" aria-pressed="true">지금 바로<small>즉시 배차</small></button>
+            <button class="seg-btn" type="button" data-when="later" aria-pressed="false">예약 시간<small>날짜·시간 지정</small></button>
+          </div>
+          <div class="when-later" id="whenLater" hidden>
+            <div class="fgrid two">
+              <div>
+                <label class="f-lbl" for="dDate">예약 날짜</label>
+                <input class="f-in" id="dDate" data-dkey="dispatch.date" type="date">
+              </div>
+              <div>
+                <label class="f-lbl" for="dTime">예약 시간</label>
+                <input class="f-in" id="dTime" data-dkey="dispatch.time" type="time">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dfield">
+          <label class="lbl" for="dVehicle">차량번호 <span class="opt">(선택)</span></label>
+          <input class="f-in" id="dVehicle" data-dkey="dispatch.vehicle" type="text" placeholder="예) 12가 3456" autocomplete="off">
+        </div>
+
+        <div class="dfield">
+          <label class="lbl" for="dMemo">요청사항 <span class="opt">(선택)</span></label>
+          <textarea class="f-in" id="dMemo" data-dkey="dispatch.memo" rows="2" placeholder="예) 임원 수행 · 정장 기사 · 제네시스 G90"></textarea>
+        </div>
+
+        <p class="form-alert" id="dAlert" role="alert" hidden></p>
+
+        <div class="d-actions">
+          <a class="btn btn-kakao btn-block" id="dKakao" data-copy="dispatch" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C7.03 4 3 7.2 3 11.14c0 2.42 1.53 4.56 3.9 5.9-.17 1.02-.66 2.36-1.32 3.2-.1.13.02.32.18.27 1.63-.5 3.2-1.24 4.28-1.82.63.12 1.28.18 1.96.18 4.97 0 9-3.2 9-7.14C21 7.2 16.97 4 12 4Z"/></svg>
+            카톡 배차실로 바로 접수
+          </a>
+          <div class="d-actions-row">
+            <a class="btn btn-gold" href="tel:1666-7989">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.4a12 12 0 0 0 5.9 5.9l1.4-1.9 3.9 1.5v2.2a2.1 2.1 0 0 1-2.3 2.1C10.6 18.1 5.9 13.4 4.5 5.8A2.1 2.1 0 0 1 6.6 3.5Z"/></svg>
+              1666-7989 바로 전화
+            </a>
+            <button class="btn btn-ghost" type="button" data-copy="dispatch">내용만 복사</button>
+          </div>
+        </div>
+        <div class="d-foot">
+          <span class="note">입력한 내용은 이 기기에만 저장됩니다. 카톡·전화로 보내신 내용만 배차실에 전달됩니다.</span>
+          <button class="linkbtn" type="button" id="dReset">입력 지우기</button>
+        </div>
+      </form>
+
+      <!-- PREVIEW -->
+      <aside class="preview-card" aria-label="보낼 내용 미리보기">
+        <div class="pv-head">
+          <h3>보낼 내용 미리보기</h3>
+          <span class="pv-badge">KAKAO</span>
+        </div>
+        <pre class="pv-text" id="dSummary" tabindex="0" aria-live="polite"></pre>
+        <div class="pv-foot">
+          <button class="btn btn-ghost btn-sm" type="button" data-copy="dispatch">복사</button>
+          <p class="pv-hint"><b>‘카톡 배차실로 바로 접수’</b>를 누르면 이 내용이 클립보드에 복사되고 카톡 1:1 배차실이 열립니다. 열린 채팅방에 붙여넣어 보내 주세요.</p>
+        </div>
+        <ul class="pv-tips">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg><span>자주 가는 곳은 <b style="color:#F7F3E8;font-weight:600">★</b> 버튼으로 저장해 두면 한 번에 채워집니다.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg><span>배차 확정 시 기사님 실명·연락처·자격 정보를 문자로 보내 드립니다.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg><span>24시간 연중무휴 · 전화 1666-7989 · 카톡 배차실 <b style="color:#F7F3E8;font-weight:600">@굿데이 대리운전</b></span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VIEW · QUOTE
+     ============================================================ -->
+<section class="view" id="view-quote" data-view="quote" hidden>
+  <div class="wrap view-pad">
+    <header class="page-head">
+      <span class="kicker">Rate &amp; Estimate</span>
+      <h2 class="page-title">이용 요금과 예상 견적</h2>
+      <p class="page-lead">부르시기 전에 대략의 금액을 먼저 확인해 보세요. 법인은 한 달 이용 건수로, 일반은 편도 한 번 기준으로 계산합니다.</p>
+    </header>
+
+    <div class="quote-wrap">
+      <div class="rate-col">
+        <div class="rate-card">
+          <h3>구간 정액 요금 기준</h3>
+          <p class="cap">시안용 예시 요금입니다 · 실제 계약 요금은 상담으로 확정됩니다</p>
+          <div class="rate-band" role="table" aria-label="구간별 정액 요금 예시">
+            <div class="rate-band-row head" role="row">
+              <span role="columnheader">구간</span><span role="columnheader">법인</span><span role="columnheader">일반</span>
+            </div>
+            <div class="rate-band-row" role="row">
+              <span role="cell"><b>용인 기본</b><i>5km 이내</i></span><span role="cell" class="gold">20,000원</span><span role="cell">15,000원</span>
+            </div>
+            <div class="rate-band-row" role="row">
+              <span role="cell"><b>용인·수원</b><i>5~15km</i></span><span role="cell" class="gold">35,000원</span><span role="cell">30,000원</span>
+            </div>
+            <div class="rate-band-row" role="row">
+              <span role="cell"><b>서울·강남</b><i>15~30km</i></span><span role="cell" class="gold">55,000원</span><span role="cell">48,000원</span>
+            </div>
+            <div class="rate-band-row" role="row">
+              <span role="cell"><b>공항·장거리</b><i>구간 협의</i></span><span role="cell" class="gold">90,000원~</span><span role="cell">80,000원~</span>
+            </div>
+          </div>
+          <dl>
+            <div class="rate-row"><dt>심야·새벽 (22:00~04:00)</dt><dd>20% 할증</dd></div>
+            <div class="rate-row"><dt>추가 청구</dt><dd>없음 · 안내 금액으로 정산</dd></div>
+            <div class="rate-row"><dt>법인 정산</dt><dd>월 단위 후불 · 세금계산서</dd></div>
+          </dl>
+          <p class="rate-note">부르기 전에 구간 정액으로 안내하고, 날씨·요일에 따라 금액이 바뀌지 않습니다. 심야 할증도 미리 알려 드리며
+            도착 후 추가 청구는 없습니다. 법인 계약은 월 이용 건수에 따라 협의 할인이 적용됩니다. (예시 기준이며 실제와 다를 수 있습니다.)</p>
+        </div>
+
+        <div class="perk-card">
+          <h4>법인 계약 시 함께 드리는 것</h4>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>월 단위 후불 정산 · 전자세금계산서 일괄 발행</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>임직원 명단 등록 · 부서별 이용 한도 설정</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>부서·임직원별 이용 내역서 제공</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>배차 확정 시 기사 실명·연락처·자격 정보 문자 안내</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>배차 전 보험 적용 여부 확인</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>법인 전담 배차 담당자 지정</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="calc" aria-labelledby="calc-title">
+        <div class="calc-head">
+          <div>
+            <h3 id="calc-title">굿데이 견적 계산기</h3>
+            <p>어디로, 얼마나 자주 모시는지만 고르시면 예상 금액이 바로 나옵니다.</p>
+          </div>
+          <span class="badge">ESTIMATE</span>
+        </div>
+
+        <div class="field">
+          <span class="lbl">이용 구분</span>
+          <div class="seg c2" role="group" aria-label="이용 구분">
+            <button class="seg-btn" type="button" data-track-set="corp" aria-pressed="true">
+              법인 전담<small>월 단위 후불</small>
+            </button>
+            <button class="seg-btn" type="button" data-track-set="gen" aria-pressed="false">
+              일반 대리<small>건별 정산</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="field" id="field-distance">
+          <span class="lbl">이동 구간 · 용도</span>
+          <div class="seg c4" role="group" aria-label="이동 구간">
+            <button class="seg-btn" type="button" data-dist="short" aria-pressed="false">용인 기본<small>5km 이내</small></button>
+            <button class="seg-btn" type="button" data-dist="mid" aria-pressed="true">용인·수원<small>5~15km</small></button>
+            <button class="seg-btn" type="button" data-dist="long" aria-pressed="false">서울·강남<small>15~30km</small></button>
+            <button class="seg-btn" type="button" data-dist="wide" aria-pressed="false">공항·장거리<small>구간 협의</small></button>
+          </div>
+          <p class="seg-hint" id="distHint">용인·수원·경기 남부 기본 구간 · 예) 수지·기흥·광교</p>
+        </div>
+
+        <div class="field" id="field-count">
+          <span class="lbl">월 예상 이용 건수</span>
+          <div class="seg c4" role="group" aria-label="월 이용 건수">
+            <button class="seg-btn" type="button" data-count="10" aria-pressed="false">10건 이내<small>주 2~3건</small></button>
+            <button class="seg-btn" type="button" data-count="20" aria-pressed="true">20건 내외<small>주 4~5건</small></button>
+            <button class="seg-btn" type="button" data-count="40" aria-pressed="false">40건 내외<small>매일 1~2건</small></button>
+            <button class="seg-btn" type="button" data-count="80" aria-pressed="false">80건 이상<small>매일 3건+</small></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="switch">
+            <span>야간 접대·회식 호출이 잦다 <span style="opacity:.6">(22:00~04:00)</span></span>
+            <button type="button" id="nightToggle" aria-pressed="false" aria-label="심야 할증 적용"></button>
+          </div>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <p class="cap" id="result-cap">예상 월 예산</p>
+          <p class="amt"><span id="amount">0</span><em>원</em></p>
+          <p class="sub" id="result-sub"></p>
+          <p class="pick"><span>선택한 조건</span><b id="calcPick"></b></p>
+        </div>
+
+        <div class="calc-cta">
+          <a class="btn btn-gold" href="tel:1666-7989" id="calcCall">법인 조건으로 전화 문의</a>
+          <a class="btn btn-kakao" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener" id="calcKakao" data-copy="calc">카톡으로 이 조건 문의</a>
+        </div>
+        <p class="calc-copy" id="calcCopyHint">카톡 문의를 누르시면 위 <b>선택한 조건</b>이 복사되고 배차실 채팅이 열립니다. 붙여넣어 보내 주세요.</p>
+        <p class="calc-note">※ 시안용 예상 금액입니다 · 실제 요금은 상담으로 확정됩니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VIEW · POINTS (혜택·적립)
+     ============================================================ -->
+<section class="view" id="view-points" data-view="points" hidden>
+  <div class="wrap view-pad">
+    <div class="points-wrap">
+      <header class="page-head">
+        <span class="kicker">VIP Points &amp; Benefits</span>
+        <h2 class="page-title">혜택·적립</h2>
+        <p class="page-lead">굿데이를 자주 부르실수록 쌓이는 <b>VIP 마일리지</b>와 <b>법인 후불 정산</b>, <b>친구·법인 추천</b>까지 한 곳에서 확인하고 카톡 배차실로 바로 신청하세요.</p>
+      </header>
+
+      <div class="pcol">
+
+        <!-- 1. 마일리지 적립 안내 -->
+        <section class="pcard is-feature" id="mileage" aria-labelledby="mileage-t">
+          <div class="pcard-top">
+            <h3 id="mileage-t">VIP 마일리지 적립</h3>
+            <span class="status status-soon" data-status-for="mileage">준비 중</span>
+          </div>
+          <p class="pcard-p">이용하실 때마다 이용 금액의 일부를 <b>VIP 마일리지</b>로 적립해 드립니다. 개인·단골 고객은 적립한 마일리지를 출금 신청할 수 있고, 법인 고객은 월 단위 후불 정산과 함께 이용 내역을 받아 보실 수 있습니다.</p>
+          <div class="rate-tiles">
+            <div class="rate-tile">
+              <span class="rt-k">전화 접수 적립률</span>
+              <b class="rt-v" data-benefit="mileageCallPct">확정 후 안내</b>
+              <span class="rt-d">1666-7989</span>
+            </div>
+            <div class="rate-tile">
+              <span class="rt-k">카톡·앱 접수 적립률</span>
+              <b class="rt-v" data-benefit="mileageAppPct">확정 후 안내</b>
+              <span class="rt-d">카톡 배차실 · 이 앱</span>
+            </div>
+          </div>
+          <p class="micro-note">※ 적립률·적립 기준·사용 조건은 확정되는 대로 이 화면에 표시됩니다. 확정 전까지는 카톡 배차실에서 안내해 드립니다.</p>
+        </section>
+
+        <!-- 2. 적립금 조회 -->
+        <section class="pcard" id="lookup" aria-labelledby="lookup-t">
+          <div class="pcard-top">
+            <h3 id="lookup-t">적립금·마일리지 조회</h3>
+            <span class="status status-line">24시간 접수</span>
+          </div>
+          <p class="pcard-p">성함과 연락처 뒤 4자리를 남겨 주시면 카톡 배차실에서 적립 내역을 확인해 답변드립니다.</p>
+          <div class="pform" style="margin-top:12px">
+            <div class="fgrid two">
+              <div class="pfield">
+                <label class="f-lbl" for="pName">성함 / 닉네임</label>
+                <input class="f-in" id="pName" data-dkey="point.name" type="text" placeholder="예) 김비서" autocomplete="name">
+              </div>
+              <div class="pfield">
+                <label class="f-lbl" for="pPhone">연락처 뒤 4자리</label>
+                <input class="f-in" id="pPhone" data-dkey="point.phone4" type="text" inputmode="numeric" data-maxdigits="4" placeholder="예) 1234" autocomplete="off">
+              </div>
+            </div>
+            <p class="form-alert" id="pAlert" role="alert" hidden></p>
+            <div class="p-actions">
+              <a class="btn btn-kakao btn-block" data-copy="lookup" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C7.03 4 3 7.2 3 11.14c0 2.42 1.53 4.56 3.9 5.9-.17 1.02-.66 2.36-1.32 3.2-.1.13.02.32.18.27 1.63-.5 3.2-1.24 4.28-1.82.63.12 1.28.18 1.96.18 4.97 0 9-3.2 9-7.14C21 7.2 16.97 4 12 4Z"/></svg>
+                카톡으로 적립금 조회 요청
+              </a>
+            </div>
+            <div class="copyout-wrap" id="pOutWrap" hidden>
+              <p class="copyout-cap">카톡 배차실로 보낼 내용 <span>길게 눌러 복사</span></p>
+              <pre class="copyout" id="pOut" tabindex="0"></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. 출금 신청 -->
+        <section class="pcard" id="withdraw" aria-labelledby="withdraw-t">
+          <div class="pcard-top">
+            <h3 id="withdraw-t">출금 신청</h3>
+            <span class="status status-soon">카톡 접수</span>
+          </div>
+          <p class="pcard-p">적립한 마일리지를 계좌로 받으실 때 아래에 적어 주세요. 신청 내용이 보기 좋게 정리되어 복사되며, 카톡 배차실로 연결됩니다.</p>
+          <div class="pform" style="margin-top:12px">
+            <div class="fgrid two">
+              <div class="pfield">
+                <label class="f-lbl" for="wAmount">출금 금액 (원)</label>
+                <input class="f-in" id="wAmount" data-dkey="withdraw.amount" type="text" inputmode="numeric" placeholder="예) 10000" autocomplete="off">
+              </div>
+              <div class="pfield">
+                <label class="f-lbl" for="wBank">은행</label>
+                <select class="f-in f-select" id="wBank" data-dkey="withdraw.bank">
+                  <option value="">은행 선택</option>
+                  <option>국민은행</option><option>신한은행</option><option>우리은행</option><option>하나은행</option>
+                  <option>농협은행</option><option>기업은행</option><option>카카오뱅크</option><option>토스뱅크</option>
+                  <option>케이뱅크</option><option>우체국</option><option>SC제일은행</option><option>부산은행</option>
+                  <option>대구은행</option><option>광주은행</option><option>전북은행</option><option>경남은행</option>
+                  <option>수협은행</option><option>새마을금고</option><option>신협</option><option>기타</option>
+                </select>
+              </div>
+            </div>
+            <div class="pfield">
+              <label class="f-lbl" for="wAccount">계좌번호 (숫자만)</label>
+              <input class="f-in" id="wAccount" data-dkey="withdraw.account" type="text" inputmode="numeric" placeholder="예) 3333011234567" autocomplete="off">
+            </div>
+            <div class="fgrid two">
+              <div class="pfield">
+                <label class="f-lbl" for="wHolder">예금주</label>
+                <input class="f-in" id="wHolder" data-dkey="withdraw.holder" type="text" placeholder="예) 홍길동" autocomplete="off">
+              </div>
+              <div class="pfield">
+                <label class="f-lbl" for="wPhone">연락처</label>
+                <input class="f-in" id="wPhone" data-dkey="withdraw.phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+              </div>
+            </div>
+            <p class="form-alert" id="wAlert" role="alert" hidden></p>
+            <div class="p-actions">
+              <a class="btn btn-kakao btn-block" data-copy="withdraw" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C7.03 4 3 7.2 3 11.14c0 2.42 1.53 4.56 3.9 5.9-.17 1.02-.66 2.36-1.32 3.2-.1.13.02.32.18.27 1.63-.5 3.2-1.24 4.28-1.82.63.12 1.28.18 1.96.18 4.97 0 9-3.2 9-7.14C21 7.2 16.97 4 12 4Z"/></svg>
+                카톡 배차실로 출금 신청 접수
+              </a>
+              <button class="btn btn-ghost btn-sm" type="button" data-copy="withdraw">신청 내용만 복사</button>
+            </div>
+            <div class="copyout-wrap" id="wOutWrap" hidden>
+              <p class="copyout-cap">카톡 배차실로 보낼 내용 <span>길게 눌러 복사</span></p>
+              <pre class="copyout" id="wOut" tabindex="0"></pre>
+            </div>
+            <p class="w-last" id="wLast" hidden></p>
+          </div>
+          <p class="micro-note">※ 출금은 적립금 확인 후 배차실에서 처리합니다. 최소 출금 금액·수수료·처리 시간은 확정 후 이 화면에 안내합니다.</p>
+        </section>
+
+        <!-- 4. 추천 이벤트 -->
+        <section class="pcard" id="referral" aria-labelledby="referral-t">
+          <div class="pcard-top">
+            <h3 id="referral-t">친구·법인 추천 이벤트</h3>
+            <span class="status status-soon" data-status-for="referral">혜택 협의 중</span>
+          </div>
+          <p class="pcard-p">임직원·단골이 소개해 주시면 <b>추천하신 분과 추천받으신 분 모두</b>에게 혜택을 드리는 추천 프로그램을 준비하고 있습니다. 추천 보상 금액은 확정되는 대로 이 화면에 표시됩니다.</p>
+          <div class="pform" style="margin-top:12px">
+            <div class="fgrid two">
+              <div class="pfield">
+                <label class="f-lbl" for="rMe">내 이름 (추천인)</label>
+                <input class="f-in" id="rMe" data-dkey="refer.me" type="text" placeholder="예) 홍길동" autocomplete="name">
+              </div>
+              <div class="pfield">
+                <label class="f-lbl" for="rFriend">추천할 분 성함</label>
+                <input class="f-in" id="rFriend" data-dkey="refer.friend" type="text" placeholder="예) 김철수" autocomplete="off">
+              </div>
+            </div>
+            <div class="pfield">
+              <label class="f-lbl" for="rPhone">추천할 분 연락처 <span style="color:var(--gold-3);font-size:10.5px">(선택)</span></label>
+              <input class="f-in" id="rPhone" data-dkey="refer.phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="off">
+            </div>
+            <p class="form-alert" id="rAlert" role="alert" hidden></p>
+            <div class="p-actions two">
+              <a class="btn btn-kakao" data-copy="refer" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C7.03 4 3 7.2 3 11.14c0 2.42 1.53 4.56 3.9 5.9-.17 1.02-.66 2.36-1.32 3.2-.1.13.02.32.18.27 1.63-.5 3.2-1.24 4.28-1.82.63.12 1.28.18 1.96.18 4.97 0 9-3.2 9-7.14C21 7.2 16.97 4 12 4Z"/></svg>
+                추천 등록을 카톡 배차실로 접수
+              </a>
+              <button class="btn btn-gold" type="button" data-copy="share-referral">추천 문구 복사 · 공유</button>
+            </div>
+            <div class="copyout-wrap" id="rOutWrap" hidden>
+              <p class="copyout-cap">복사할 내용 <span>길게 눌러 복사</span></p>
+              <pre class="copyout" id="rOut" tabindex="0"></pre>
+            </div>
+          </div>
+          <p class="micro-note">※ 추천 혜택 금액·지급 조건은 확정 후 이 화면에 안내됩니다. 지금도 추천인 이름을 배차 시 말씀해 주시면 배차실에서 확인해 드립니다.</p>
+        </section>
+
+        <!-- 5. 법인 후불 정산 -->
+        <section class="pcard" id="corporate" aria-labelledby="corporate-t">
+          <div class="pcard-top">
+            <h3 id="corporate-t">법인 월 후불 정산</h3>
+            <span class="status status-on">이용 가능</span>
+          </div>
+          <p class="pcard-p">법인 계약 고객은 건마다 결제하지 않고 <b>월 단위 후불</b>로 정산합니다. 임직원 명단을 등록하면 부서·임직원별 이용 내역까지 정리해 드립니다.</p>
+          <ul class="tick-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>월 단위 후불 정산 · 전자세금계산서 일괄 발행</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>임직원 명단 등록 · 부서별 이용 한도 설정</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>부서·임직원별 이용 내역서 제공</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>법인 전담 배차 담당자 지정</li>
+          </ul>
+          <div class="p-actions">
+            <a class="btn btn-gold btn-block" href="#contact">법인 도입·정산 상담 남기기</a>
+          </div>
+        </section>
+
+        <!-- 6. 바로가기 -->
+        <section class="pcard" aria-labelledby="short-t">
+          <div class="pcard-top"><h3 id="short-t">카톡 배차실 바로 연결</h3></div>
+          <p class="pcard-p">정산·추천·불편신고 모두 카톡 배차실에서 24시간 접수합니다. 버튼을 누르면 문구가 복사되고 채팅방이 열립니다.</p>
+          <div class="shortcut-list">
+            <a class="shortcut is-kakao" data-copy="settle" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener">
+              <span class="sc-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C7.03 4 3 7.2 3 11.14c0 2.42 1.53 4.56 3.9 5.9-.17 1.02-.66 2.36-1.32 3.2-.1.13.02.32.18.27 1.63-.5 3.2-1.24 4.28-1.82.63.12 1.28.18 1.96.18 4.97 0 9-3.2 9-7.14C21 7.2 16.97 4 12 4Z"/></svg></span>
+              <span class="sc-txt"><b>정산·세금계산서 문의</b><span>월 후불 정산 · 전자세금계산서 · 이용 내역</span></span>
+              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+            </a>
+            <a class="shortcut is-kakao" data-copy="refer-inq" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener">
+              <span class="sc-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C7.03 4 3 7.2 3 11.14c0 2.42 1.53 4.56 3.9 5.9-.17 1.02-.66 2.36-1.32 3.2-.1.13.02.32.18.27 1.63-.5 3.2-1.24 4.28-1.82.63.12 1.28.18 1.96.18 4.97 0 9-3.2 9-7.14C21 7.2 16.97 4 12 4Z"/></svg></span>
+              <span class="sc-txt"><b>추천 혜택 문의</b><span>추천인 등록 · 직원 추천 · 제휴 문의</span></span>
+              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+            </a>
+            <a class="shortcut" href="#report">
+              <span class="sc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 3.5V5.5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></span>
+              <span class="sc-txt"><b>불편신고 접수</b><span>기사 응대 · 배차 지연 · 요금 문의</span></span>
+              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+            </a>
+            <a class="shortcut" href="tel:1666-7989">
+              <span class="sc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.4a12 12 0 0 0 5.9 5.9l1.4-1.9 3.9 1.5v2.2a2.1 2.1 0 0 1-2.3 2.1C10.6 18.1 5.9 13.4 4.5 5.8A2.1 2.1 0 0 1 6.6 3.5Z"/></svg></span>
+              <span class="sc-txt"><b>1666-7989 바로 전화</b><span>24시간 연중무휴 배차실</span></span>
+              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VIEW · HELP (안내·신고)
+     ============================================================ -->
+<section class="view" id="view-help" data-view="help" hidden>
+  <div class="wrap view-pad">
+    <header class="page-head">
+      <span class="kicker">Help &amp; Report</span>
+      <h2 class="page-title">안내·불편신고</h2>
+      <p class="page-lead">서비스 이용 중 불편하셨던 점을 남겨 주시면 배차실에서 확인해 연락드립니다. 급한 사고·요금 문제는 <b>1666-7989</b> 전화가 가장 빠릅니다.</p>
+    </header>
+
+    <div class="help-grid">
+      <!-- REPORT FORM -->
+      <form class="form-card" id="report" novalidate autocomplete="on" onsubmit="return false;">
+        <h3>불편신고 접수</h3>
+        <p class="cap">신고 유형을 고르고 내용을 적어 주세요. 접수 버튼을 누르면 내용이 복사되며 카톡 1:1 배차실이 열립니다.</p>
+        <div class="dfield" style="margin-bottom:14px">
+          <span class="lbl">신고 유형</span>
+          <div class="seg c4" role="group" aria-label="신고 유형">
+            <button class="seg-btn" type="button" data-report-type="기사 응대" aria-pressed="true">기사 응대</button>
+            <button class="seg-btn" type="button" data-report-type="배차·지연" aria-pressed="false">배차·지연</button>
+            <button class="seg-btn" type="button" data-report-type="요금·정산" aria-pressed="false">요금·정산</button>
+            <button class="seg-btn" type="button" data-report-type="기타" aria-pressed="false">기타</button>
+          </div>
+        </div>
+        <div class="dfield" style="margin-bottom:12px">
+          <label class="f-lbl" for="rpText">불편 내용</label>
+          <textarea class="f-in" id="rpText" data-dkey="report.text" rows="4" placeholder="예) 12월 18일 밤 10시경 용인시청 출발 배차에서 기사님이 …"></textarea>
+        </div>
+        <div class="fgrid two" style="margin-bottom:12px">
+          <div>
+            <label class="f-lbl" for="rpName">성함 <span style="color:var(--gold-3);font-size:10.5px">(선택)</span></label>
+            <input class="f-in" id="rpName" data-dkey="report.name" type="text" placeholder="예) 김비서" autocomplete="name">
+          </div>
+          <div>
+            <label class="f-lbl" for="rpPhone">연락처 <span style="color:var(--gold-3);font-size:10.5px">(선택)</span></label>
+            <input class="f-in" id="rpPhone" data-dkey="report.phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+          </div>
+        </div>
+        <p class="form-alert" id="rpAlert" role="alert" hidden></p>
+        <div class="d-actions">
+          <a class="btn btn-kakao btn-block" data-copy="report" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C7.03 4 3 7.2 3 11.14c0 2.42 1.53 4.56 3.9 5.9-.17 1.02-.66 2.36-1.32 3.2-.1.13.02.32.18.27 1.63-.5 3.2-1.24 4.28-1.82.63.12 1.28.18 1.96.18 4.97 0 9-3.2 9-7.14C21 7.2 16.97 4 12 4Z"/></svg>
+            불편신고를 카톡 배차실로 접수
+          </a>
+          <div class="d-actions-row">
+            <a class="btn btn-gold" href="tel:1666-7989">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.4a12 12 0 0 0 5.9 5.9l1.4-1.9 3.9 1.5v2.2a2.1 2.1 0 0 1-2.3 2.1C10.6 18.1 5.9 13.4 4.5 5.8A2.1 2.1 0 0 1 6.6 3.5Z"/></svg>
+              1666-7989 바로 전화
+            </a>
+            <button class="btn btn-ghost" type="button" data-copy="report">내용만 복사</button>
+          </div>
+        </div>
+        <div class="copyout-wrap" id="rpOutWrap" hidden>
+          <p class="copyout-cap">카톡 배차실로 보낼 내용 <span>길게 눌러 복사</span></p>
+          <pre class="copyout" id="rpOut" tabindex="0"></pre>
+        </div>
+      </form>
+
+      <!-- CUSTOMER CENTER -->
+      <aside>
+        <div class="call-stack">
+          <a class="call-btn is-corp" href="tel:1666-7989">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.4a12 12 0 0 0 5.9 5.9l1.4-1.9 3.9 1.5v2.2a2.1 2.1 0 0 1-2.3 2.1C10.6 18.1 5.9 13.4 4.5 5.8A2.1 2.1 0 0 1 6.6 3.5Z"/></svg></span>
+            <span class="txt"><b>법인 기사 호출 · 도입 상담</b><span class="d">임원 수행 · 법인차량 · 월 단위 후불</span></span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+          <a class="call-btn" href="tel:1666-7989">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.4a12 12 0 0 0 5.9 5.9l1.4-1.9 3.9 1.5v2.2a2.1 2.1 0 0 1-2.3 2.1C10.6 18.1 5.9 13.4 4.5 5.8A2.1 2.1 0 0 1 6.6 3.5Z"/></svg></span>
+            <span class="txt"><b>일반 기사 호출</b><span class="d">오늘 밤 귀가 · 한 번 이용</span></span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+          <a class="call-btn is-kakao" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C7.03 4 3 7.2 3 11.14c0 2.42 1.53 4.56 3.9 5.9-.17 1.02-.66 2.36-1.32 3.2-.1.13.02.32.18.27 1.63-.5 3.2-1.24 4.28-1.82.63.12 1.28.18 1.96.18 4.97 0 9-3.2 9-7.14C21 7.2 16.97 4 12 4Z"/></svg></span>
+            <span class="txt"><b>카톡 24시 배차실</b><span class="d">24시간 접수 · 출발지·시간·도착지</span></span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+          <a class="call-btn" href="https://pf.kakao.com/_tMfDX" target="_blank" rel="noopener">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 9.5h8M8 13h5"/></svg></span>
+            <span class="txt"><b>카카오톡 채널 홈</b><span class="d">채널 소식 · 프로필 확인</span></span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+        </div>
+        <div class="contact-meta">
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <span><b>경기도 용인시 처인구 중부대로 1391</b> 5·6층 (김량장동)</span>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg>
+            <span>용인 · 수원 · 경기 남부 및 수도권 배차 · 24시간 연중무휴</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- LINEUP -->
+    <section class="section" id="lineup">
+      <div class="head">
+        <span class="kicker">Corporate Lineup</span>
+        <h2>법인 의전, 일곱 가지로 맡깁니다</h2>
+        <p>임원 귀가부터 출퇴근, 골프·행사, 공항, 제휴 업소 호출까지 — 현장에서 가장 많이 부르시는 일곱 가지입니다.
+          필요한 것만 골라 <b>월 단위 후불</b>로 정산하세요.</p>
+      </div>
+      <div class="lineup">
+        <article class="svc-card">
+          <div class="svc-top">
+            <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg></span>
+            <span class="svc-no">01</span>
+          </div>
+          <h3>임원 의전·법인 귀가 대리</h3>
+          <p>야간 접대·회식, 업무 종료 후 법인차량으로 임원을 안전하게 귀가시킵니다. 차종과 경로를 미리 알려 주시면 맞는 기사를 보냅니다.</p>
+        </article>
+        <article class="svc-card">
+          <div class="svc-top">
+            <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.2"/><path d="M8.5 7.5V5.8A1.8 1.8 0 0 1 10.3 4h3.4a1.8 1.8 0 0 1 1.8 1.8v1.7"/><path d="M3 12.5h18"/></svg></span>
+            <span class="svc-no">02</span>
+          </div>
+          <h3>일일 전담·비서형 수행</h3>
+          <p>출장·외근·연속 미팅처럼 일정이 이어지는 날, 전담 기사 한 명이 아침부터 마지막 일정까지 하루 통째로 동행합니다.</p>
+        </article>
+        <article class="svc-card">
+          <div class="svc-top">
+            <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12 20 3"/><path d="M16.5 6.5 19 9"/><path d="M14 9l2.5 2.5"/></svg></span>
+            <span class="svc-no">03</span>
+          </div>
+          <h3>장기 상주 전담기사</h3>
+          <p>회사에 상주하는 전담 기사 한 명이 임원 수행과 법인차량 관리를 맡습니다. 월 단위 계약으로 정해진 기사가 계속 차량을 책임집니다.</p>
+        </article>
+        <article class="svc-card">
+          <div class="svc-top">
+            <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18.5h17"/><path d="M7 14.5a5 5 0 0 1 10 0"/><path d="M12 5.5v4M9.8 7.7 12 5.5l2.2 2.2"/><path d="M5 18.5v-1.2M19 18.5v-1.2"/></svg></span>
+            <span class="svc-no">04</span>
+          </div>
+          <h3>고정 출퇴근·정기 배차</h3>
+          <p>대표이사·임원 자택과 본사 사이를 매일 정해진 시간에 배차합니다. 이른 아침과 늦은 밤에도 그 시간에 맞춰 모십니다.</p>
+        </article>
+        <article class="svc-card">
+          <div class="svc-top">
+            <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3.5"/><path d="M6 4.5 15 7.4 6 10.3"/><path d="M4 21h9"/><circle cx="17.5" cy="19.2" r="1.3"/></svg></span>
+            <span class="svc-no">05</span>
+          </div>
+          <h3>골프·VIP 행사 의전</h3>
+          <p>용인·수도권 골프장과 기업 행사에 기사를 여러 명 한 번에 투입합니다. 라운딩 내내 대기하며 귀가까지 모시고, 차량 주차 위치까지 확인해 드립니다.</p>
+        </article>
+        <article class="svc-card">
+          <div class="svc-top">
+            <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>
+            <span class="svc-no">06</span>
+          </div>
+          <h3>공항·장거리 이동</h3>
+          <p>인천·김포공항 픽업과 샌딩, 지방 출장 편도·왕복을 미리 예약받습니다. 항공 시간에 맞춰 출발 시간을 잡아 드립니다.</p>
+        </article>
+        <article class="svc-card">
+          <div class="svc-top">
+            <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.4a12 12 0 0 0 5.9 5.9l1.4-1.9 3.9 1.5v2.2a2.1 2.1 0 0 1-2.3 2.1C10.6 18.1 5.9 13.4 4.5 5.8A2.1 2.1 0 0 1 6.6 3.5Z"/></svg></span>
+            <span class="svc-no">07</span>
+          </div>
+          <h3>제휴 업소·일반 24시 호출</h3>
+          <p>골프장·식당·호텔 제휴 호출과 일반 고객 전화·카톡 배차를 24시간 받습니다. 출발지와 도착지, 시간을 남겨 주시면 바로 배차해 드립니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BENCHMARK -->
+    <section class="section section-tight" id="benchmark">
+      <div class="bench">
+        <div class="bench-head">
+          <span class="kicker">Benchmark · 8 Companies</span>
+          <h3>업계 1군 8개사와 견줘 본 굿데이의 기준</h3>
+          <p>굿서비스 · 청방 · 대리고 · 천사 · 드포유 · 하나로 · 고고 · 스타. 법인대리운전 8개사의 공개 홈페이지와 제안서를 2026년 12월에 비교했습니다. 1군의 표준은 그대로 갖추고, 어디에도 없던 한 가지를 더했습니다.</p>
+        </div>
+        <div class="bench-grid">
+          <div class="bench-col">
+            <span class="bench-tag">8개사 공통 기준 · 그대로 갖춥니다</span>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg><span>24시간·365일 접수, <b>월 후불 정산·전자세금계산서</b></span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg><span><b>임직원 명단 등록·부서별 이용 한도</b></span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg><span><b>기사 실명·보험 적용</b> 안내와 대리운전자 보험</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg><span>의전·일일·출퇴근·골프·공항·행사 <b>서비스 라인업</b></span></li>
+            </ul>
+          </div>
+          <div class="bench-col is-key">
+            <span class="bench-tag">8개사 공개 자료에 없던 것 · 굿데이만</span>
+            <h4>자격 검정을 통과한<br>법인대리기사만 배차</h4>
+            <p>1군 8개사는 '정장·경력·교육 이수'를 내세우지만, 공개 자료에서 '자격을 갖춘 법인대리기사만'이라고 말하는 곳은 확인되지 않았습니다. 굿데이는 서류·교육·검정·점검 4단계를 통과한 기사만 굿데이 이름으로 배차합니다.</p>
+          </div>
+          <div class="bench-col">
+            <span class="bench-tag">요금 기준 · 같은 선을 지킵니다</span>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg><span>1군 기본요금은 서울 기준 <b>15,000~20,000원</b> 선</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg><span>굿데이는 <b>용인·수원·분당 등 경기 남부 구간 정액제</b></span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg><span>부르기 전 금액 확인 · <b>도착 후 추가 청구 없음</b></span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="bench-note">※ 8개사 공개 홈페이지·제안서·언론 보도(2026-12 조사) 기준입니다. 회사별 내부 기준과 다를 수 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- TRUST 6 -->
+    <section class="section section-tight" id="trust">
+      <div class="head">
+        <span class="kicker">Trust &amp; Billing</span>
+        <h2>굿데이 배차실이 지키는 여섯 가지</h2>
+        <p>계약 전에 법인 담당자가 가장 많이 묻는 것들입니다. 배차실이 현장에서 매일 그대로 지키는 기준만 적었습니다.</p>
+      </div>
+      <div class="trust-grid">
+        <div class="tp">
+          <span class="tp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13.2-1.2 6.3L12 17.4l4.2 2.1-1.2-6.3"/></svg></span>
+          <div><h3>자격 검증 기사, 배차 전 안내</h3><p>확정된 담당 기사의 실명·연락처·자격 인증 정보를 문자로 먼저 보내 드립니다. 서류·교육·검정을 통과한 기사만 배차합니다.</p></div>
+        </div>
+        <div class="tp">
+          <span class="tp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.1 3.1 7.6 7.5 9.4 4.4-1.8 7.5-5.3 7.5-9.4V6L12 3Z"/><path d="m8.6 11.8 2.5 2.5 4.4-4.6"/></svg></span>
+          <div><h3>대리운전자 보험 100% 가입</h3><p>배차 전에 보험 적용 여부를 먼저 확인해 드립니다. 사고 책임과 운행 중 법규위반(범칙금)은 사후 확인 절차를 거쳐 보상합니다.</p></div>
+        </div>
+        <div class="tp">
+          <span class="tp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+          <div><h3>임직원 등록·부서별 한도, 후불 정산</h3><p>임직원 명단을 등록하고 부서별 이용 한도를 걸 수 있습니다. 월말에 전자세금계산서와 부서·임직원별 이용내역서를 함께 보내 드립니다.</p></div>
+        </div>
+        <div class="tp">
+          <span class="tp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="18" height="12.5" rx="2.5"/><path d="M3 10.5h18"/><path d="M15.5 14.5h3"/></svg></span>
+          <div><h3>구간 정액 요금, 추가 청구 없음</h3><p>용인·수원·분당·서울 등 구간별 정액 요금을 미리 안내합니다. 심야 할증도 부르기 전에 알려 드리고, 도착 후 추가 청구는 없습니다.</p></div>
+        </div>
+        <div class="tp">
+          <span class="tp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <div><h3>행사·골프장 동시 배차, 주차 안내</h3><p>용인·수도권 골프장과 기업 행사에 기사를 여러 명 한 번에 투입합니다. 운행이 끝나면 차량 주차 위치까지 확인해 안내해 드립니다.</p></div>
+        </div>
+        <div class="tp">
+          <span class="tp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.4a12 12 0 0 0 5.9 5.9l1.4-1.9 3.9 1.5v2.2a2.1 2.1 0 0 1-2.3 2.1C10.6 18.1 5.9 13.4 4.5 5.8A2.1 2.1 0 0 1 6.6 3.5Z"/></svg></span>
+          <div><h3>용인 배차실 · 24시 전화·카톡 접수</h3><p>용인 배차실에서 경기 남부·수도권 현장을 직접 봅니다. 1666-7989 또는 카카오톡 채널로 연락 주시면 바로 확인해 답을 드립니다.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="section section-tight" id="why">
+      <div class="head">
+        <span class="kicker">Why Good Day</span>
+        <h2>왜 굿데이 법인대리기사인가</h2>
+        <p>법인 담당자가 가장 먼저 확인하시는 네 가지를 기준으로 기사단을 운영합니다.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.1 3.1 7.6 7.5 9.4 4.4-1.8 7.5-5.3 7.5-9.4V6L12 3Z"/><path d="m8.6 11.8 2.5 2.5 4.4-4.6"/></svg></span>
+          <h3>① 자격증 보유 전문 기사</h3>
+          <p>의전·매너·안전·기밀 유지 교육을 이수하고 검정을 통과한 기사만 법인 배차에 투입됩니다.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5V11l2-5.2A2.4 2.4 0 0 1 8.8 4.3h6.4a2.4 2.4 0 0 1 2.3 1.5l2 5.2v5.5"/><path d="M3 16.5h18"/><circle cx="7.6" cy="17.8" r="1.5"/><circle cx="16.4" cy="17.8" r="1.5"/><path d="M5.4 11h13.2"/></svg></span>
+          <h3>② 고급차·수입차 숙련 운행</h3>
+          <p>제네시스·벤츠·BMW 등 수입·고급 차량을 무사고로 운행해 온 경력 기사를 우선 배차합니다.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 15.8a5.4 5.4 0 0 0 0-7.6"/><path d="M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 18.6a9.3 9.3 0 0 0 0-13.2"/></svg></span>
+          <h3>③ 셔틀 관제 기반 신속 배차</h3>
+          <p>자체 셔틀 네트워크와 관제로 야간·외곽 지역의 대기 시간을 줄이고 배차 상황을 확인해 드립니다.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a1.5 1.5 0 0 1 1.5 1.5v14L12 15.6 4.5 19V5A1.5 1.5 0 0 1 6 3.5Z"/><path d="M8.5 8h7M8.5 11.4h4.5"/></svg></span>
+          <h3>④ 투명한 법인 정산</h3>
+          <p>월말 전자세금계산서를 일괄 발행하고, 임원·부서별 이용 내역을 정리해 드립니다.</p>
+        </div>
+      </div>
+      <div class="why-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8.2v.2M12 11v5"/></svg>
+        <span>일반 대리운전도 같은 검증 기준을 거친 기사가 배차됩니다. 법인 계약 없이 한 번만 부르셔도 됩니다.</span>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section band-deep" id="process">
+      <div class="wrap" style="padding-left:0;padding-right:0">
+        <div class="head">
+          <span class="kicker">Verification</span>
+          <h2>자격 기사 검증 4단계</h2>
+          <p>“믿고 부를 수 있는 기사”는 말이 아니라 절차로 만듭니다. 네 단계를 통과한 기사만 굿데이 이름으로 배차됩니다.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-no">01</span>
+            <h3>서류·경력 심사</h3>
+            <p>운전면허와 운전 경력, 무사고 이력, 신원을 확인합니다. 허위 이력은 배차 대상에서 제외합니다.</p>
+          </div>
+          <div class="step">
+            <span class="step-no">02</span>
+            <h3>의전·안전 실무 교육</h3>
+            <p>고급차·수입차 조작, 승하차 의전, 기밀 유지, 야간 안전과 긴급 상황 대응을 교육합니다.</p>
+          </div>
+          <div class="step">
+            <span class="step-no">03</span>
+            <h3>자격 검정 인증</h3>
+            <p>실기와 필기 검정을 통과한 기사에게 굿데이 법인대리기사 인증을 부여합니다.</p>
+          </div>
+          <div class="step">
+            <span class="step-no">04</span>
+            <h3>정기 모니터링</h3>
+            <p>이용 고객 평가와 사고·불만 이력을 정기 점검하고, 필요한 기사는 재교육을 받습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="head" style="margin-bottom:18px">
+        <span class="kicker">FAQ</span>
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>계약 없이 한 번만 불러도 되나요?</summary>
+          <p>네. 법인 계약 전에 시범 배차로 먼저 이용해 보실 수 있습니다. 한두 번 이용해 보시고 월 계약으로 바꾸시는 경우가 많습니다.</p>
+        </details>
+        <details>
+          <summary>법인은 세금계산서와 이용 내역을 어떻게 받나요?</summary>
+          <p>임직원 명단을 등록해 두시면 부서·임직원별로 이용 한도를 걸 수 있습니다. 매월 이용 내역을 모아 월 단위 후불로 정산하고, 월말에 전자세금계산서와 부서·임직원별 이용내역서를 함께 보내 드립니다.</p>
+        </details>
+        <details>
+          <summary>요금은 어떻게 정해지나요?</summary>
+          <p>용인 기본(5km 이내), 용인·수원(5~15km), 서울·강남(15~30km)은 구간 정액 요금으로, 공항·장거리는 구간 협의로 안내합니다. 부르기 전에 금액을 먼저 알려 드리고, 심야·새벽(22:00~04:00) 이용은 20% 할증됩니다. 안내한 금액 외에 도착 후 추가 청구는 없습니다.</p>
+        </details>
+        <details>
+          <summary>배차되면 어떤 안내를 받나요?</summary>
+          <p>배차가 확정되면 담당 기사의 실명, 연락처, 자격 인증 정보를 문자로 먼저 보내 드립니다. 자격 검정을 통과한 기사만 배차하며, 배차 전에 보험 적용 여부도 확인해 드립니다.</p>
+        </details>
+        <details>
+          <summary>사고나 범칙금이 생기면 어떻게 되나요?</summary>
+          <p>모든 배차에 100% 대리운전자 보험이 적용됩니다. 배차 시 보험 적용 여부를 먼저 확인해 드리고, 사고 책임과 운행 중 법규위반(범칙금)은 사후 확인 절차를 거쳐 보상합니다.</p>
+        </details>
+        <details>
+          <summary>법인차가 수입차·고급차여도 괜찮나요?</summary>
+          <p>가능합니다. 제네시스·벤츠·BMW 등 수입·고급 차량 운행 경력을 갖춘 기사를 우선 배차하며, 차종을 미리 알려 주시면 맞는 기사를 보내 드립니다.</p>
+        </details>
+        <details>
+          <summary>일일 기사·장기 전담기사도 맡길 수 있나요?</summary>
+          <p>네. 임원 의전·법인 귀가, 일일 전담·비서형 수행, 장기 상주 전담기사, 고정 출퇴근·정기 배차, 골프·VIP 행사 의전, 공항·장거리 이동, 제휴 업소·일반 24시 호출까지 일곱 가지로 운영합니다. 필요하신 서비스와 기간을 알려 주시면 맞춰 준비해 드립니다.</p>
+        </details>
+        <details>
+          <summary>골프장·기업 행사에 여러 명 동시 배차도 되나요?</summary>
+          <p>네. 용인·수도권 골프장과 기업 행사에 기사를 여러 명 한 번에 미리 배정합니다. 행사가 끝나면 차량 주차 위치까지 확인해 안내해 드립니다.</p>
+        </details>
+        <details>
+          <summary>카카오톡으로도 배차 받을 수 있나요?</summary>
+          <p>네. 24시간 운영하는 굿데이 대리운전 카카오톡 채널에 출발지·출발시간·도착지·연락처를 남겨 주시면 바로 배차를 확인해 드립니다.</p>
+        </details>
+        <details>
+          <summary>배차 취소나 시간 변경은 언제까지 되나요?</summary>
+          <p>기사 출발 전까지 전화로 취소·변경하실 수 있습니다. 출발 후 취소는 실제 운행 구간 기준으로 정산됩니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT / INQUIRY -->
+    <section class="section band-deep" id="contact">
+      <div class="wrap" style="padding-left:0;padding-right:0">
+        <div class="head">
+          <span class="kicker">Contact</span>
+          <h2>한 통의 전화로,<br>이동이 준비됩니다</h2>
+          <p>법인 도입 상담과 바로 배차, 두 가지 모두 같은 번호로 받습니다. 전화가 어려우시면 24시간 카카오톡 채널로 남겨 주세요.</p>
+        </div>
+        <form class="form-card" id="inqForm" autocomplete="on" onsubmit="return false;">
+          <h3>도입·견적 문의 남기기</h3>
+          <p class="cap">적어 두시면 전화드릴 때 바로 상담이 됩니다. 입력한 내용은 이 기기에만 저장됩니다.</p>
+          <div class="fgrid two">
+            <div>
+              <label class="f-lbl" for="f-company">회사명</label>
+              <input class="f-in" id="f-company" data-key="inq.company" type="text" placeholder="예) 굿데이 주식회사">
+            </div>
+            <div>
+              <label class="f-lbl" for="f-name">담당자 성함</label>
+              <input class="f-in" id="f-name" data-key="inq.name" type="text" placeholder="예) 김비서">
+            </div>
+          </div>
+          <div class="fgrid" style="margin-top:12px">
+            <div>
+              <label class="f-lbl" for="f-phone">연락처</label>
+              <input class="f-in" id="f-phone" data-key="inq.phone" type="tel" inputmode="tel" placeholder="010-0000-0000">
+            </div>
+            <div>
+              <label class="f-lbl" for="f-memo">필요하신 내용</label>
+              <textarea class="f-in" id="f-memo" data-key="inq.memo" placeholder="예) 임원 수행 월 20건 정도, 평일 야간 위주"></textarea>
+            </div>
+          </div>
+          <p class="saved-hint" id="savedHint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>
+            이 기기에 저장했습니다
+          </p>
+          <a class="send-btn" href="prompt:굿데이 앱에 적어 둔 회사 정보로 법인 도입 문의를 도와줘">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg>
+            적어 둔 내용으로 문의 도움받기
+          </a>
+        </form>
+      </div>
+    </section>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="footer-brand" href="#home" aria-label="굿데이 대리운전 홈으로">
+        <span class="footer-badge" aria-hidden="true">
+          <span class="logo-crop"><img src="logo.png" alt="" width="1024" height="1024"></span>
+        </span>
+        <span class="brand-word">
+          <span class="brand-latin">GOOD DAY</span>
+          <span class="brand-kr">대리운전 · 법인 의전</span>
+        </span>
+      </a>
+      <a class="footer-tel" href="tel:1666-7989">1666-7989</a>
+    </div>
+    <div class="f-info">
+      <span><b>상호</b> 굿데이</span>
+      <span><b>대표</b> 정재윤</span>
+      <span><b>사업자등록번호</b> 604-20-14793</span>
+      <span><b>주소</b> 경기도 용인시 처인구 중부대로 1391 5·6층</span>
+      <span><b>업종</b> 대리운전 · 법인 모빌리티</span>
+      <span><b>카카오톡</b> <a href="https://pf.kakao.com/_tMfDX" target="_blank" rel="noopener">굿데이 대리운전 채널</a></span>
+    </div>
+    <div class="f-copy">
+      <span>© GOOD DAY. All rights reserved.</span>
+      <span class="f-note">앱 v3 · 요금·문구는 오픈 전 확정</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= BOTTOM TAB BAR ================= -->
+<nav class="tabbar" aria-label="주요 화면">
+  <div class="tabbar-in">
+    <a class="tab" href="#home" data-tab="home" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z"/></svg>
+      <span>홈</span>
+    </a>
+    <a class="tab tab-primary" href="#call" data-tab="call">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5V11l2-5.2A2.4 2.4 0 0 1 8.8 4.3h6.4a2.4 2.4 0 0 1 2.3 1.5l2 5.2v5.5"/><path d="M3 16.5h18"/><circle cx="7.6" cy="17.8" r="1.5"/><circle cx="16.4" cy="17.8" r="1.5"/><path d="M5.4 11h13.2"/></svg></span>
+      <span>호출</span>
+    </a>
+    <a class="tab" href="#quote" data-tab="quote">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>
+      <span>견적</span>
+    </a>
+    <a class="tab" href="#points" data-tab="points">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.4l1.4 3 3.1.4-2.3 2.2.6 3.1L12 14.6l-2.8 1.5.6-3.1-2.3-2.2 3.1-.4Z"/></svg>
+      <span>혜택·적립</span>
+    </a>
+    <a class="tab" href="#help" data-tab="help">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.9"/><path d="M12 17h.01"/></svg>
+      <span>안내·신고</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ================= TOAST ================= -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ================= INSTALL SHEET ================= -->
+<div class="sheet-backdrop" id="installSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h3 id="sheetTitle">홈 화면에 앱 아이콘 추가</h3>
+      <button class="sheet-close" type="button" id="sheetClose" aria-label="닫기">×</button>
+    </div>
+    <p class="sheet-lead">굿데이 대리운전을 여는 브라우저에서 아래 순서대로 누르면, 홈 화면에 GD 아이콘이 생기고 다음부터 한 번에 열립니다.</p>
+    <div class="sheet-os">
+      <div class="os-card">
+        <span class="os-name">iPhone · Safari</span>
+        <ol>
+          <li><span>Safari의 <b>공유</b> 버튼(주소창 또는 하단)을 누릅니다.</span></li>
+          <li><span>목록에서 <b>홈 화면에 추가</b>를 고릅니다.</span></li>
+          <li><span>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 GD 아이콘이 생깁니다.</span></li>
+        </ol>
+      </div>
+      <div class="os-card">
+        <span class="os-name">Android · Chrome</span>
+        <ol>
+          <li><span>오른쪽 위 <b>메뉴(점 3개)</b> 버튼을 누릅니다.</span></li>
+          <li><span><b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 고릅니다.</span></li>
+          <li><span><b>추가</b>를 누르면 홈 화면에 GD 아이콘이 생깁니다.</span></li>
+        </ol>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-block" type="button" id="sheetOk">확인</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     대표님 확정 수치 설정 — null 이면 화면에 '확정 후 안내'로 표시되고,
+     숫자를 넣으면 이 화면들이 자동으로 바뀝니다.
+       mileageCallPct : 전화 접수 적립률 (%)
+       mileageAppPct  : 카톡·앱 접수 적립률 (%)
+       referralReward : 추천 1건당 혜택 (원)
+     ============================================================ */
+  var BENEFIT = {
+    mileageCallPct: null,
+    mileageAppPct: null,
+    referralReward: null
+  };
+
+  var store = {
+    get: function(k, d){
+      try{ var v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; }
+    },
+    set: function(k, v){
+      try{ localStorage.setItem(k, v); }catch(e){}
+    },
+    remove: function(k){
+      try{ localStorage.removeItem(k); }catch(e){}
+    }
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function val(id){ var e = $(id); return e ? String(e.value || '').trim() : ''; }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function closestBy(node, sel){
+    while(node && node !== document){
+      if(node.nodeType === 1 && node.matches && node.matches(sel)) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function shorten(s, n){ s = String(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+  /* ---------- toast ---------- */
+  var toastEl = $('toast'), toastTimer = null;
+  function toast(msg, ms){
+    if(!toastEl || !msg) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, ms || 2800);
+  }
+
+  /* ---------- clipboard ---------- */
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  /* 복사는 화면에서 직접 영역을 선택해 복사(execCommand)하는 방식만 씁니다.
+     Pickle 화면(안드로이드 WebView·아이폰)에서는 브라우저 클립보드 API 가 동작하지 않기 때문입니다.
+     복사가 안 되면 각 화면의 ‘보낼 내용’(직접 선택 가능한 글)을 길게 눌러 복사합니다. */
+  function copyText(text, cb){
+    var ok = false;
+    try{ ok = legacyCopy(text); }catch(e){ ok = false; }
+    cb(ok);
+  }
+  function showOut(id, text){
+    var w = $(id); if(!w) return;
+    var pre = w.querySelector('pre');
+    if(pre) pre.textContent = text;
+    w.hidden = false;
+  }
+  function hideOut(id){ var w = $(id); if(w) w.hidden = true; }
+
+  /* ============================================================
+     ROUTER — views: home / call / quote / points / help
+     ============================================================ */
+  var VIEWS = ['home','call','quote','points','help'];
+  var views = [].slice.call(document.querySelectorAll('.view'));
+  var navLinks = [].slice.call(document.querySelectorAll('[data-tab]'));
+  var current = 'home';
+
+  function viewOf(el){
+    while(el && el !== document.body){
+      if(el.classList && el.classList.contains('view')) return el.getAttribute('data-view');
+      el = el.parentNode;
+    }
+    return null;
+  }
+  function setActive(name){
+    navLinks.forEach(function(a){
+      var on = a.getAttribute('data-tab') === name;
+      if(on){ a.setAttribute('aria-current', 'page'); a.classList.add('on'); }
+      else { a.removeAttribute('aria-current'); a.classList.remove('on'); }
+    });
+  }
+  function headerOffset(){
+    var h = document.querySelector('.appbar');
+    return (h ? h.getBoundingClientRect().height : 62) + 12;
+  }
+  function showView(name, scrollEl){
+    if(VIEWS.indexOf(name) < 0) name = 'home';
+    views.forEach(function(v){ v.hidden = v.getAttribute('data-view') !== name; });
+    document.body.setAttribute('data-view', name);
+    setActive(name);
+    current = name;
+    requestAnimationFrame(function(){
+      if(scrollEl){
+        var top = scrollEl.getBoundingClientRect().top + (window.pageYOffset || 0) - headerOffset();
+        try{ window.scrollTo({top: Math.max(top, 0), behavior: 'smooth'}); }catch(e){ window.scrollTo(0, Math.max(top, 0)); }
+      } else {
+        window.scrollTo(0, 0);
+      }
+    });
+  }
+  function route(hash){
+    var id = String(hash || '').replace(/^#/, '');
+    if(!id){ showView('home'); return; }
+    if(VIEWS.indexOf(id) >= 0){ showView(id); return; }
+    var el = document.getElementById(id);
+    if(el){
+      var v = viewOf(el) || 'home';
+      showView(v, el);
+      return;
+    }
+    showView('home');
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target;
+    while(a && a !== document && a.tagName !== 'A') a = a.parentNode;
+    if(!a || a === document) return;
+    var href = a.getAttribute('href') || '';
+    if(href.charAt(0) !== '#') return;
+    e.preventDefault();
+    if(history.pushState){ history.pushState(null, '', href); } else { location.hash = href; }
+    route(href);
+  });
+  window.addEventListener('hashchange', function(){ route(location.hash); });
+
+  /* ============================================================
+     TRACK STATE + CALCULATOR (keys: site.track, quote.distance,
+     quote.count, quote.night — kept from the previous version)
+     ============================================================ */
+  var RATES = {
+    corp: { label:'법인 전담', short:20000, mid:35000, long:55000, wide:90000 },
+    gen:  { label:'일반 대리', short:15000, mid:30000, long:48000, wide:80000 }
+  };
+  var state = {
+    track: store.get('site.track', 'corp'),
+    dist:  store.get('quote.distance', 'mid'),
+    count: store.get('quote.count', '20'),
+    night: store.get('quote.night', '0') === '1'
+  };
+  if(!RATES[state.track]) state.track = 'corp';
+  if(['short','mid','long','wide'].indexOf(state.dist) < 0) state.dist = 'mid';
+  if(['10','20','40','80'].indexOf(state.count) < 0) state.count = '20';
+
+  var heroTabs = [].slice.call(document.querySelectorAll('.hero-tab'));
+  var panels = { corp: $('panel-corp'), gen: $('panel-gen') };
+  var trackSet = [].slice.call(document.querySelectorAll('[data-track-set]'));
+  var distBtns = [].slice.call(document.querySelectorAll('[data-dist]'));
+  var countBtns = [].slice.call(document.querySelectorAll('[data-count]'));
+  var nightBtn = $('nightToggle');
+  var fieldCount = $('field-count');
+  var amountEl = $('amount');
+  var capEl = $('result-cap');
+  var subEl = $('result-sub');
+  var calcCall = $('calcCall');
+  var calcPick = $('calcPick');
+  var distHint = $('distHint');
+  var lastSummary = '';
+
+  var DIST_LABEL = {
+    short: { name:'용인 기본', km:'5km 이내', hint:'용인 시내 기본 구간 · 예) 김량장동·용인시청 주변' },
+    mid:   { name:'용인·수원', km:'5~15km', hint:'용인·수원·경기 남부 기본 구간 · 예) 수지·기흥·광교' },
+    long:  { name:'서울·강남', km:'15~30km', hint:'용인↔서울·강남 · 예) 판교·분당' },
+    wide:  { name:'공항·장거리', km:'구간 협의', hint:'인천·김포공항·지방 장거리, 골프장·행사 의전(왕복·대기)' }
+  };
+  var COUNT_LABEL = { '10':'10건 이내', '20':'20건 내외', '40':'40건 내외', '80':'80건 이상' };
+
+  function discountFor(n){
+    if(n >= 80) return 0.12;
+    if(n >= 40) return 0.10;
+    if(n >= 20) return 0.05;
+    return 0;
+  }
+
+  var shown = 0;
+  function animateTo(target){
+    var from = shown, delta = target - from, t0 = performance.now(), dur = 420;
+    if(Math.abs(delta) < 1){ amountEl.textContent = fmt(target); shown = target; return; }
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      amountEl.textContent = fmt(target); shown = target; return;
+    }
+    function tick(t){
+      var p = Math.min((t - t0) / dur, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      amountEl.textContent = fmt(from + delta * e);
+      if(p < 1){ requestAnimationFrame(tick); } else { shown = target; amountEl.textContent = fmt(target); }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function compute(){
+    var r = RATES[state.track];
+    var unit = r[state.dist];
+    if(state.night) unit = unit * 1.2;
+    var n = parseInt(state.count, 10);
+    var isCorp = state.track === 'corp';
+
+    var total, sub;
+    if(isCorp){
+      var dc = discountFor(n);
+      total = unit * n * (1 - dc);
+      var dcTxt = dc > 0 ? ('법인 계약 할인 ' + Math.round(dc * 100) + '% 적용') : '20건 이상부터 법인 계약 할인이 적용됩니다';
+      sub = '<b>월 ' + n + '건</b> · 1건당 <b>' + fmt(unit) + '원</b>' + (state.night ? ' (심야 20% 포함)' : '') + '<br>' + dcTxt;
+      capEl.textContent = '예상 월 예산';
+    } else {
+      total = unit;
+      sub = '<b>1회 기준</b> 예상 요금 · ' + (state.night ? '심야 할증 20% 포함 · ' : '') + '도착 후 추가 요금 없이 정산됩니다';
+      capEl.textContent = '예상 이용 요금 (편도 1회)';
+    }
+
+    animateTo(total);
+    subEl.innerHTML = sub;
+    calcCall.textContent = (isCorp ? '법인 조건으로 ' : '일반 대리로 ') + '전화 문의';
+
+    var dm = DIST_LABEL[state.dist] || DIST_LABEL.mid;
+    if(distHint) distHint.textContent = dm.hint;
+    var parts = [isCorp ? '법인 전담' : '일반 대리', dm.name + ' (' + dm.km + ')', isCorp ? (COUNT_LABEL[state.count] || (n + '건')) : '편도 1회'];
+    if(state.night) parts.push('심야 포함');
+    parts.push('예상 ' + fmt(total) + '원');
+    lastSummary = parts.join(' · ');
+    if(calcPick) calcPick.textContent = lastSummary;
+  }
+
+  function paint(){
+    heroTabs.forEach(function(t){
+      var on = t.getAttribute('data-track-set') === state.track;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    if(panels.corp) panels.corp.hidden = state.track !== 'corp';
+    if(panels.gen) panels.gen.hidden = state.track !== 'gen';
+    trackSet.forEach(function(b){
+      if(b.classList.contains('hero-tab')) return;
+      b.setAttribute('aria-pressed', b.getAttribute('data-track-set') === state.track ? 'true' : 'false');
+    });
+    distBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-dist') === state.dist ? 'true' : 'false'); });
+    countBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-count') === state.count ? 'true' : 'false'); });
+    if(fieldCount) fieldCount.style.display = state.track === 'corp' ? '' : 'none';
+    if(nightBtn) nightBtn.setAttribute('aria-pressed', state.night ? 'true' : 'false');
+    document.querySelectorAll('.call-btn[data-call]').forEach(function(el){ el.classList.toggle('is-corp', el.getAttribute('data-call') === state.track); });
+    compute();
+    renderDispatch();
+  }
+
+  function setTrack(v, save){
+    if(!RATES[v]) return;
+    state.track = v;
+    if(save !== false) store.set('site.track', v);
+    paint();
+  }
+
+  trackSet.forEach(function(t){
+    t.addEventListener('click', function(){ setTrack(t.getAttribute('data-track-set')); });
+  });
+  heroTabs.forEach(function(t){
+    t.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        e.preventDefault();
+        setTrack(state.track === 'corp' ? 'gen' : 'corp');
+        var sel = document.querySelector('.hero-tab[aria-selected="true"]');
+        if(sel) sel.focus();
+      }
+    });
+  });
+  distBtns.forEach(function(b){
+    b.addEventListener('click', function(){ state.dist = b.getAttribute('data-dist'); store.set('quote.distance', state.dist); paint(); });
+  });
+  countBtns.forEach(function(b){
+    b.addEventListener('click', function(){ state.count = b.getAttribute('data-count'); store.set('quote.count', state.count); paint(); });
+  });
+  if(nightBtn){
+    nightBtn.addEventListener('click', function(){ state.night = !state.night; store.set('quote.night', state.night ? '1' : '0'); paint(); });
+  }
+  if(calcPick){
+    calcPick.setAttribute('title', '눌러서 조건 선택');
+    calcPick.addEventListener('click', function(){
+      try{
+        var r = document.createRange(); r.selectNodeContents(calcPick);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      }catch(e){}
+    });
+  }
+
+  /* ============================================================
+     SAVED INPUT FIELDS (data-dkey) — saved per key as typed
+     ============================================================ */
+  var dkeys = [].slice.call(document.querySelectorAll('[data-dkey]'));
+  dkeys.forEach(function(el){
+    var k = el.getAttribute('data-dkey');
+    var v = store.get(k, null);
+    if(v !== null){
+      if(el.tagName === 'SELECT'){
+        var found = false;
+        for(var i = 0; i < el.options.length; i++){ if(el.options[i].value === v || el.options[i].text === v){ el.value = el.options[i].value; found = true; break; } }
+        if(!found && v) el.value = '';
+      } else {
+        el.value = v;
+      }
+    }
+    function onChange(){
+      if(el.getAttribute('inputmode') === 'numeric'){
+        var cleaned = el.value.replace(/[^\d]/g, '');
+        var md = parseInt(el.getAttribute('data-maxdigits') || '0', 10);
+        if(md > 0 && cleaned.length > md) cleaned = cleaned.slice(0, md);
+        if(cleaned !== el.value) el.value = cleaned;
+      }
+      store.set(k, el.value);
+      if(k.indexOf('dispatch.') === 0) onDispatchChange();
+      if(k === 'report.text'){ var a = $('rpAlert'); if(a) a.hidden = true; }
+      if(k.indexOf('point.') === 0){ var b = $('pAlert'); if(b) b.hidden = true; }
+      if(k.indexOf('withdraw.') === 0){ var c = $('wAlert'); if(c) c.hidden = true; }
+      if(k.indexOf('refer.') === 0){ var d = $('rAlert'); if(d) d.hidden = true; }
+    }
+    el.addEventListener('input', onChange);
+    el.addEventListener('change', onChange);
+  });
+
+  /* ============================================================
+     DISPATCH (call view)
+     ============================================================ */
+  var dFrom = $('dFrom'), dTo = $('dTo'), dVehicle = $('dVehicle'), dMemo = $('dMemo');
+  var dDate = $('dDate'), dTime = $('dTime');
+  var dAlert = $('dAlert'), dSummary = $('dSummary'), whenLater = $('whenLater');
+  var whenBtns = [].slice.call(document.querySelectorAll('[data-when]'));
+  var whenState = store.get('dispatch.when', 'now') === 'later' ? 'later' : 'now';
+  var saveFrom = $('saveFrom'), saveTo = $('saveTo');
+
+  /* default date/time (shown, not saved until the user changes it) */
+  (function initDateTime(){
+    if(!dDate || !dTime) return;
+    var now = new Date();
+    var today = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+    dDate.min = today;
+    if(!dDate.value) dDate.value = today;
+    if(!dTime.value){
+      var t = new Date(now.getTime() + 60 * 60 * 1000);
+      var mins = t.getMinutes() >= 30 ? 30 : 0;
+      t.setMinutes(mins, 0, 0);
+      dTime.value = pad2(t.getHours()) + ':' + pad2(t.getMinutes());
+    }
+  })();
+
+  function paintWhen(){
+    whenBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-when') === whenState ? 'true' : 'false'); });
+    if(whenLater) whenLater.hidden = whenState !== 'later';
+  }
+  whenBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      whenState = b.getAttribute('data-when') === 'later' ? 'later' : 'now';
+      store.set('dispatch.when', whenState);
+      paintWhen(); renderDispatch();
+      var a = dAlert; if(a) a.hidden = true;
+    });
+  });
+
+  function fmtDateKr(v){
+    var p = String(v || '').split('-');
+    if(p.length !== 3) return v || '';
+    var dt = new Date(+p[0], +p[1] - 1, +p[2]);
+    var wd = ['일','월','화','수','목','금','토'][dt.getDay()];
+    return (+p[0]) + '년 ' + (+p[1]) + '월 ' + (+p[2]) + '일 (' + wd + ')';
+  }
+  function whenText(){
+    if(whenState === 'now') return '지금 바로';
+    var d = val('dDate'), t = val('dTime');
+    if(!d) return '예약 (날짜 미선택)';
+    return fmtDateKr(d) + (t ? ' ' + t : '') + ' 예약';
+  }
+  function buildDispatchText(){
+    var lines = ['[굿데이 대리운전 배차 요청]'];
+    lines.push('· 이용 구분: ' + (state.track === 'corp' ? '법인 전담' : '일반 대리'));
+    lines.push('· 출발지: ' + (val('dFrom') || '(미입력)'));
+    lines.push('· 도착지: ' + (val('dTo') || '(미입력)'));
+    lines.push('· 출발 시간: ' + whenText());
+    if(val('dVehicle')) lines.push('· 차량번호: ' + val('dVehicle'));
+    if(val('dMemo')) lines.push('· 요청사항: ' + val('dMemo').replace(/\s*\n\s*/g, ' / '));
+    return lines.join('\n');
+  }
+  function renderDispatch(){
+    if(dSummary) dSummary.textContent = buildDispatchText();
+  }
+  function onDispatchChange(){
+    if(dAlert) dAlert.hidden = true;
+    renderDispatch();
+  }
+  function alertMsg(el, msg){
+    if(!el) return;
+    if(!msg){ el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false; el.textContent = msg;
+  }
+  function focusField(el){
+    if(!el) return;
+    try{ el.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){ try{ el.scrollIntoView(); }catch(e2){} }
+    setTimeout(function(){ try{ el.focus(); }catch(e){} }, 60);
+  }
+  function validateDispatch(){
+    var missing = [];
+    if(!val('dFrom')) missing.push([dFrom, '출발지']);
+    if(!val('dTo')) missing.push([dTo, '도착지']);
+    if(whenState === 'later'){
+      if(!val('dDate')) missing.push([dDate, '예약 날짜']);
+      if(!val('dTime')) missing.push([dTime, '예약 시간']);
+    }
+    if(missing.length){
+      var names = missing.map(function(m){ return m[1]; }).join(', ');
+      alertMsg(dAlert, names + ' 항목을 입력해 주세요.');
+      focusField(missing[0][0]);
+      toast('필요한 항목을 입력해 주세요');
+      return false;
+    }
+    alertMsg(dAlert, '');
+    return true;
+  }
+
+  if($('dReset')){
+    $('dReset').addEventListener('click', function(){
+      [dFrom, dTo, dVehicle, dMemo].forEach(function(el){
+        if(!el) return;
+        el.value = '';
+        store.set(el.getAttribute('data-dkey'), '');
+      });
+      whenState = 'now';
+      store.set('dispatch.when', 'now');
+      alertMsg(dAlert, '');
+      renderDispatch();
+      toast('입력 내용을 지웠습니다');
+    });
+  }
+
+  /* ---------- favorites (fav.company, fav.home, fav.gimpo, fav.incheon, fav.golf, fav.custom.<id>) ---------- */
+  var FAV_PRESETS = [
+    { id:'company', name:'회사' },
+    { id:'home',    name:'자택' },
+    { id:'gimpo',   name:'김포공항', def:'김포국제공항' },
+    { id:'incheon', name:'인천공항', def:'인천국제공항' },
+    { id:'golf',    name:'골프장' }
+  ];
+  function presetName(id){
+    for(var i = 0; i < FAV_PRESETS.length; i++){ if(FAV_PRESETS[i].id === id) return FAV_PRESETS[i].name; }
+    return id;
+  }
+  function favList(){
+    var out = [];
+    FAV_PRESETS.forEach(function(p){
+      var v = store.get('fav.' + p.id, null);
+      if(v === null) v = p.def || '';
+      out.push({ id:p.id, name:p.name, value:v, preset:true });
+    });
+    try{
+      for(var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf('fav.custom.') === 0){
+          try{
+            var o = JSON.parse(localStorage.getItem(k));
+            if(o && o.name && o.value) out.push({ id:k.slice(4), name:o.name, value:o.value, preset:false });
+          }catch(e){}
+        }
+      }
+    }catch(e){}
+    return out;
+  }
+  function favValue(id){
+    var list = favList();
+    for(var i = 0; i < list.length; i++){ if(list[i].id === id) return list[i].value || ''; }
+    return '';
+  }
+  function renderFavs(){
+    var list = favList();
+    [].slice.call(document.querySelectorAll('.fav-row')).forEach(function(row){
+      var target = row.getAttribute('data-fav-target');
+      row.innerHTML = '';
+      var cap = document.createElement('span'); cap.className = 'fav-cap'; cap.textContent = '자주 가는 곳'; row.appendChild(cap);
+      list.forEach(function(f){
+        var wrap = document.createElement('span'); wrap.className = 'chip-wrap';
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (f.value ? '' : ' is-empty');
+        b.setAttribute('data-fav-id', f.id);
+        b.setAttribute('data-fav-for', target);
+        b.title = f.value ? (f.name + ' · ' + f.value) : (f.name + ' — 입력한 주소를 눌러 저장');
+        var nm = document.createElement('span'); nm.className = 'chip-name'; nm.textContent = f.name; b.appendChild(nm);
+        if(!f.value){ var pl = document.createElement('span'); pl.className = 'chip-plus'; pl.textContent = '+'; pl.setAttribute('aria-hidden', 'true'); b.appendChild(pl); }
+        wrap.appendChild(b);
+        if(!f.preset){
+          var x = document.createElement('button'); x.type = 'button'; x.className = 'chip-x';
+          x.setAttribute('data-fav-del', f.id); x.setAttribute('aria-label', f.name + ' 즐겨찾기 삭제'); x.textContent = '×';
+          wrap.appendChild(x);
+        }
+        row.appendChild(wrap);
+      });
+    });
+  }
+  function fieldInput(field){ return field === 'to' ? dTo : dFrom; }
+  function fieldLabel(field){ return field === 'to' ? '도착지' : '출발지'; }
+  function closeStar(field){
+    var p = field === 'to' ? saveTo : saveFrom;
+    var btn = document.querySelector('.star-btn[data-star="' + field + '"]');
+    if(p) p.hidden = true;
+    if(btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  function openStar(field){
+    var input = fieldInput(field), panel = field === 'to' ? saveTo : saveFrom, btn = document.querySelector('.star-btn[data-star="' + field + '"]');
+    if(!panel || !input) return;
+    var v = input.value.trim();
+    panel.innerHTML = '';
+    var p = document.createElement('p'); p.className = 'sp-title'; p.textContent = '“' + shorten(v, 24) + '” 어디에 저장할까요?'; panel.appendChild(p);
+    var row = document.createElement('div'); row.className = 'sp-row';
+    [['company','회사'], ['home','자택'], ['golf','골프장']].forEach(function(pair){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+      b.setAttribute('data-save-slot', pair[0]); b.setAttribute('data-save-for', field); b.textContent = pair[1]; row.appendChild(b);
+    });
+    panel.appendChild(row);
+    var nr = document.createElement('div'); nr.className = 'sp-new';
+    var inp = document.createElement('input'); inp.className = 'f-in f-in-sm'; inp.type = 'text'; inp.maxLength = 10;
+    inp.placeholder = '새 이름 (예: 거래처)'; inp.setAttribute('aria-label', '새 즐겨찾기 이름'); inp.setAttribute('data-sp-input', field);
+    var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'btn btn-gold btn-sm'; sb.setAttribute('data-save-new', field); sb.textContent = '저장';
+    nr.appendChild(inp); nr.appendChild(sb); panel.appendChild(nr);
+    var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'linkbtn sp-cancel'; cancel.setAttribute('data-sp-cancel', field); cancel.textContent = '닫기'; panel.appendChild(cancel);
+    panel.hidden = false;
+    if(btn) btn.setAttribute('aria-expanded', 'true');
+    closeStar(field === 'to' ? 'from' : 'to');
+  }
+  function applyFavToField(field, v){
+    var input = fieldInput(field); if(!input) return;
+    input.value = v;
+    store.set(input.getAttribute('data-dkey'), v);
+    onDispatchChange();
+  }
+  function onChipTap(field, id){
+    var input = fieldInput(field), fav = favValue(id), name = presetName(id), cur = input.value.trim();
+    if(id.indexOf('custom.') === 0){
+      var list = favList();
+      for(var i = 0; i < list.length; i++){ if(list[i].id === id) name = list[i].name; }
+    }
+    if(fav){
+      applyFavToField(field, fav);
+      toast(fieldLabel(field) + '에 ‘' + name + '’을(를) 채웠습니다');
+    } else if(cur){
+      store.set('fav.' + id, cur);
+      renderFavs();
+      closeStar(field);
+      toast('‘' + name + '’(으)로 저장했습니다');
+    } else {
+      input.focus();
+      toast(fieldLabel(field) + ' 주소를 먼저 입력해 주세요');
+    }
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+
+    var sb = closestBy(t, '.star-btn[data-star]');
+    if(sb){
+      var field = sb.getAttribute('data-star');
+      var panel = field === 'to' ? saveTo : saveFrom;
+      if(panel && !panel.hidden){ closeStar(field); return; }
+      var input = fieldInput(field);
+      if(!input.value.trim()){ input.focus(); toast(fieldLabel(field) + ' 주소를 먼저 입력해 주세요'); return; }
+      openStar(field);
+      return;
+    }
+
+    var chip = closestBy(t, '.chip[data-fav-id]');
+    if(chip){ onChipTap(chip.getAttribute('data-fav-for'), chip.getAttribute('data-fav-id')); return; }
+
+    var del = closestBy(t, '.chip-x[data-fav-del]');
+    if(del){ var did = del.getAttribute('data-fav-del'); store.remove('fav.' + did); renderFavs(); toast('즐겨찾기에서 삭제했습니다'); return; }
+
+    var slot = closestBy(t, '[data-save-slot]');
+    if(slot){
+      var sid = slot.getAttribute('data-save-slot'), sfor = slot.getAttribute('data-save-for');
+      var sv = fieldInput(sfor).value.trim();
+      if(!sv){ toast('주소를 먼저 입력해 주세요'); return; }
+      store.set('fav.' + sid, sv);
+      closeStar(sfor); renderFavs();
+      toast('‘' + presetName(sid) + '’(으)로 저장했습니다');
+      return;
+    }
+
+    var nw = closestBy(t, '[data-save-new]');
+    if(nw){
+      var nf = nw.getAttribute('data-save-new');
+      var ni = document.querySelector('[data-sp-input="' + nf + '"]');
+      var nname = ni ? ni.value.trim() : '';
+      var nval = fieldInput(nf).value.trim();
+      if(!nname){ toast('저장할 이름을 적어 주세요'); if(ni) ni.focus(); return; }
+      if(!nval){ toast('주소를 먼저 입력해 주세요'); return; }
+      var cid = 'custom.' + Date.now();
+      store.set('fav.' + cid, JSON.stringify({ name:nname.slice(0, 10), value:nval }));
+      closeStar(nf); renderFavs();
+      toast('‘' + nname.slice(0, 10) + '’ 즐겨찾기에 저장했습니다');
+      return;
+    }
+
+    var cx = closestBy(t, '[data-sp-cancel]');
+    if(cx){ closeStar(cx.getAttribute('data-sp-cancel')); return; }
+  });
+
+  /* ============================================================
+     POINTS VIEW — benefit values, lookup / withdraw / referral
+     ============================================================ */
+  function renderBenefit(){
+    [].slice.call(document.querySelectorAll('[data-benefit]')).forEach(function(el){
+      var key = el.getAttribute('data-benefit');
+      var v = BENEFIT[key];
+      if(v === null || v === undefined || v === ''){
+        el.textContent = '확정 후 안내';
+        el.classList.add('is-pending');
+      } else {
+        el.textContent = (key.indexOf('Pct') >= 0) ? (v + '%') : (fmt(v) + '원');
+        el.classList.remove('is-pending');
+      }
+    });
+    [].slice.call(document.querySelectorAll('[data-status-for]')).forEach(function(el){
+      var k = el.getAttribute('data-status-for');
+      var on = false;
+      if(k === 'mileage') on = (BENEFIT.mileageCallPct !== null || BENEFIT.mileageAppPct !== null);
+      if(k === 'referral') on = (BENEFIT.referralReward !== null);
+      el.textContent = on ? (k === 'mileage' ? '적립 중' : '진행 중') : (k === 'mileage' ? '준비 중' : '혜택 협의 중');
+      el.classList.toggle('status-on', on);
+      el.classList.toggle('status-soon', !on);
+    });
+  }
+
+  var reportTypes = [].slice.call(document.querySelectorAll('[data-report-type]'));
+  var reportType = store.get('report.type', '기사 응대');
+  var typeOk = false;
+  reportTypes.forEach(function(b){ if(b.getAttribute('data-report-type') === reportType) typeOk = true; });
+  if(!typeOk) reportType = '기사 응대';
+  function paintReport(){
+    reportTypes.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-report-type') === reportType ? 'true' : 'false'); });
+  }
+  reportTypes.forEach(function(b){
+    b.addEventListener('click', function(){
+      reportType = b.getAttribute('data-report-type');
+      store.set('report.type', reportType);
+      paintReport();
+      alertMsg($('rpAlert'), '');
+    });
+  });
+
+  function renderWithdrawLast(){
+    var el = $('wLast'); if(!el) return;
+    var raw = store.get('withdraw.last', '');
+    if(!raw){ el.hidden = true; return; }
+    try{
+      var o = JSON.parse(raw);
+      var d = new Date(o.at);
+      var wd = ['일','월','화','수','목','금','토'][d.getDay()];
+      el.hidden = false;
+      el.innerHTML = '';
+      el.appendChild(document.createTextNode('최근에 작성한 출금 신청: '));
+      var b = document.createElement('b');
+      b.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + wd + ') ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ' · ' + fmt(o.amount) + '원 · ' + (o.bank || '');
+      el.appendChild(b);
+      el.appendChild(document.createTextNode(' — 카톡 배차실로 보내 주세요.'));
+    }catch(e){ el.hidden = true; }
+  }
+  function recordWithdraw(){
+    var amt = parseInt(String(val('wAmount')).replace(/[^\d]/g, ''), 10) || 0;
+    store.set('withdraw.last', JSON.stringify({ at: Date.now(), amount: amt, bank: val('wBank') }));
+    renderWithdrawLast();
+  }
+
+  /* ============================================================
+     COPY + OPEN (Kakao links carry data-copy, buttons copy only)
+     ============================================================ */
+  var COPY = {
+    'dispatch': function(){
+      if(!validateDispatch()) return { ok:false };
+      return {
+        ok:true, text: buildDispatchText(),
+        okMsg: '배차 내용을 복사했습니다 · 카톡 배차실에 붙여넣어 보내 주세요',
+        failMsg: '복사가 안 되면 미리보기 내용을 길게 눌러 복사해 주세요'
+      };
+    },
+    'calc': function(){
+      if(!lastSummary) return { ok:false };
+      return {
+        ok:true,
+        text: '[굿데이 대리운전 견적 문의]\n' + lastSummary + '\n위 조건으로 상담 부탁드립니다.',
+        okMsg: '선택한 조건을 복사했습니다 · 카톡 배차실에 붙여넣어 보내 주세요',
+        failMsg: '복사가 안 되면 선택한 조건을 길게 눌러 복사해 주세요'
+      };
+    },
+    'lookup': function(){
+      var name = val('pName'), p4 = val('pPhone');
+      var miss = [];
+      if(!name) miss.push(['pName', '성함']);
+      if(!p4) miss.push(['pPhone', '연락처 뒤 4자리']);
+      if(miss.length){
+        alertMsg($('pAlert'), miss.map(function(m){ return m[1]; }).join(', ') + ' 항목을 입력해 주세요.');
+        hideOut('pOutWrap');
+        focusField($(miss[0][0])); toast('필요한 항목을 입력해 주세요');
+        return { ok:false };
+      }
+      alertMsg($('pAlert'), '');
+      var pText = '[굿데이 대리운전 적립금 조회 요청]\n· 성함: ' + name + '\n· 연락처 뒤 4자리: ' + p4 + '\n적립 내역 확인 부탁드립니다.';
+      showOut('pOutWrap', pText);
+      return {
+        ok:true,
+        text: pText,
+        okMsg: '조회 요청 내용을 복사했습니다 · 카톡 배차실에 붙여넣어 보내 주세요',
+        failMsg: '복사가 안 되면 아래 보낼 내용을 길게 눌러 복사해 주세요'
+      };
+    },
+    'withdraw': function(){
+      var miss = [];
+      if(!val('wAmount')) miss.push(['wAmount', '출금 금액']);
+      if(!val('wBank')) miss.push(['wBank', '은행']);
+      if(!val('wAccount')) miss.push(['wAccount', '계좌번호']);
+      if(!val('wHolder')) miss.push(['wHolder', '예금주']);
+      if(!val('wPhone')) miss.push(['wPhone', '연락처']);
+      if(miss.length){
+        alertMsg($('wAlert'), miss.map(function(m){ return m[1]; }).join(', ') + ' 항목을 입력해 주세요.');
+        hideOut('wOutWrap');
+        focusField($(miss[0][0])); toast('필요한 항목을 입력해 주세요');
+        return { ok:false };
+      }
+      var amt = parseInt(String(val('wAmount')).replace(/[^\d]/g, ''), 10) || 0;
+      if(amt <= 0){
+        alertMsg($('wAlert'), '출금 금액을 숫자로 입력해 주세요.');
+        hideOut('wOutWrap');
+        focusField($('wAmount')); toast('출금 금액을 숫자로 입력해 주세요');
+        return { ok:false };
+      }
+      alertMsg($('wAlert'), '');
+      recordWithdraw();
+      var wText = '[굿데이 대리운전 출금 신청]\n· 예금주: ' + val('wHolder') + '\n· 출금 금액: ' + fmt(amt) + '원\n· 은행: ' + val('wBank') + '\n· 계좌번호: ' + val('wAccount') + '\n· 연락처: ' + val('wPhone') + '\n위 계좌로 VIP 마일리지 출금을 신청합니다.';
+      showOut('wOutWrap', wText);
+      return {
+        ok:true,
+        text: wText,
+        okMsg: '출금 신청 내용을 복사했습니다 · 카톡 배차실에 붙여넣어 보내 주세요',
+        failMsg: '복사가 안 되면 아래 보낼 내용을 길게 눌러 복사해 주세요'
+      };
+    },
+    'refer': function(){
+      var miss = [];
+      if(!val('rMe')) miss.push(['rMe', '내 이름(추천인)']);
+      if(!val('rFriend')) miss.push(['rFriend', '추천할 분 성함']);
+      if(miss.length){
+        alertMsg($('rAlert'), miss.map(function(m){ return m[1]; }).join(', ') + ' 항목을 입력해 주세요.');
+        hideOut('rOutWrap');
+        focusField($(miss[0][0])); toast('필요한 항목을 입력해 주세요');
+        return { ok:false };
+      }
+      alertMsg($('rAlert'), '');
+      var lines = ['[굿데이 대리운전 추천 등록]', '· 추천인: ' + val('rMe'), '· 추천받는 분: ' + val('rFriend')];
+      if(val('rPhone')) lines.push('· 연락처: ' + val('rPhone'));
+      lines.push('추천 혜택 안내 부탁드립니다.');
+      var rText = lines.join('\n');
+      showOut('rOutWrap', rText);
+      return { ok:true, text: rText, okMsg: '추천 등록 내용을 복사했습니다 · 카톡 배차실에 붙여넣어 보내 주세요', failMsg: '복사가 안 되면 아래 보낼 내용을 길게 눌러 복사해 주세요' };
+    },
+    'share-referral': function(){
+      if(!val('rMe')){
+        alertMsg($('rAlert'), '내 이름(추천인)을 먼저 적어 주세요.');
+        hideOut('rOutWrap');
+        focusField($('rMe')); toast('내 이름(추천인)을 먼저 적어 주세요');
+        return { ok:false };
+      }
+      alertMsg($('rAlert'), '');
+      var t = '[굿데이 대리운전 추천]\n법인·VIP 대리운전, 굿데이 대리운전으로 부르세요.\n· 전화 1666-7989 (24시간)\n· 카카오톡 채널 "굿데이 대리운전" 1:1 배차실\n부르실 때 추천인 "' + val('rMe') + '"이라고 말씀해 주세요.';
+      showOut('rOutWrap', t);
+      return { ok:true, share:true, text: t, okMsg: '추천 문구를 복사했습니다 · 카톡·문자로 보내 주세요', failMsg: '복사가 안 되면 아래 추천 문구를 길게 눌러 복사해 주세요' };
+    },
+    'report': function(){
+      if(val('rpText').length < 5){
+        alertMsg($('rpAlert'), '불편 내용을 조금 더 자세히 적어 주세요.');
+        hideOut('rpOutWrap');
+        focusField($('rpText')); toast('불편 내용을 적어 주세요');
+        return { ok:false };
+      }
+      alertMsg($('rpAlert'), '');
+      var lines = ['[굿데이 대리운전 불편신고]', '· 유형: ' + reportType, '· 내용: ' + val('rpText').replace(/\s*\n\s*/g, ' / ')];
+      if(val('rpName')) lines.push('· 성함: ' + val('rpName'));
+      if(val('rpPhone')) lines.push('· 연락처: ' + val('rpPhone'));
+      lines.push('확인 후 연락 부탁드립니다.');
+      var rpText = lines.join('\n');
+      showOut('rpOutWrap', rpText);
+      return { ok:true, text: rpText, okMsg: '불편신고 내용을 복사했습니다 · 카톡 배차실에 붙여넣어 보내 주세요', failMsg: '복사가 안 되면 아래 보낼 내용을 길게 눌러 복사해 주세요' };
+    },
+    'settle': function(){ return { ok:true, text: '굿데이 대리운전 정산·세금계산서 문의드립니다.', okMsg: '문의 문구를 복사했습니다 · 카톡 배차실에 붙여넣어 보내 주세요' }; },
+    'refer-inq': function(){ return { ok:true, text: '굿데이 대리운전 추천 혜택 문의드립니다.', okMsg: '문의 문구를 복사했습니다 · 카톡 배차실에 붙여넣어 보내 주세요' }; }
+  };
+
+  document.addEventListener('click', function(e){
+    var el = closestBy(e.target, '[data-copy]');
+    if(!el) return;
+    var kind = el.getAttribute('data-copy');
+    var fn = COPY[kind];
+    if(!fn) return;
+    var r = fn();
+    if(!r.ok){ e.preventDefault(); return; }
+    if(el.tagName !== 'A') e.preventDefault();
+
+    if(r.share && navigator.share){
+      copyText(r.text, function(){});
+      try{
+        navigator.share({ title: '굿데이 대리운전', text: r.text }).then(function(){ toast('공유 창을 열었습니다'); }, function(){ toast(r.okMsg); });
+      }catch(err){ toast(r.okMsg); }
+      return;
+    }
+    copyText(r.text, function(ok){
+      toast(ok ? r.okMsg : (r.failMsg || '복사가 안 되면 카톡 배차실에 직접 입력해 주세요'));
+    });
+  });
+
+  /* ============================================================
+     INQUIRY FORM (kept: inq.* keys, this device only)
+     ============================================================ */
+  var form = $('inqForm'), hint = $('savedHint'), hintTimer = null;
+  if(form){
+    [].slice.call(form.querySelectorAll('[data-key]')).forEach(function(el){
+      var k = el.getAttribute('data-key');
+      var v = store.get(k, '');
+      if(v) el.value = v;
+      el.addEventListener('input', function(){
+        store.set(k, el.value);
+        hint.classList.add('on');
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(function(){ hint.classList.remove('on'); }, 1600);
+      });
+    });
+    form.addEventListener('submit', function(e){ e.preventDefault(); });
+  }
+
+  /* ============================================================
+     INSTALL TO HOME SCREEN (banner + sheet)
+     ============================================================ */
+  var banner = $('installBanner'), sheet = $('installSheet');
+  var lastOpener = null;
+  if(banner && store.get('install.bannerDismissed', '0') === '1') banner.hidden = true;
+  if($('installDismiss')){
+    $('installDismiss').addEventListener('click', function(){
+      if(banner) banner.hidden = true;
+      store.set('install.bannerDismissed', '1');
+      toast('안내를 숨겼습니다 · 방법은 홈 아래 ‘홈 화면에 앱 아이콘 추가’에서 다시 볼 수 있습니다');
+    });
+  }
+  function openSheet(opener){
+    if(!sheet) return;
+    lastOpener = opener || document.activeElement;
+    sheet.hidden = false;
+    document.body.classList.add('no-scroll');
+    setTimeout(function(){ var c = $('sheetClose'); if(c) c.focus(); }, 40);
+  }
+  function closeSheet(){
+    if(!sheet || sheet.hidden) return;
+    sheet.hidden = true;
+    document.body.classList.remove('no-scroll');
+    if(lastOpener && lastOpener.focus) { try{ lastOpener.focus(); }catch(e){} }
+  }
+  [].slice.call(document.querySelectorAll('.js-open-install')).forEach(function(b){
+    b.addEventListener('click', function(){ openSheet(b); });
+  });
+  if($('sheetClose')) $('sheetClose').addEventListener('click', closeSheet);
+  if($('sheetOk')) $('sheetOk').addEventListener('click', closeSheet);
+  if(sheet){
+    sheet.addEventListener('click', function(e){ if(e.target === sheet) closeSheet(); });
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeSheet();
+  });
+
+  /* ---------- initial paint ---------- */
+  renderFavs();
+  paintWhen();
+  paintReport();
+  renderBenefit();
+  renderWithdrawLast();
+  paint();            /* also renders the dispatch preview */
+  route(location.hash);
+})();
+</script>
+</body>
+</html>
