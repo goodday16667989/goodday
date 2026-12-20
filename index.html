@@ -3255,13 +3255,85 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
   }
 
   /* ============================================================
+     AUTO LEDGER — 추천·배차 자동 집계 장부 (Google Form)
+     ============================================================ */
+  var LEDGER_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScWdazPs4y8gkDyGIem-rFgtudmQvkjl3Cp6-8L5PLDRNyfyQ/formResponse';
+  var LEDGER_ENTRY = {
+    kind: 'entry.902016273',      /* 접수 구분 */
+    referrer: 'entry.300417460',  /* 추천인 (기사·업소명) */
+    target: 'entry.2063768785',   /* 이용 구분 또는 추천할 분 */
+    from: 'entry.1355384589',     /* 출발지 */
+    to: 'entry.640768704',        /* 도착지 */
+    phone: 'entry.1017107343',    /* 연락처 */
+    memo: 'entry.754562902',      /* 메모·일시 */
+    month: 'entry.2118231576'     /* 정산월 */
+  };
+  function kstClock(){ /* Asia/Seoul (UTC+9) shifted Date for UTC getters */
+    var d = new Date();
+    return new Date(d.getTime() + 9 * 60 * 60 * 1000);
+  }
+  function kstMonth(){ /* Asia/Seoul YYYY-MM */
+    var k = kstClock();
+    return k.getUTCFullYear() + '-' + pad2(k.getUTCMonth() + 1);
+  }
+  function kstNowText(){ /* Asia/Seoul YYYY-MM-DD HH:MM */
+    var k = kstClock();
+    return k.getUTCFullYear() + '-' + pad2(k.getUTCMonth() + 1) + '-' + pad2(k.getUTCDate()) + ' ' + pad2(k.getUTCHours()) + ':' + pad2(k.getUTCMinutes());
+  }
+  var lastLedgerKey = '', lastLedgerAt = 0;
+  function sendLedger(data){
+    try{
+      if(typeof FormData === 'undefined' || typeof fetch === 'undefined') return;
+      var key = [data.kind, data.referrer, data.target, data.from, data.to, data.phone, data.memo].join('|');
+      var now = Date.now();
+      if(key === lastLedgerKey && now - lastLedgerAt < 3000) return; /* rapid double-tap guard */
+      lastLedgerKey = key; lastLedgerAt = now;
+      var fd = new FormData();
+      fd.append(LEDGER_ENTRY.kind, data.kind || '');
+      fd.append(LEDGER_ENTRY.referrer, data.referrer || '');
+      fd.append(LEDGER_ENTRY.target, data.target || '');
+      fd.append(LEDGER_ENTRY.from, data.from || '');
+      fd.append(LEDGER_ENTRY.to, data.to || '');
+      fd.append(LEDGER_ENTRY.phone, data.phone || '');
+      fd.append(LEDGER_ENTRY.memo, data.memo || '');
+      fd.append(LEDGER_ENTRY.month, data.month || kstMonth());
+      fetch(LEDGER_FORM_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: fd }).catch(function(){});
+    }catch(e){}
+  }
+  function dispatchLedger(){
+    var memo = val('dMemo').replace(/\s*\n\s*/g, ' / ');
+    var line = kstNowText() + ' 호출';
+    if(whenState === 'later') line += ' · 출발 예약: ' + whenText();
+    if(memo) line += ' · 요청: ' + memo;
+    return {
+      kind: '배차 호출',
+      referrer: cleanRef(val('refCodeInput')) || '직접 호출',
+      target: (state.track === 'corp' ? '골드 프리미엄법인기사' : '스탠다드 프리미엄기사'),
+      from: val('dFrom'),
+      to: val('dTo'),
+      phone: '',
+      memo: line,
+      month: kstMonth()
+    };
+  }
+  function referLedger(){
+    return {
+      kind: '추천 등록',
+      referrer: val('rMe'),
+      target: val('rFriend'),
+      phone: val('rPhone'),
+      month: kstMonth()
+    };
+  }
+
+  /* ============================================================
      COPY + OPEN (Kakao links carry data-copy, buttons copy only)
      ============================================================ */
   var COPY = {
     'dispatch': function(){
       if(!validateDispatch()) return { ok:false };
       return {
-        ok:true, text: buildDispatchText(),
+        ok:true, text: buildDispatchText(), ledger: dispatchLedger(),
         okMsg: '배차 내용을 복사했습니다 · 카톡 배차실에 붙여넣어 보내 주세요',
         failMsg: '복사가 안 되면 미리보기 내용을 길게 눌러 복사해 주세요'
       };
@@ -3343,7 +3415,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
       lines.push('추천 혜택 안내 부탁드립니다.');
       var rText = lines.join('\n');
       showOut('rOutWrap', rText);
-      return { ok:true, text: rText, okMsg: '추천 등록 내용을 복사했습니다 · 카톡 배차실에 붙여넣어 보내 주세요', failMsg: '복사가 안 되면 아래 보낼 내용을 길게 눌러 복사해 주세요' };
+      return { ok:true, text: rText, ledger: referLedger(), okMsg: '추천 등록 내용을 복사했습니다 · 카톡 배차실에 붙여넣어 보내 주세요', failMsg: '복사가 안 되면 아래 보낼 내용을 길게 눌러 복사해 주세요' };
     },
     'share-referral': function(){
       if(!val('rMe')){
@@ -3420,6 +3492,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
     if(!fn) return;
     var r = fn();
     if(!r.ok){ e.preventDefault(); return; }
+    if(r.ledger && el.tagName === 'A') sendLedger(r.ledger);
     if(el.tagName !== 'A') e.preventDefault();
 
     if(r.share && navigator.share){
