@@ -1048,6 +1048,26 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
 .sv-btn[data-on="true"] .ico-mute{display:none}
 .sv-btn[data-on="true"] .ico-wave{display:block}
 .sv-btn[data-on="true"]{border-color:var(--gold);background:rgba(201,169,110,.28);color:#FFF8E8}
+/* story film switch (2 films) */
+.story-left{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sv-tabs{display:flex;gap:8px;min-width:0}
+.sv-tab{
+  flex:1 1 0;min-width:0;min-height:48px;padding:8px 12px;border-radius:14px;
+  display:flex;align-items:center;gap:8px;text-align:left;
+  border:1px solid rgba(231,211,164,.34);background:rgba(8,15,28,.62);color:rgba(245,242,235,.82);
+  font-family:inherit;cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s,transform .15s;
+}
+.sv-tab:hover{background:rgba(201,169,110,.18);border-color:rgba(231,211,164,.6)}
+.sv-tab:active{transform:scale(.98)}
+.sv-tab-n{flex:none;font-family:"Bodoni Moda",Georgia,serif;font-size:10px;letter-spacing:.14em;color:var(--gold-2)}
+.sv-tab b{min-width:0;font-size:clamp(11.5px,3vw,13px);font-weight:700;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+.sv-tab.is-on{border-color:var(--gold);background:rgba(201,169,110,.26);color:#FFF8E8;box-shadow:inset 0 0 0 1px rgba(231,211,164,.22)}
+.sv-tab.is-on .sv-tab-n{color:#F1DFB6}
+.sv-tab:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.sv-stage{position:absolute;inset:0}
+.sv-slide{position:absolute;inset:0}
+.sv-slide video,.sv-slide .story-anim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 .story-gallery{position:relative;min-width:0}
 .sg-viewport{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:#08101F;box-shadow:var(--shadow-soft);touch-action:pan-y}
@@ -1316,33 +1336,49 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
       <div class="head reveal">
         <span class="kicker">Good Day · On Site</span>
         <h2 id="story-title">굿데이 현장 스토리 ·<br>영상 소개</h2>
-        <p>정장 차림의 <b>골드 프리미엄법인기사</b>가 밤의 문을 정중히 열고, 비 오는 밤 우산을 받쳐 드리고, 출근 후 함께 점검하며, 흔들림 없이 모십니다.
-          영상과 현장 사진으로 굿데이의 하루를 먼저 만나 보세요.</p>
+        <p>정장 차림의 <b>골드 프리미엄법인기사</b>가 맨손으로 밤 호텔 앞 <b>오른쪽 뒷문(상석)</b>을 열어 임원을 모시고, 문을 닫은 뒤 차 뒤로 돌아 운전석에 직접 탑승합니다. 골프장 클럽하우스 앞에서는 골프백을 트렁크에 싣고 고객을 정중히 모십니다.
+          두 편의 영상과 현장 사진으로 굿데이의 하루를 먼저 만나 보세요.</p>
       </div>
 
       <div class="story-media">
-        <figure class="story-video reveal" id="storyVideoWrap">
-          <video id="introVideo" class="intro-video" autoplay muted loop playsinline preload="metadata" poster="media/goodday-intro-poster.jpg?v=4" aria-label="굿데이 대리운전 현장 홍보 영상: 야간 빌딩 앞에서 정장 입은 기사가 VIP 뒷문을 정중히 닫고, 차의 왼쪽 운전석 문으로 걸어가 직접 탑승해 운전하며 출발합니다">
-            <source src="media/goodday-intro.mp4?v=4" type="video/mp4">
-          </video>
-          <img class="story-anim" id="introAnim" src="media/goodday-intro-anim.webp?v=4" width="640" height="360" alt="굿데이 대리운전 현장 홍보 영상: 야간 빌딩 앞에서 정장 입은 기사가 VIP 뒷문을 정중히 닫고, 차의 왼쪽 운전석 문으로 걸어가 직접 탑승해 운전하며 출발합니다" loading="lazy" decoding="async" hidden>
-          <figcaption class="sv-cap">
-            <span class="sv-badge">GOOD DAY · 10 SEC</span>
-            <b>밤의 문을 정중히 열고,<br>흔들림 없이 모십니다</b>
-          </figcaption>
-          <div class="sv-ctrl" role="group" aria-label="홍보 영상 재생 제어">
-            <button type="button" class="sv-btn" id="videoToggle" data-state="playing" aria-label="홍보 영상 일시정지">
-              <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
-              <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>
-              <span id="videoToggleTxt">일시정지</span>
-            </button>
-            <button type="button" class="sv-btn" id="videoSound" data-on="false" aria-pressed="false" aria-label="홍보 영상 소리 켜기">
-              <svg class="ico-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="m16 9.5 4.5 5M20.5 9.5l-4.5 5"/></svg>
-              <svg class="ico-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></svg>
-              <span id="videoSoundTxt">소리 켜기</span>
-            </button>
+        <div class="story-left reveal">
+          <div class="sv-tabs" role="tablist" aria-label="홍보 영상 두 편 중 선택">
+            <button type="button" class="sv-tab is-on" role="tab" id="svTabIntro" aria-selected="true" aria-controls="svSlideIntro" data-film="intro"><span class="sv-tab-n">01</span><b>도어 의전 · 법인 임원</b></button>
+            <button type="button" class="sv-tab" role="tab" id="svTabGolf" aria-selected="false" aria-controls="svSlideGolf" data-film="golf" tabindex="-1"><span class="sv-tab-n">02</span><b>골프장 클럽하우스 의전</b></button>
           </div>
-        </figure>
+          <figure class="story-video" id="storyVideoWrap">
+            <div class="sv-stage">
+              <div class="sv-slide is-on" id="svSlideIntro" role="tabpanel" aria-labelledby="svTabIntro">
+                <video id="introVideo" class="intro-video" autoplay muted loop playsinline preload="metadata" poster="media/goodday-intro-poster.jpg?v=5" aria-label="굿데이 대리운전 도어 의전 홍보 영상: 야간 호텔 앞에서 맨손의 정장 입은 골드 프리미엄법인기사가 검은 세단의 오른쪽 뒷문(상석)을 열어 임원을 모시고 문을 닫은 뒤, 차 뒤로 빠르게 돌아 왼쪽 운전석 문을 열고 직접 탑승해 출발합니다">
+                  <source src="media/goodday-intro.mp4?v=5" type="video/mp4">
+                </video>
+                <img class="story-anim" id="introAnim" src="media/goodday-intro-anim.webp?v=5" width="640" height="360" alt="굿데이 대리운전 도어 의전 홍보 영상: 야간 호텔 앞에서 맨손의 정장 입은 골드 프리미엄법인기사가 검은 세단의 오른쪽 뒷문(상석)을 열어 임원을 모시고 문을 닫은 뒤, 차 뒤로 빠르게 돌아 왼쪽 운전석 문을 열고 직접 탑승해 출발합니다" loading="lazy" decoding="async" hidden>
+              </div>
+              <div class="sv-slide" id="svSlideGolf" role="tabpanel" aria-labelledby="svTabGolf" hidden>
+                <video id="golfVideo" class="intro-video" muted loop playsinline preload="metadata" poster="media/goodday-golf-poster.jpg?v=5" aria-label="굿데이 대리운전 골프장 의전 홍보 영상: 햇살 좋은 골프장 클럽하우스 앞에서 맨손의 정장 입은 골드 프리미엄법인기사가 골프백을 트렁크에 싣고, 오른쪽 뒷문(상석)으로 골퍼를 모신 뒤 차 뒤로 돌아 왼쪽 운전석에 탑승해 출발합니다">
+                  <source src="media/goodday-golf.mp4?v=5" type="video/mp4">
+                </video>
+                <img class="story-anim" id="golfAnim" src="media/goodday-golf-anim.webp?v=5" width="600" height="338" alt="굿데이 대리운전 골프장 의전 홍보 영상: 햇살 좋은 골프장 클럽하우스 앞에서 맨손의 정장 입은 골드 프리미엄법인기사가 골프백을 트렁크에 싣고, 오른쪽 뒷문(상석)으로 골퍼를 모신 뒤 차 뒤로 돌아 왼쪽 운전석에 탑승해 출발합니다" loading="lazy" decoding="async" hidden>
+              </div>
+            </div>
+            <figcaption class="sv-cap">
+              <span class="sv-badge" id="svBadge">GOOD DAY · FILM 01 · 12 SEC</span>
+              <b id="svCapTitle">오른쪽 뒷문(상석)에 모시고,<br>차 뒤로 돌아 운전석에 오릅니다</b>
+            </figcaption>
+            <div class="sv-ctrl" id="svCtrl" role="group" aria-label="홍보 영상 재생 제어">
+              <button type="button" class="sv-btn" id="videoToggle" data-state="playing" aria-label="홍보 영상 일시정지">
+                <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+                <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>
+                <span id="videoToggleTxt">일시정지</span>
+              </button>
+              <button type="button" class="sv-btn" id="videoSound" data-on="false" aria-pressed="false" aria-label="홍보 영상 소리 켜기">
+                <svg class="ico-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="m16 9.5 4.5 5M20.5 9.5l-4.5 5"/></svg>
+                <svg class="ico-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></svg>
+                <span id="videoSoundTxt">소리 켜기</span>
+              </button>
+            </div>
+          </figure>
+        </div>
 
         <div class="story-gallery reveal" id="sgGallery" role="region" aria-roledescription="carousel" aria-label="굿데이 현장 사진 4컷">
           <div class="sg-viewport" id="sgViewport">
@@ -3666,26 +3702,46 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
   }
 
   function initStoryVideo(){
-    var v = $('introVideo');
-    if(!v) return;
+    var wrap = $('storyVideoWrap');
+    if(!wrap) return;
     var tBtn = $('videoToggle'), sBtn = $('videoSound');
     var tTxt = $('videoToggleTxt'), sTxt = $('videoSoundTxt');
-    var anim = $('introAnim'), ctrl = v.parentNode ? v.parentNode.querySelector('.sv-ctrl') : null;
-    var fellBack = false, srcs = v.querySelectorAll('source');
-    function showAnim(){
-      if(fellBack || !anim) return;
-      fellBack = true;
-      try{ v.pause(); }catch(e){}
-      v.hidden = true; anim.hidden = false;
-      if(ctrl) ctrl.hidden = true;
-    }
-    if(srcs.length) srcs[srcs.length - 1].addEventListener('error', showAnim);
-    v.addEventListener('error', showAnim);
-    setTimeout(function(){
-      if(!fellBack && v.readyState === 0 && (v.networkState === 3 || (v.error && v.error.code === 4))) showAnim();
-    }, 2600);
-    var userPaused = reduceMotion;
-    function paintBtn(){
+    var ctrl = $('svCtrl'), capBadge = $('svBadge'), capTitle = $('svCapTitle');
+    var tabs = [].slice.call(document.querySelectorAll('.sv-tab'));
+    var films = [
+      { key:'intro', video:$('introVideo'), anim:$('introAnim'), slide:$('svSlideIntro'), tab:$('svTabIntro'), badge:'GOOD DAY · FILM 01 · 12 SEC', title:'오른쪽 뒷문(상석)에 모시고,<br>차 뒤로 돌아 운전석에 오릅니다' },
+      { key:'golf', video:$('golfVideo'), anim:$('golfAnim'), slide:$('svSlideGolf'), tab:$('svTabGolf'), badge:'GOOD DAY · FILM 02 · 11 SEC', title:'클럽하우스 앞에서,<br>골프백까지 정성껏 모십니다' }
+    ];
+    var active = 0, userPaused = reduceMotion, inView = true;
+    films.forEach(function(f){
+      var v = f.video;
+      if(!v) return;
+      f.fellBack = false;
+      try{ v.muted = true; }catch(e){}
+      f.showAnim = function(){
+        if(f.fellBack) return;
+        f.fellBack = true;
+        try{ v.pause(); }catch(e){}
+        v.hidden = true;
+        if(f.anim) f.anim.hidden = false;
+        paint();
+      };
+      var srcs = v.querySelectorAll('source');
+      if(srcs.length) srcs[srcs.length - 1].addEventListener('error', f.showAnim);
+      v.addEventListener('error', f.showAnim);
+      setTimeout(function(){
+        if(!f.fellBack && v.readyState === 0 && (v.networkState === 3 || (v.error && v.error.code === 4))) f.showAnim();
+      }, 2600);
+      v.addEventListener('play', paint);
+      v.addEventListener('pause', paint);
+      v.addEventListener('volumechange', paint);
+      v.addEventListener('loadeddata', paint);
+    });
+    function cur(){ return films[active]; }
+    function paint(){
+      var f = cur();
+      var v = f && f.video;
+      if(!v) return;
       var paused = v.paused || v.ended;
       if(tBtn){
         tBtn.setAttribute('data-state', paused ? 'paused' : 'playing');
@@ -3699,39 +3755,80 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
         sBtn.setAttribute('aria-label', on ? '홍보 영상 소리 끄기' : '홍보 영상 소리 켜기');
       }
       if(sTxt) sTxt.textContent = v.muted ? '소리 켜기' : '소리 끄기';
+      if(ctrl) ctrl.hidden = !!f.fellBack;
     }
-    function tryPlay(){
+    function tryPlay(f){
+      f = f || cur();
+      if(!f || !f.video || f.fellBack || !inView || userPaused) return;
       try{
-        var pr = v.play();
-        if(pr && pr.catch) pr.catch(function(){ paintBtn(); });
+        var pr = f.video.play();
+        if(pr && pr.catch) pr.catch(function(){ paint(); });
       }catch(e){}
     }
-    try{ v.muted = true; }catch(e){}
-    v.addEventListener('play', paintBtn);
-    v.addEventListener('pause', paintBtn);
-    v.addEventListener('volumechange', paintBtn);
-    v.addEventListener('loadeddata', paintBtn);
+    function select(i, focus){
+      i = ((i % films.length) + films.length) % films.length;
+      if(i === active){ if(focus && films[i].tab) films[i].tab.focus(); return; }
+      var prev = cur();
+      if(prev && prev.video){ try{ prev.video.pause(); }catch(e){} try{ prev.video.muted = true; }catch(e){} }
+      active = i;
+      var f = cur();
+      films.forEach(function(x, n){
+        var on = n === active;
+        if(x.slide) x.slide.hidden = !on;
+        if(x.tab){
+          x.tab.classList.toggle('is-on', on);
+          x.tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          x.tab.setAttribute('tabindex', on ? '0' : '-1');
+        }
+      });
+      if(capBadge) capBadge.textContent = f.badge;
+      if(capTitle) capTitle.innerHTML = f.title;
+      if(reduceMotion){ userPaused = true; } else { userPaused = false; }
+      if(f.video && !f.fellBack){
+        try{ f.video.currentTime = 0; }catch(e){}
+        try{ f.video.muted = true; }catch(e){}
+      }
+      paint();
+      if(!f.fellBack) tryPlay(f);
+      if(focus && f.tab) f.tab.focus();
+    }
+    tabs.forEach(function(tab, n){
+      tab.addEventListener('click', function(){ select(n); });
+      tab.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowRight' || e.key === 'ArrowDown'){ e.preventDefault(); select((active + 1) % films.length, true); }
+        else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp'){ e.preventDefault(); select((active + films.length - 1) % films.length, true); }
+        else if(e.key === 'Home'){ e.preventDefault(); select(0, true); }
+        else if(e.key === 'End'){ e.preventDefault(); select(films.length - 1, true); }
+      });
+    });
     if(tBtn) tBtn.addEventListener('click', function(){
-      if(v.paused || v.ended){ userPaused = false; tryPlay(); }
+      var f = cur(); var v = f && f.video;
+      if(!v) return;
+      if(v.paused || v.ended){ userPaused = false; tryPlay(f); }
       else { userPaused = true; v.pause(); }
-      paintBtn();
+      paint();
     });
     if(sBtn) sBtn.addEventListener('click', function(){
+      var f = cur(); var v = f && f.video;
+      if(!v) return;
       v.muted = !v.muted;
-      if(!v.muted){ try{ v.volume = 0.9; }catch(e){} userPaused = false; if(v.paused) tryPlay(); }
-      paintBtn();
+      if(!v.muted){ try{ v.volume = 0.9; }catch(e){} userPaused = false; if(v.paused) tryPlay(f); }
+      paint();
     });
     if('IntersectionObserver' in window){
       var vio = new IntersectionObserver(function(es){
         es.forEach(function(en){
-          if(en.isIntersecting){ if(!userPaused) tryPlay(); }
-          else if(!v.paused){ v.pause(); }
+          inView = en.isIntersecting;
+          if(inView){ tryPlay(); }
+          else { films.forEach(function(f){ if(f.video && !f.video.paused){ try{ f.video.pause(); }catch(e){} } }); }
         });
       }, { threshold: 0.12 });
-      vio.observe(v);
+      vio.observe(wrap);
     } else if(!reduceMotion){ tryPlay(); }
-    if(reduceMotion){ try{ v.removeAttribute('autoplay'); }catch(e){} v.pause(); }
-    paintBtn();
+    if(reduceMotion){
+      films.forEach(function(f){ if(f.video){ try{ f.video.removeAttribute('autoplay'); }catch(e){} try{ f.video.pause(); }catch(e){} } });
+    }
+    paint();
   }
 
   function initStoryGallery(){
