@@ -1180,8 +1180,74 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
 .pcard.is-ref-top{background:linear-gradient(160deg,#1C3152 0%,#0C182C 100%);border-color:rgba(231,211,164,.52);box-shadow:0 24px 52px -32px rgba(201,169,110,.7),var(--shadow-soft)}
 .pcard.is-ref-top::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,rgba(243,213,138,.95),rgba(231,211,164,.4) 55%,rgba(231,211,164,0))}
 
+/* ============ concierge — 굿데이 컨시어지 (생활·법인 서비스 6종) ============ */
+.con-jump{
+  display:flex;align-items:center;gap:11px;margin-top:12px;padding:11px 12px;
+  border-radius:16px;border:1px solid rgba(231,211,164,.5);
+  background:linear-gradient(110deg,rgba(201,169,110,.2) 0%,rgba(16,32,58,.92) 54%,var(--bg-2) 100%);
+  text-decoration:none;color:var(--on-dark);
+  transition:border-color .22s ease,transform .22s ease;
+}
+.con-jump:hover{border-color:var(--gold-2);transform:translateY(-2px)}
+.con-jump:active{transform:scale(.99)}
+.con-jump-ico{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:11px;border:1px solid rgba(231,211,164,.45);background:rgba(201,169,110,.14);font-size:18px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.con-jump-txt{display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0}
+.con-jump-txt b{font-size:13.6px;font-weight:800;letter-spacing:-.02em;color:#FFF6E0;line-height:1.35}
+.con-jump-txt span{font-size:10.8px;color:var(--on-dark-3);line-height:1.45}
+.con-jump-go{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:38px;padding:0 12px;border-radius:999px;background-color:#E8C678;background-image:linear-gradient(180deg,#F3D58A,#CFA44C);color:#141821;font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;forced-color-adjust:none;-webkit-forced-color-adjust:none}
+
+.concierge{position:relative}
+.con-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:760px){ .con-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} }
+.con-card{
+  position:relative;display:flex;flex-direction:column;min-width:0;
+  padding:13px 12px 12px;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(165deg,var(--panel) 0%,var(--bg-2) 100%);
+  box-shadow:var(--shadow-soft);
+  transition:border-color .22s ease,transform .22s ease;
+}
+.con-card.is-open{border-color:rgba(201,169,110,.4);background:linear-gradient(165deg,#162844 0%,#0C182C 100%)}
+.con-card.is-open::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,rgba(231,211,164,.85),rgba(231,211,164,0))}
+.con-card:hover{border-color:rgba(201,169,110,.6);transform:translateY(-2px)}
+.con-card.is-soon{border-style:dashed;border-color:rgba(226,212,170,.28);background:linear-gradient(165deg,rgba(16,32,58,.72) 0%,rgba(11,22,42,.72) 100%);box-shadow:none}
+.con-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:9px}
+.con-ico{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:11px;border:1px solid rgba(201,169,110,.35);background:rgba(201,169,110,.1);font-size:18px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.con-badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font-size:9.4px;font-weight:800;letter-spacing:.01em;line-height:1.5;white-space:nowrap}
+.con-badge.is-go{color:#141821;background-color:#E8C678;background-image:linear-gradient(180deg,#F3D58A,#CFA44C);forced-color-adjust:none;-webkit-forced-color-adjust:none}
+.con-badge.is-tel{color:#CFDDF4;background:rgba(110,145,200,.16);border:1px solid rgba(130,160,210,.4)}
+.con-badge.is-soon{color:var(--gold-2);background:rgba(201,169,110,.08);border:1px dashed rgba(231,211,164,.45)}
+.con-title{font-size:14px;font-weight:800;letter-spacing:-.03em;line-height:1.32;color:#FBF8F2;word-break:keep-all}
+.con-card.is-soon .con-title{color:var(--on-dark-2)}
+.con-desc{margin-top:5px;font-size:11.2px;line-height:1.55;color:var(--on-dark-2)}
+.con-acts{display:flex;flex-direction:column;gap:6px;margin-top:11px}
+.con-acts .btn{width:100%;min-height:42px;padding:5px 8px;font-size:11.8px;line-height:1.25;white-space:normal;text-align:center}
+.con-acts .btn-sm{min-height:38px;font-size:11.2px;padding:4px 6px}
+.con-acts-row{display:flex;gap:6px}
+.con-acts-row .btn{flex:1 1 0;min-width:0}
+.con-soon-btn{border-style:dashed;color:var(--on-dark-2);background:rgba(255,255,255,.02)}
+.con-soon-btn:hover{border-color:var(--gold);color:var(--gold-2)}
+.con-foot{margin-top:7px;font-size:10px;line-height:1.45;color:var(--on-dark-3);letter-spacing:-.01em}
+@media (min-width:760px){
+  .con-jump{padding:13px 16px}
+  .con-jump-txt b{font-size:15px}
+  .con-jump-txt span{font-size:11.6px}
+  .con-jump-go{font-size:12.8px;padding:0 16px}
+  .con-card{padding:20px 18px 18px;border-radius:20px}
+  .con-ico{width:42px;height:42px;font-size:21px;border-radius:13px}
+  .con-badge{font-size:10.5px;padding:4px 10px}
+  .con-title{font-size:17px}
+  .con-desc{font-size:12.8px;margin-top:6px}
+  .con-acts{margin-top:14px;gap:8px}
+  .con-acts .btn{min-height:44px;font-size:12.8px}
+  .con-acts .btn-sm{min-height:40px;font-size:12px}
+  .con-foot{font-size:11px;margin-top:8px}
+}
+.con-note{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:11.4px;line-height:1.6;color:var(--on-dark-3)}
+.con-note b{color:var(--gold-2);font-weight:700}
+.con-note a{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
 /* fixed appbar offset for hash targets (native anchor + JS router headerOffset) */
-#story,#service,#install,#referral,#mileage,#lookup,#withdraw,#corporate,#contact,#report,#refCta{scroll-margin-top:calc(var(--appbar-h) + env(safe-area-inset-top) + 14px)}
+#story,#service,#concierge,#install,#referral,#mileage,#lookup,#withdraw,#corporate,#contact,#report,#refCta{scroll-margin-top:calc(var(--appbar-h) + env(safe-area-inset-top) + 14px)}
 
 /* ---- scroll reveal motion ---- */
 .rv-ready .reveal{opacity:0}
@@ -1449,6 +1515,13 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
       </button>
     </div>
 
+    <!-- CONCIERGE JUMP · 굿데이 컨시어지 6종으로 바로 이동 -->
+    <a class="con-jump reveal" href="#concierge" id="conciergeJump" aria-label="굿데이 컨시어지 생활·법인 서비스 6종 보기">
+      <span class="con-jump-ico" aria-hidden="true">🌸</span>
+      <span class="con-jump-txt"><b>굿데이 컨시어지 · 생활·법인 서비스</b><span>탁송 · 골프장·공항 · 퀵서비스 · 꽃배달 · 부고장·청첩장 · 렌탈 6종</span></span>
+      <span class="con-jump-go">6종 보기</span>
+    </a>
+
     <!-- INSTALL BANNER (dismissible) -->
     <div class="install-banner" id="installBanner">
       <span class="ib-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M12 7v6M9.6 10.6 12 13l2.4-2.4"/><path d="M9.5 17.5h5"/></svg></span>
@@ -1537,6 +1610,116 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONCIERGE · 굿데이 컨시어지 (생활·법인 서비스 6종)
+       링크·오픈 상태는 아래 스크립트의 CONCIERGE_LINKS 한 곳에서 바꿉니다.
+       ============================================================ -->
+  <section class="section concierge" id="concierge" aria-labelledby="concierge-title">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="kicker">Good Day Concierge</span>
+        <h2 id="concierge-title">굿데이 컨시어지 · 생활·법인 서비스</h2>
+        <p>대리운전 하나로 필요한 <b>이동·경조사·법인 서비스</b>를 함께 연결합니다</p>
+      </div>
+
+      <div class="con-grid">
+        <!-- 1. 전국 자동차 탁송 -->
+        <article class="con-card is-open" data-con="tow" aria-labelledby="con-tow-t">
+          <div class="con-top">
+            <span class="con-ico" aria-hidden="true">🚗</span>
+            <span class="con-badge is-go" data-con-badge>바로 접수</span>
+          </div>
+          <h3 class="con-title" id="con-tow-t">전국 자동차 탁송</h3>
+          <p class="con-desc">장거리 차량 이동 · 정비소 · 출고 탁송 (전원 탁송보험 보유)</p>
+          <div class="con-acts">
+            <a class="btn btn-gold" href="#call" aria-label="호출·예약 탭으로 이동해 전국 자동차 탁송 접수">호출/예약 탭 →</a>
+            <div class="con-acts-row">
+              <a class="btn btn-ghost btn-sm" href="tel:1666-7989" data-con-link="tel" aria-label="전화 1666-7989로 탁송 접수">전화 접수</a>
+              <a class="btn btn-kakao btn-sm" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener" data-con-link="kakao" aria-label="카카오톡으로 탁송 접수">카톡 접수</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. 골프장 · 공항 예약 -->
+        <article class="con-card is-open" data-con="golf" aria-labelledby="con-golf-t">
+          <div class="con-top">
+            <span class="con-ico" aria-hidden="true">⛳</span>
+            <span class="con-badge is-go" data-con-badge>바로 접수</span>
+          </div>
+          <h3 class="con-title" id="con-golf-t">골프장 · 공항 예약</h3>
+          <p class="con-desc">VIP·법인 왕복 예약 · 공항 픽업 · 장거리 전담</p>
+          <div class="con-acts">
+            <a class="btn btn-gold" href="tel:1666-7989" data-con-link="tel">전화 예약 1666-7989</a>
+            <a class="btn btn-kakao btn-sm" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener" data-con-link="kakao">카톡 예약 문의</a>
+          </div>
+        </article>
+
+        <!-- 3. 퀵서비스 · 화물 -->
+        <article class="con-card is-open" data-con="quick" aria-labelledby="con-quick-t">
+          <div class="con-top">
+            <span class="con-ico" aria-hidden="true">📦</span>
+            <span class="con-badge is-tel" data-con-badge>전화·카톡 접수</span>
+          </div>
+          <h3 class="con-title" id="con-quick-t">퀵서비스 · 화물</h3>
+          <p class="con-desc">법인 서류 · 샘플 · 골프백 급송 연결</p>
+          <div class="con-acts">
+            <a class="btn btn-gold" href="tel:1666-7989" data-con-link="tel">전화 접수 1666-7989</a>
+            <a class="btn btn-kakao btn-sm" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener" data-con-link="kakao">카톡 접수 문의</a>
+          </div>
+        </article>
+
+        <!-- 4. 전국 꽃배달 · 화환 (CONCIERGE_LINKS.flower 입력 시 전용몰로 자동 전환) -->
+        <article class="con-card is-open" data-con="flower" aria-labelledby="con-flower-t">
+          <div class="con-top">
+            <span class="con-ico" aria-hidden="true">🌸</span>
+            <span class="con-badge is-soon" data-con-badge>전용몰 준비 중</span>
+          </div>
+          <h3 class="con-title" id="con-flower-t">전국 꽃배달 · 화환</h3>
+          <p class="con-desc">축하·근조 화환 · 개업·승진 난/화분 전국 배송</p>
+          <div class="con-acts">
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener" data-con-link="kakao" data-con-flower-cta>카톡 1:1 주문 문의</a>
+            <a class="btn btn-ghost btn-sm" href="tel:1666-7989" data-con-link="tel">전화 1666-7989</a>
+          </div>
+          <p class="con-foot" data-con-flower-note>전용 온라인 상품페이지 오픈 시 바로 연결 예정</p>
+        </article>
+
+        <!-- 5. 모바일 부고장 · 청첩장 (CONCIERGE_LINKS.invite 입력 시 자동 오픈) -->
+        <article class="con-card is-soon" data-con="invite" aria-labelledby="con-invite-t">
+          <div class="con-top">
+            <span class="con-ico" aria-hidden="true">💌</span>
+            <span class="con-badge is-soon" data-con-badge>오픈 예정</span>
+          </div>
+          <h3 class="con-title" id="con-invite-t">모바일 부고장 · 청첩장</h3>
+          <p class="con-desc">경조사 초대장 · 화환 바로 주문 연동 예정</p>
+          <div class="con-acts">
+            <button class="btn btn-line btn-sm con-soon-btn" type="button" data-con-soon="invite" data-con-open-label="모바일 부고장·청첩장 열기">준비 중 · 안내 보기</button>
+          </div>
+        </article>
+
+        <!-- 6. 렌탈 · 인터넷 제휴 (CONCIERGE_LINKS.rental 입력 시 자동 오픈) -->
+        <article class="con-card is-soon" data-con="rental" aria-labelledby="con-rental-t">
+          <div class="con-top">
+            <span class="con-ico" aria-hidden="true">💧</span>
+            <span class="con-badge is-soon" data-con-badge>오픈 예정</span>
+          </div>
+          <h3 class="con-title" id="con-rental-t">렌탈 · 인터넷 제휴</h3>
+          <p class="con-desc">사무실·매장 정수기 · 공기청정기 · 인터넷 맞춤 연결</p>
+          <div class="con-acts">
+            <button class="btn btn-line btn-sm con-soon-btn" type="button" data-con-soon="rental" data-con-open-label="렌탈·인터넷 제휴 혜택 보기">준비 중 · 안내 보기</button>
+          </div>
+        </article>
+      </div>
+
+      <p class="con-note">
+        <b>접수·문의</b>
+        <a href="tel:1666-7989" data-con-link="tel">1666-7989</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://pf.kakao.com/_tMfDX/chat" target="_blank" rel="noopener" data-con-link="kakao">카톡 1:1</a>
+        <span>— 오픈 예정 서비스는 준비되는 대로 이 화면에서 바로 연결됩니다.</span>
+      </p>
     </div>
   </section>
 
@@ -2600,6 +2783,27 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
     mileageCallPct: null,
     mileageAppPct: null,
     referralReward: null
+  };
+
+  /* ============================================================
+     굿데이 컨시어지 링크 설정 — CONCIERGE_LINKS
+     꽃배달 전용몰·모바일 부고장/청첩장·렌탈 제휴가 열리면
+     아래 주소 한 줄만 채우면 해당 카드가 '바로 접수'로 자동 전환됩니다.
+       flower : 전국 꽃배달·화환 전용몰 주소
+       invite : 모바일 부고장·청첩장 주소
+       rental : 렌탈·인터넷 제휴 주소
+     비워 두면 카톡 1:1·전화 접수 안내 또는 '오픈 예정' 안내 토스트로 동작합니다.
+     ============================================================ */
+  var CONCIERGE_LINKS = {
+    tel: 'tel:1666-7989',
+    kakao: 'https://pf.kakao.com/_tMfDX/chat',
+    flower: '',
+    invite: '',
+    rental: ''
+  };
+  var CONCIERGE_SOON_MSG = {
+    invite: '곧 오픈합니다! 급한 화환은 1666-7989 또는 카톡 1:1로 문의해 주세요.',
+    rental: '제휴 연결 준비 중입니다!'
   };
 
   var store = {
@@ -3670,6 +3874,7 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
     var sels = [
       '#story .head', '#story .story-video', '#story .story-gallery',
       '#service .head', '#service .track',
+      '#concierge .head', '#concierge .con-card', '.con-jump',
       '#install .install-card',
       '.quick-grid', '.strip-grid',
       '#view-home .section-tight .track', '#view-home .ref-cta',
@@ -3930,11 +4135,65 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
     } else { start(); }
   }
 
+  /* ============================================================
+     CONCIERGE — 굿데이 컨시어지 6종 (CONCIERGE_LINKS 반영)
+     ============================================================ */
+  function initConcierge(){
+    [].slice.call(document.querySelectorAll('[data-con-link]')).forEach(function(a){
+      var k = a.getAttribute('data-con-link');
+      if(CONCIERGE_LINKS[k]) a.setAttribute('href', CONCIERGE_LINKS[k]);
+    });
+
+    /* 꽃배달: 전용몰 주소가 들어오면 첫 버튼을 전용몰 주문으로 바꿉니다 */
+    var flowerCard = document.querySelector('.con-card[data-con="flower"]');
+    if(flowerCard && CONCIERGE_LINKS.flower){
+      var fBadge = flowerCard.querySelector('[data-con-badge]');
+      if(fBadge){ fBadge.className = 'con-badge is-go'; fBadge.textContent = '바로 접수'; }
+      var fNote = flowerCard.querySelector('[data-con-flower-note]');
+      if(fNote) fNote.hidden = true;
+      var fCta = flowerCard.querySelector('[data-con-flower-cta]');
+      if(fCta){
+        fCta.setAttribute('href', CONCIERGE_LINKS.flower);
+        fCta.setAttribute('target', '_blank');
+        fCta.setAttribute('rel', 'noopener');
+        fCta.className = 'btn btn-gold';
+        fCta.textContent = '전용몰에서 주문하기';
+      }
+    }
+
+    /* 오픈 예정 카드: 주소가 생기면 바로 열리는 버튼으로, 없으면 안내 토스트 */
+    [].slice.call(document.querySelectorAll('[data-con-soon]')).forEach(function(btn){
+      var key = btn.getAttribute('data-con-soon');
+      var url = CONCIERGE_LINKS[key];
+      if(url){
+        var card = closestBy(btn, '.con-card');
+        var a = document.createElement('a');
+        a.className = 'btn btn-gold btn-sm';
+        a.setAttribute('href', url);
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener');
+        a.textContent = btn.getAttribute('data-con-open-label') || '바로 가기';
+        btn.parentNode.replaceChild(a, btn);
+        if(card){
+          card.classList.remove('is-soon');
+          card.classList.add('is-open');
+          var badge = card.querySelector('[data-con-badge]');
+          if(badge){ badge.className = 'con-badge is-go'; badge.textContent = '바로 접수'; }
+        }
+        return;
+      }
+      btn.addEventListener('click', function(){
+        toast(CONCIERGE_SOON_MSG[key] || '준비 중입니다!', 3600);
+      });
+    });
+  }
+
   /* ---------- initial paint ---------- */
   initReveal();
   initStoryVideo();
   initStoryGallery();
   initHeroVisual();
+  initConcierge();
   renderFavs();
   paintWhen();
   paintReport();
