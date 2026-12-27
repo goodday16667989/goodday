@@ -359,7 +359,7 @@ ul,ol{padding:0}
 .hero-lead{margin-top:14px;max-width:34em;font-size:clamp(14px,3.5vw,16.5px);line-height:1.8;color:var(--on-dark-2)}
 .hero-lead strong{color:#F5F1E6;font-weight:600}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-/* hero concierge chip strip — 생활·법인 부가서비스 6종 바로가기 (한 줄, 좁은 화면은 가로 스와이프) */
+/* hero concierge chip strip — 생활·법인 부가서비스 6종 바로가기 (데스크톱·태블릿 한 줄 / 모바일 3열×2줄 그리드로 스와이프 없이 6종 모두 노출) */
 .hero-con{display:flex;align-items:center;gap:8px;margin-top:10px;min-width:0;max-width:100%}
 .hero-copy{min-width:0}
 .hero-con-label{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.08em;line-height:1;color:var(--gold-2);white-space:nowrap}
@@ -370,6 +370,11 @@ ul,ol{padding:0}
 .hero-con-chip:hover{border-color:var(--gold-2);background:rgba(201,169,110,.24);color:#FFF6E0}
 .hero-con-chip:active{transform:scale(.97)}
 .hero-con-chip .hc-ico{font-size:13px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+/* 좁은 화면(≤619px): 6개 칩을 가로 스크롤 없이 3열 × 2줄로 모두 보이게 */
+@media (max-width:619px){
+  .hero-con-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:visible;padding:0}
+  .hero-con-chip{width:100%;min-width:0;justify-content:center;padding:0 6px}
+}
 .hero-badges{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 0;margin:24px 0 0;padding:16px 0 0;list-style:none;
   border-top:1px solid rgba(201,169,110,.24);
@@ -404,31 +409,39 @@ ul,ol{padding:0}
 }
 @media (max-width:560px){
   /* compact mobile hero: keep logo, tabs, copy, CTA and all 4 badges above the fold even on a 390x660 in-app browser */
-  .hero{padding-top:4px;padding-bottom:16px}
-  .hero-grid{gap:4px}
+  .hero{padding-top:2px;padding-bottom:16px}
+  .hero-grid{gap:3px}
   .hero-mark{flex-direction:row;justify-content:center;align-items:center;gap:10px;perspective:700px}
   .logo-plaque{--plw:58px;--pl-br:12px;--pl-pad:3px;width:58px;padding:var(--pl-pad);border-radius:15px;animation-duration:8.4s,6.4s}
   .logo-plaque img{border-radius:var(--pl-br)}
   .plaque-words-img{--pw-pop:1.24}
   .plaque-cap{text-align:left;font-size:9.5px;line-height:1.42;letter-spacing:.05em}
-  .eyebrow{display:flex;width:fit-content;margin-bottom:4px;font-size:10px;letter-spacing:.16em}
-  .hero-tabs{margin-bottom:6px;padding:1px}
-  .hero-h1{font-size:clamp(22px,6.3vw,30px);line-height:1.13}
-  .hero-lead{margin-top:6px;font-size:13.4px;line-height:1.43}
-  .hero-cta{margin-top:7px;gap:5px}
+  .eyebrow{display:flex;width:fit-content;margin-bottom:2px;font-size:10px;letter-spacing:.16em}
+  .hero-tabs{margin-bottom:4px;padding:1px}
+  .hero-h1{font-size:clamp(22px,6.3vw,30px);line-height:1.10}
+  .hero-lead{margin-top:4px;font-size:13.4px;line-height:1.38}
+  .hero-cta{margin-top:5px;gap:5px}
   .hero-cta .btn{min-height:44px;font-size:13.4px;padding:0 14px}
-  .hero-con{margin-top:5px;gap:5px}
+  .hero-con{margin-top:4px;gap:5px}
   .hero-con-label{font-size:9px;letter-spacing:.04em;gap:4px}
   .hero-con-label::before{width:8px}
-  .hero-con-rail{gap:4px}
-  .hero-con-chip{height:25px;padding:0 8px;font-size:11.2px;gap:3px}
+  .hero-con-rail{gap:4px 5px}
+  .hero-con-chip{height:24px;padding:0 6px;font-size:11.2px;gap:3px}
   .hero-con-chip .hc-ico{font-size:11.5px}
-  .hero-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding-top:4px;margin-top:3px}
-  .hero-badges li{flex-direction:column;align-items:flex-start;gap:0;border:1px solid rgba(201,169,110,.28);border-radius:12px;padding:2px 8px;background:rgba(255,255,255,.03)}
+  .hero-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding-top:3px;margin-top:2px}
+  .hero-badges li{flex-direction:column;align-items:flex-start;gap:0;border:1px solid rgba(201,169,110,.28);border-radius:12px;padding:1px 8px;background:rgba(255,255,255,.03)}
   .hero-badges li:nth-child(odd){padding-left:8px;border-left:1px solid rgba(201,169,110,.28)}
   .hero-badges li.is-key{border-color:rgba(201,169,110,.55);background:rgba(201,169,110,.1)}
-  .hero-badges b{font-size:11.2px;line-height:1.25}
-  .hero-badges span{font-size:9.6px;line-height:1.25}
+  .hero-badges b{font-size:11.2px;line-height:1.2}
+  .hero-badges span{font-size:9.6px;line-height:1.2}
+}
+@media (max-width:359px){
+  /* 아주 좁은 기기: 라벨을 더 작게 줄여 3열 칩이 잘리지 않게 */
+  .hero-con{gap:4px}
+  .hero-con-label{font-size:8px;letter-spacing:0;gap:0}
+  .hero-con-label::before{display:none}
+  .hero-con-chip{padding:0 4px;font-size:10.6px;gap:2px}
+  .hero-con-chip .hc-ico{font-size:10.5px}
 }
 .hero-panel[hidden]{display:none}
 .hero-panel{animation:fadeUp .45s ease both}
@@ -962,6 +975,11 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
 .f-info b{color:rgba(244,241,234,.46);font-weight:500;margin-right:2px}
 .f-info a{color:var(--gold-2);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
 .f-copy{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:11px;color:rgba(244,241,234,.42);letter-spacing:.02em}
+.f-church{margin-top:8px}
+.f-yt{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border-radius:999px;border:1px solid rgba(201,169,110,.32);background:rgba(201,169,110,.06);color:var(--gold-2);font-size:11.5px;font-weight:600;letter-spacing:.01em;text-decoration:none;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.f-yt svg{width:16px;height:16px;flex:none}
+.f-yt em{font-style:normal;font-weight:500;color:rgba(244,241,234,.66);margin-left:3px}
+.f-yt:hover,.f-yt:focus-visible{border-color:var(--gold-2);background:rgba(201,169,110,.14);color:#FFF6E0}
 .f-note{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid rgba(201,169,110,.3);color:rgba(226,207,160,.85);font-size:10.5px}
 
 @media (max-width:380px){
@@ -2750,6 +2768,12 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
       <span><b>주소</b> 경기도 용인시 처인구 중부대로 1391 5·6층</span>
       <span><b>업종</b> 대리운전 · 법인 모빌리티</span>
       <span><b>카카오톡</b> <a href="https://pf.kakao.com/_tMfDX" target="_blank" rel="noopener">굿데이 대리운전 채널</a></span>
+    </div>
+    <div class="f-church">
+      <a class="f-yt" href="https://www.youtube.com/@welcomechurchgangnam" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8-5-2.8Z" fill="currentColor" stroke="none"/></svg>
+        <span>웰컴처치 공식 유튜브 <em>김희원 목사</em></span>
+      </a>
     </div>
     <div class="f-copy">
       <span>© GOOD DAY. All rights reserved.</span>
