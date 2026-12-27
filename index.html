@@ -359,6 +359,17 @@ ul,ol{padding:0}
 .hero-lead{margin-top:14px;max-width:34em;font-size:clamp(14px,3.5vw,16.5px);line-height:1.8;color:var(--on-dark-2)}
 .hero-lead strong{color:#F5F1E6;font-weight:600}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+/* hero concierge chip strip — 생활·법인 부가서비스 6종 바로가기 (한 줄, 좁은 화면은 가로 스와이프) */
+.hero-con{display:flex;align-items:center;gap:8px;margin-top:10px;min-width:0;max-width:100%}
+.hero-copy{min-width:0}
+.hero-con-label{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.08em;line-height:1;color:var(--gold-2);white-space:nowrap}
+.hero-con-label::before{content:"";width:12px;height:1px;background:var(--gold);flex:none}
+.hero-con-rail{display:flex;flex-wrap:nowrap;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:1px 0}
+.hero-con-rail::-webkit-scrollbar{display:none}
+.hero-con-chip{flex:none;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:999px;border:1px solid rgba(231,211,164,.36);background:linear-gradient(180deg,rgba(201,169,110,.16) 0%,rgba(201,169,110,.05) 100%);color:#F7EEDB;font-size:12px;font-weight:600;letter-spacing:-.02em;line-height:1;white-space:nowrap;text-decoration:none;transition:border-color .2s ease,background .2s ease,color .2s ease,transform .15s ease}
+.hero-con-chip:hover{border-color:var(--gold-2);background:rgba(201,169,110,.24);color:#FFF6E0}
+.hero-con-chip:active{transform:scale(.97)}
+.hero-con-chip .hc-ico{font-size:13px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .hero-badges{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 0;margin:24px 0 0;padding:16px 0 0;list-style:none;
   border-top:1px solid rgba(201,169,110,.24);
@@ -373,31 +384,47 @@ ul,ol{padding:0}
   .hero-tabs{margin-bottom:14px}
   .hero-lead{margin-top:10px}
   .hero-cta{margin-top:16px}
+  .hero-con{margin-top:12px}
+  .hero-con-rail{gap:5px}
+  .hero-con-chip{height:31px}
   .hero-badges{margin-top:16px;padding-top:12px}
+}
+@media (min-width:920px) and (max-width:1080px){
+  .hero-con-label{display:none}
+}
+@media (min-width:920px) and (max-width:1000px){
+  .hero-con-chip{padding:0 8px}
 }
 @media (min-width:920px) and (max-height:800px){
   .hero{padding-top:12px}
   .hero-lead{margin-top:8px;line-height:1.7}
   .hero-cta{margin-top:14px}
+  .hero-con{margin-top:10px}
   .hero-badges{margin-top:12px;padding-top:10px}
 }
 @media (max-width:560px){
   /* compact mobile hero: keep logo, tabs, copy, CTA and all 4 badges above the fold even on a 390x660 in-app browser */
-  .hero{padding-top:8px;padding-bottom:18px}
-  .hero-grid{gap:8px}
+  .hero{padding-top:4px;padding-bottom:16px}
+  .hero-grid{gap:4px}
   .hero-mark{flex-direction:row;justify-content:center;align-items:center;gap:10px;perspective:700px}
   .logo-plaque{--plw:58px;--pl-br:12px;--pl-pad:3px;width:58px;padding:var(--pl-pad);border-radius:15px;animation-duration:8.4s,6.4s}
   .logo-plaque img{border-radius:var(--pl-br)}
   .plaque-words-img{--pw-pop:1.24}
   .plaque-cap{text-align:left;font-size:9.5px;line-height:1.42;letter-spacing:.05em}
-  .eyebrow{display:flex;width:fit-content;margin-bottom:5px;font-size:10px;letter-spacing:.16em}
-  .hero-tabs{margin-bottom:8px;padding:2px}
+  .eyebrow{display:flex;width:fit-content;margin-bottom:4px;font-size:10px;letter-spacing:.16em}
+  .hero-tabs{margin-bottom:6px;padding:1px}
   .hero-h1{font-size:clamp(22px,6.3vw,30px);line-height:1.13}
-  .hero-lead{margin-top:7px;font-size:13.4px;line-height:1.46}
-  .hero-cta{margin-top:9px;gap:6px}
+  .hero-lead{margin-top:6px;font-size:13.4px;line-height:1.43}
+  .hero-cta{margin-top:7px;gap:5px}
   .hero-cta .btn{min-height:44px;font-size:13.4px;padding:0 14px}
-  .hero-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding-top:6px;margin-top:6px}
-  .hero-badges li{flex-direction:column;align-items:flex-start;gap:0;border:1px solid rgba(201,169,110,.28);border-radius:12px;padding:4px 8px;background:rgba(255,255,255,.03)}
+  .hero-con{margin-top:5px;gap:5px}
+  .hero-con-label{font-size:9px;letter-spacing:.04em;gap:4px}
+  .hero-con-label::before{width:8px}
+  .hero-con-rail{gap:4px}
+  .hero-con-chip{height:25px;padding:0 8px;font-size:11.2px;gap:3px}
+  .hero-con-chip .hc-ico{font-size:11.5px}
+  .hero-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding-top:4px;margin-top:3px}
+  .hero-badges li{flex-direction:column;align-items:flex-start;gap:0;border:1px solid rgba(201,169,110,.28);border-radius:12px;padding:2px 8px;background:rgba(255,255,255,.03)}
   .hero-badges li:nth-child(odd){padding-left:8px;border-left:1px solid rgba(201,169,110,.28)}
   .hero-badges li.is-key{border-color:rgba(201,169,110,.55);background:rgba(201,169,110,.1)}
   .hero-badges b{font-size:11.2px;line-height:1.25}
@@ -1336,6 +1363,17 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
               전화 1666-7989
             </a>
           </div>
+          <nav class="hero-con" aria-label="생활·법인 부가서비스 바로가기">
+            <span class="hero-con-label" aria-hidden="true">부가서비스</span>
+            <div class="hero-con-rail">
+              <a class="hero-con-chip" href="#concierge" data-con-chip="tow"><span class="hc-ico" aria-hidden="true">🚗</span>탁송</a>
+              <a class="hero-con-chip" href="#concierge" data-con-chip="flower"><span class="hc-ico" aria-hidden="true">🌸</span>꽃배달</a>
+              <a class="hero-con-chip" href="#concierge" data-con-chip="golf"><span class="hc-ico" aria-hidden="true">⛳</span>골프·공항</a>
+              <a class="hero-con-chip" href="#concierge" data-con-chip="quick"><span class="hc-ico" aria-hidden="true">📦</span>퀵·화물</a>
+              <a class="hero-con-chip" href="#concierge" data-con-chip="invite"><span class="hc-ico" aria-hidden="true">💌</span>부고·청첩</a>
+              <a class="hero-con-chip" href="#concierge" data-con-chip="rental"><span class="hc-ico" aria-hidden="true">🏡</span>렌탈</a>
+            </div>
+          </nav>
           <ul class="hero-badges">
             <li class="is-key"><b>100% 대리운전 보험가입</b><span>배차마다 적용</span></li>
             <li class="is-key"><b>사고시 렌터카지원</b><span>사고 발생 시 지원</span></li>
@@ -1364,6 +1402,17 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
               전화 1666-7989
             </a>
           </div>
+          <nav class="hero-con" aria-label="생활·법인 부가서비스 바로가기">
+            <span class="hero-con-label" aria-hidden="true">부가서비스</span>
+            <div class="hero-con-rail">
+              <a class="hero-con-chip" href="#concierge" data-con-chip="tow"><span class="hc-ico" aria-hidden="true">🚗</span>탁송</a>
+              <a class="hero-con-chip" href="#concierge" data-con-chip="flower"><span class="hc-ico" aria-hidden="true">🌸</span>꽃배달</a>
+              <a class="hero-con-chip" href="#concierge" data-con-chip="golf"><span class="hc-ico" aria-hidden="true">⛳</span>골프·공항</a>
+              <a class="hero-con-chip" href="#concierge" data-con-chip="quick"><span class="hc-ico" aria-hidden="true">📦</span>퀵·화물</a>
+              <a class="hero-con-chip" href="#concierge" data-con-chip="invite"><span class="hc-ico" aria-hidden="true">💌</span>부고·청첩</a>
+              <a class="hero-con-chip" href="#concierge" data-con-chip="rental"><span class="hc-ico" aria-hidden="true">🏡</span>렌탈</a>
+            </div>
+          </nav>
           <ul class="hero-badges">
             <li class="is-key"><b>100% 대리운전 보험가입</b><span>배차마다 적용</span></li>
             <li class="is-key"><b>사고시 렌터카지원</b><span>사고 발생 시 지원</span></li>
