@@ -311,9 +311,9 @@ ul,ol{padding:0}
 }
 @keyframes plaqueFloat{
   0%,100%{transform:rotateY(-10deg) rotateX(5deg) translateY(0)}
-  25%{transform:rotateY(2deg) rotateX(-3deg) translateY(-6px)}
+  25%{transform:rotateY(2deg) rotateX(-3deg) translateY(var(--pl-float,-6px))}
   50%{transform:rotateY(10deg) rotateX(5deg) translateY(0)}
-  75%{transform:rotateY(-2deg) rotateX(-4deg) translateY(-6px)}
+  75%{transform:rotateY(-2deg) rotateX(-4deg) translateY(var(--pl-float,-6px))}
 }
 @keyframes plaqueHalo{
   0%,100%{box-shadow:0 34px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.14) inset,0 0 22px rgba(243,213,138,.24)}
@@ -383,6 +383,13 @@ ul,ol{padding:0}
 .hero-badges li:nth-child(odd){padding-left:0;border-left:0}
 .hero-badges b{font-size:13.5px;color:var(--gold-2);font-weight:600;letter-spacing:.01em}
 .hero-badges span{font-size:11.5px;color:var(--on-dark-3);letter-spacing:.02em}
+/* hero YouTube link — 배지 바로 아래 작은 유튜브 버튼 (푸터 .f-yt와 같은 문구·링크, 히어로용 아담 사이즈) */
+.hero-yt-row{display:flex;margin-top:12px}
+.hero-yt{display:inline-flex;align-items:center;gap:6px;min-height:32px;max-width:100%;padding:0 12px;border-radius:999px;border:1px solid rgba(201,169,110,.34);background:rgba(201,169,110,.07);color:var(--gold-2);font-size:11.5px;font-weight:600;letter-spacing:.01em;line-height:1;text-decoration:none;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.hero-yt svg{width:15px;height:15px;flex:none}
+.hero-yt span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-yt em{font-style:normal;font-weight:500;color:rgba(244,241,234,.66);margin-left:3px}
+.hero-yt:hover,.hero-yt:focus-visible{border-color:var(--gold-2);background:rgba(201,169,110,.16);color:#FFF6E0}
 @media (min-width:920px){
   /* wide screens: keep the call buttons and the two key badges within the first screen */
   .hero{padding-top:clamp(14px,2.2vw,28px)}
@@ -393,6 +400,7 @@ ul,ol{padding:0}
   .hero-con-rail{gap:5px}
   .hero-con-chip{height:31px}
   .hero-badges{margin-top:16px;padding-top:12px}
+  .hero-yt-row{margin-top:10px}
 }
 @media (min-width:920px) and (max-width:1080px){
   .hero-con-label{display:none}
@@ -406,34 +414,38 @@ ul,ol{padding:0}
   .hero-cta{margin-top:14px}
   .hero-con{margin-top:10px}
   .hero-badges{margin-top:12px;padding-top:10px}
+  .hero-yt-row{margin-top:8px}
 }
 @media (max-width:560px){
-  /* compact mobile hero: keep logo, tabs, copy, CTA and all 4 badges above the fold even on a 390x660 in-app browser */
-  .hero{padding-top:2px;padding-bottom:16px}
-  .hero-grid{gap:3px}
+  /* compact mobile hero: keep logo, tabs, copy, CTA, 6 chips, 4 badges and the YouTube button above the fold even on a 390x660 in-app browser */
+  .hero{padding-top:5px;padding-bottom:10px}
+  .hero-grid{gap:2px}
   .hero-mark{flex-direction:row;justify-content:center;align-items:center;gap:10px;perspective:700px}
-  .logo-plaque{--plw:58px;--pl-br:12px;--pl-pad:3px;width:58px;padding:var(--pl-pad);border-radius:15px;animation-duration:8.4s,6.4s}
+  .logo-plaque{--plw:48px;--pl-br:10px;--pl-pad:2px;--pl-float:-3px;width:48px;padding:var(--pl-pad);border-radius:13px;animation-duration:8.4s,6.4s}
   .logo-plaque img{border-radius:var(--pl-br)}
   .plaque-words-img{--pw-pop:1.24}
   .plaque-cap{text-align:left;font-size:9.5px;line-height:1.42;letter-spacing:.05em}
-  .eyebrow{display:flex;width:fit-content;margin-bottom:2px;font-size:10px;letter-spacing:.16em}
-  .hero-tabs{margin-bottom:4px;padding:1px}
-  .hero-h1{font-size:clamp(22px,6.3vw,30px);line-height:1.10}
-  .hero-lead{margin-top:4px;font-size:13.4px;line-height:1.38}
-  .hero-cta{margin-top:5px;gap:5px}
+  .eyebrow{display:flex;width:fit-content;margin-bottom:0;font-size:9px;letter-spacing:.14em}
+  .hero-tabs{margin-bottom:3px;padding:1px}
+  .hero-h1{font-size:clamp(21px,6vw,30px);line-height:1.09}
+  .hero-lead{margin-top:3px;font-size:13.2px;line-height:1.30}
+  .hero-cta{margin-top:4px;gap:5px}
   .hero-cta .btn{min-height:44px;font-size:13.4px;padding:0 14px}
-  .hero-con{margin-top:4px;gap:5px}
+  .hero-con{margin-top:2px;gap:5px}
   .hero-con-label{font-size:9px;letter-spacing:.04em;gap:4px}
   .hero-con-label::before{width:8px}
-  .hero-con-rail{gap:4px 5px}
+  .hero-con-rail{gap:3px 5px}
   .hero-con-chip{height:24px;padding:0 6px;font-size:11.2px;gap:3px}
   .hero-con-chip .hc-ico{font-size:11.5px}
-  .hero-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding-top:3px;margin-top:2px}
-  .hero-badges li{flex-direction:column;align-items:flex-start;gap:0;border:1px solid rgba(201,169,110,.28);border-radius:12px;padding:1px 8px;background:rgba(255,255,255,.03)}
-  .hero-badges li:nth-child(odd){padding-left:8px;border-left:1px solid rgba(201,169,110,.28)}
+  .hero-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding-top:2px;margin-top:1px}
+  .hero-badges li{flex-direction:column;align-items:flex-start;gap:0;border:1px solid rgba(201,169,110,.28);border-radius:12px;padding:0 7px;background:rgba(255,255,255,.03)}
+  .hero-badges li:nth-child(odd){padding-left:7px;border-left:1px solid rgba(201,169,110,.28)}
   .hero-badges li.is-key{border-color:rgba(201,169,110,.55);background:rgba(201,169,110,.1)}
-  .hero-badges b{font-size:11.2px;line-height:1.2}
-  .hero-badges span{font-size:9.6px;line-height:1.2}
+  .hero-badges b{font-size:11px;line-height:1.12}
+  .hero-badges span{font-size:9.4px;line-height:1.12}
+  .hero-yt-row{margin-top:4px}
+  .hero-yt{min-height:30px;padding:0 11px;font-size:11px;gap:5px}
+  .hero-yt svg{width:14px;height:14px}
 }
 @media (max-width:359px){
   /* 아주 좁은 기기: 라벨을 더 작게 줄여 3열 칩이 잘리지 않게 */
@@ -1398,6 +1410,12 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
             <li><b>자격 인증</b><span>검정 통과 기사단</span></li>
             <li><b>카드·계좌 즉시 결제</b><span>법인카드·계좌이체 바로 승인</span></li>
           </ul>
+          <div class="hero-yt-row">
+            <a class="hero-yt" href="https://www.youtube.com/@welcomechurchgangnam" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8-5-2.8Z" fill="currentColor" stroke="none"/></svg>
+              <span>웰컴처치 공식 유튜브 <em>(김희원 목사)</em></span>
+            </a>
+          </div>
         </div>
 
         <div class="hero-panel" id="panel-gen" role="tabpanel" aria-labelledby="tab-gen" hidden>
@@ -1437,6 +1455,12 @@ input[type="date"].f-in::-webkit-calendar-picker-indicator,input[type="time"].f-
             <li><b>신원 확인</b><span>검증된 기사</span></li>
             <li><b>요금 사전 안내</b><span>부르기 전 확인</span></li>
           </ul>
+          <div class="hero-yt-row">
+            <a class="hero-yt" href="https://www.youtube.com/@welcomechurchgangnam" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8-5-2.8Z" fill="currentColor" stroke="none"/></svg>
+              <span>웰컴처치 공식 유튜브 <em>(김희원 목사)</em></span>
+            </a>
+          </div>
         </div>
       </div>
 
